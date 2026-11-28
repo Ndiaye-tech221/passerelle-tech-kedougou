@@ -1,0 +1,766 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#003A79">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Messages reçus | Administration PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --text: #172033;
+            --muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * { box-sizing: border-box; }
+
+        [hidden] { display: none !important; }
+
+        body {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button, input, select { font: inherit; }
+
+        .topbar {
+            background: var(--blue);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .brand { font-size: 19px; font-weight: 800; }
+        .brand span { color: var(--gold); }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .topbar a, .logout-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,.35);
+            background: transparent;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .topbar a:hover, .logout-btn:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        main {
+            width: min(1150px, 92%);
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--blue);
+            font-size: clamp(25px, 4vw, 34px);
+            margin: 0 0 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .refresh-btn, .primary-btn {
+            background: var(--blue);
+            color: white;
+            border: 0;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .refresh-btn:hover:not(:disabled) {
+            background: var(--blue-light);
+        }
+
+        button:disabled, select:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .stat-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card strong {
+            color: var(--blue);
+            font-size: 27px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .toolbar input, .toolbar select {
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            outline: none;
+            font-size: 12px;
+        }
+
+        .toolbar input { flex: 1; min-width: 210px; }
+        .toolbar select { min-width: 190px; }
+
+        .toolbar input:focus, .toolbar select:focus {
+            border-color: var(--blue-light);
+        }
+
+        .message-list { display: grid; gap: 15px; }
+
+        .message-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(15,23,42,.03);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .message-card h2 {
+            color: var(--blue);
+            font-size: 16px;
+            margin: 0 0 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .message-meta {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .message-content {
+            background: #F8FAFC;
+            border-radius: 9px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .message-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .message-actions label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .message-actions select {
+            margin-left: 8px;
+            padding: 9px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-nouveau { background: #DBEAFE; color: #1D4ED8; }
+        .status-lu { background: #FEF3C7; color: #92400E; }
+        .status-en_traitement { background: #EDE9FE; color: #6D28D9; }
+        .status-traite { background: #DCFCE7; color: #166534; }
+
+        .notice {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .notice.success { display: block; background: #DCFCE7; color: #166534; }
+        .notice.error { display: block; background: #FEE2E2; color: #991B1B; }
+
+        .empty-state, .loading-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--blue);
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .access-error {
+            width: min(600px, 92%);
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        .access-error a {
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 25px 15px;
+        }
+
+        @media (max-width: 650px) {
+            main { margin: 25px auto; }
+            .stats { grid-template-columns: 1fr; gap: 10px; }
+            .stat-card { padding: 15px; }
+            .stat-card strong { font-size: 23px; }
+            .message-card { padding: 15px; }
+            .message-actions { align-items: flex-start; }
+            .message-actions label {
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+            }
+            .message-actions select { margin-left: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chargement" class="loading-state" style="width:min(600px,92%);margin:60px auto;">
+    Vérification de votre accès à l'administration...
+</div>
+
+<div id="admin-shell" hidden>
+
+    <header class="topbar">
+        <div class="brand">PTK <span>| Administration</span></div>
+
+        <div class="topbar-actions">
+            <a href="dashboard.html">Tableau de bord</a>
+            <button class="logout-btn" id="logout-btn" type="button">
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <main id="admin-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>Messages reçus</h1>
+                <p class="subtitle">
+                    Consultez et gérez les messages envoyés depuis le site PTK.
+                </p>
+            </div>
+
+            <button class="refresh-btn" id="refresh-btn" type="button">
+                Actualiser
+            </button>
+        </div>
+
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+        <section class="stats" aria-label="Statistiques des messages">
+            <div class="stat-card">
+                <span>Total des messages</span>
+                <strong id="stat-total">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Nouveaux messages</span>
+                <strong id="stat-new">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>En traitement</span>
+                <strong id="stat-processing">0</strong>
+            </div>
+        </section>
+
+        <section class="toolbar" aria-label="Filtres des messages">
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Rechercher un nom, un e-mail ou un sujet..."
+                aria-label="Rechercher un message"
+            >
+
+            <select id="status-filter" aria-label="Filtrer par statut">
+                <option value="">Tous les statuts</option>
+                <option value="nouveau">Nouveaux</option>
+                <option value="lu">Lus</option>
+                <option value="en_traitement">En traitement</option>
+                <option value="traite">Traités</option>
+            </select>
+        </section>
+
+        <section id="message-list" class="message-list">
+            <div class="loading-state">Chargement des messages...</div>
+        </section>
+
+    </main>
+
+    <footer>
+        Passerelle Tech Kédougou — Administration
+    </footer>
+
+</div>
+
+<div id="access-error" class="empty-state access-error" hidden>
+    <strong>Accès non autorisé</strong>
+    Votre session ne dispose pas des droits nécessaires pour accéder à cette page.
+    <p><a href="login.html">Retour à la connexion</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const supabase = window.ptkSupabase;
+
+    const adminShell = document.getElementById("admin-shell");
+    const loading = document.getElementById("chargement");
+    const accessError = document.getElementById("access-error");
+    const messageList = document.getElementById("message-list");
+    const notice = document.getElementById("notice");
+
+    const searchInput = document.getElementById("search-input");
+    const statusFilter = document.getElementById("status-filter");
+    const refreshButton = document.getElementById("refresh-btn");
+    const logoutButton = document.getElementById("logout-btn");
+
+    const statTotal = document.getElementById("stat-total");
+    const statNew = document.getElementById("stat-new");
+    const statProcessing = document.getElementById("stat-processing");
+
+    const statutsAutorises = [
+        "nouveau",
+        "lu",
+        "en_traitement",
+        "traite"
+    ];
+
+    let messages = [];
+    let chargementEnCours = false;
+    let modificationEnCours = false;
+    let timerNotice = null;
+
+    function afficherNotice(texte, type = "success") {
+        clearTimeout(timerNotice);
+
+        notice.textContent = texte;
+        notice.className = "notice " + type;
+
+        timerNotice = setTimeout(() => {
+            notice.className = "notice";
+            notice.textContent = "";
+        }, 5000);
+    }
+
+    function echapperHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function dateLisible(value) {
+        if (!value) return "Date inconnue";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "Date inconnue";
+
+        return date.toLocaleString("fr-FR", {
+            dateStyle: "long",
+            timeStyle: "short"
+        });
+    }
+
+    function nomStatut(statut) {
+        const labels = {
+            nouveau: "Nouveau",
+            lu: "Lu",
+            en_traitement: "En traitement",
+            traite: "Traité"
+        };
+
+        return labels[statut] || "Statut inconnu";
+    }
+
+    async function verifierAcces() {
+        if (!supabase) {
+            throw new Error("La configuration Supabase est introuvable.");
+        }
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData.session?.user;
+
+        if (!user) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: admin, error: adminError } = await supabase
+            .from("admin_users")
+            .select("role")
+            .eq("user_id", user.id)
+            .eq("role", "president")
+            .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin) {
+            await supabase.auth.signOut();
+            accessError.hidden = false;
+            return false;
+        }
+
+        return true;
+    }
+
+    function actualiserStatistiques() {
+        statTotal.textContent = messages.length;
+
+        statNew.textContent =
+            messages.filter(message => message.statut === "nouveau").length;
+
+        statProcessing.textContent =
+            messages.filter(message => message.statut === "en_traitement").length;
+    }
+
+    function afficherMessages() {
+        const recherche = searchInput.value.trim().toLowerCase();
+        const statutRecherche = statusFilter.value;
+
+        const resultats = messages.filter(message => {
+            const correspondRecherche = [
+                message.nom,
+                message.email,
+                message.sujet,
+                message.message
+            ].some(value =>
+                String(value ?? "").toLowerCase().includes(recherche)
+            );
+
+            const correspondStatut =
+                !statutRecherche || message.statut === statutRecherche;
+
+            return correspondRecherche && correspondStatut;
+        });
+
+        actualiserStatistiques();
+
+        if (resultats.length === 0) {
+            messageList.innerHTML = `
+                <div class="empty-state">
+                    <strong>Aucun message trouvé</strong>
+                    Aucun message ne correspond à votre recherche ou à ce filtre.
+                </div>
+            `;
+            return;
+        }
+
+        messageList.innerHTML = resultats.map(message => `
+            <article class="message-card">
+                <div class="message-header">
+                    <div>
+                        <h2>${echapperHTML(message.sujet)}</h2>
+
+                        <div class="message-meta">
+                            De : <strong>${echapperHTML(message.nom)}</strong><br>
+                            E-mail : ${echapperHTML(message.email)}<br>
+                            Reçu le : ${echapperHTML(dateLisible(message.created_at))}
+                        </div>
+                    </div>
+
+                    <span class="status status-${echapperHTML(message.statut)}">
+                        ${echapperHTML(nomStatut(message.statut))}
+                    </span>
+                </div>
+
+                <div class="message-content">${echapperHTML(message.message)}</div>
+
+                <div class="message-actions">
+                    <span class="message-meta">Gestion du statut</span>
+
+                    <label>
+                        Statut :
+                        <select
+                            class="message-status"
+                            data-id="${echapperHTML(message.id)}"
+                            aria-label="Modifier le statut du message"
+                            ${modificationEnCours ? "disabled" : ""}
+                        >
+                            <option value="nouveau" ${message.statut === "nouveau" ? "selected" : ""}>Nouveau</option>
+                            <option value="lu" ${message.statut === "lu" ? "selected" : ""}>Lu</option>
+                            <option value="en_traitement" ${message.statut === "en_traitement" ? "selected" : ""}>En traitement</option>
+                            <option value="traite" ${message.statut === "traite" ? "selected" : ""}>Traité</option>
+                        </select>
+                    </label>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    async function chargerMessages() {
+        if (chargementEnCours || modificationEnCours) return;
+
+        chargementEnCours = true;
+        refreshButton.disabled = true;
+
+        messageList.innerHTML =
+            '<div class="loading-state">Chargement des messages...</div>';
+
+        try {
+            const { data, error } = await supabase
+                .from("messages_contact")
+                .select("id, nom, email, sujet, message, statut, created_at")
+                .order("created_at", { ascending: false });
+
+            if (error) throw error;
+
+            messages = data || [];
+            afficherMessages();
+
+        } catch (error) {
+            console.error("Erreur de chargement :", error);
+
+            messageList.innerHTML = `
+                <div class="empty-state">
+                    <strong>Impossible de charger les messages</strong>
+                    Vérifiez votre connexion et les autorisations Supabase, puis réessayez.
+                </div>
+            `;
+
+            afficherNotice(
+                "Une erreur est survenue pendant le chargement des messages.",
+                "error"
+            );
+
+        } finally {
+            chargementEnCours = false;
+            refreshButton.disabled = false;
+        }
+    }
+
+    async function modifierStatut(select) {
+        if (modificationEnCours || chargementEnCours) return;
+
+        const id = select.dataset.id;
+        const nouveauStatut = select.value;
+
+        const messageActuel = messages.find(
+            message => String(message.id) === String(id)
+        );
+
+        if (!messageActuel) {
+            afficherNotice("Message introuvable.", "error");
+            afficherMessages();
+            return;
+        }
+
+        const ancienStatut = messageActuel.statut;
+
+        if (!statutsAutorises.includes(nouveauStatut)) {
+            afficherNotice("Le statut demandé n'est pas valide.", "error");
+            afficherMessages();
+            return;
+        }
+
+        if (nouveauStatut === ancienStatut) return;
+
+        modificationEnCours = true;
+        afficherMessages();
+
+        try {
+            const { data, error } = await supabase
+                .from("messages_contact")
+                .update({ statut: nouveauStatut })
+                .eq("id", id)
+                .select("id, statut")
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                throw new Error("La modification n'a pas été confirmée.");
+            }
+
+            messageActuel.statut = data.statut;
+
+            afficherNotice("Le statut du message a été mis à jour.");
+        } catch (error) {
+            console.error("Erreur de modification :", error);
+
+            afficherNotice(
+                "La modification du statut a échoué. Vérifiez vos droits et réessayez.",
+                "error"
+            );
+        } finally {
+            modificationEnCours = false;
+            afficherMessages();
+        }
+    }
+
+    messageList.addEventListener("change", async event => {
+        const select = event.target.closest(".message-status");
+
+        if (!select) return;
+
+        await modifierStatut(select);
+    });
+
+    searchInput.addEventListener("input", afficherMessages);
+    statusFilter.addEventListener("change", afficherMessages);
+
+    refreshButton.addEventListener("click", chargerMessages);
+
+    logoutButton.addEventListener("click", async () => {
+        if (!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
+
+        logoutButton.disabled = true;
+
+        try {
+            const { error } = await supabase.auth.signOut();
+
+            if (error) throw error;
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+            console.error("Erreur de déconnexion :", error);
+
+            afficherNotice(
+                "La déconnexion a échoué. Réessayez.",
+                "error"
+            );
+
+            logoutButton.disabled = false;
+        }
+    });
+
+    try {
+        const accesAutorise = await verifierAcces();
+
+        if (!accesAutorise) return;
+
+        adminShell.hidden = false;
+        loading.hidden = true;
+
+        await chargerMessages();
+
+    } catch (error) {
+        console.error("Erreur de vérification de l'accès :", error);
+
+        loading.hidden = true;
+        accessError.hidden = false;
+    }
+});
+</script>
+
+</body>
+</html>

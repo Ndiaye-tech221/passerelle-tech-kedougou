@@ -1,0 +1,1256 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#003A79">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Personnes formées | Administration PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --background: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #172033;
+            --muted: #68778D;
+            --line: #E1E8F0;
+            --green: #168653;
+            --red: #C53D45;
+            --radius: 16px;
+            --shadow: 0 5px 20px rgba(0, 35, 80, .06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: var(--blue);
+            color: white;
+            padding: 28px 17px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            padding: 0 12px 28px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+            margin-bottom: 25px;
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #D3E3F5;
+            font-size: 12px;
+        }
+
+        .nav-title {
+            color: #B8CBE0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            padding: 0 12px;
+            margin: 22px 0 10px;
+            text-transform: uppercase;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #E7F0FA;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255,255,255,.14);
+            color: white;
+        }
+
+        .nav a.active {
+            border-left: 3px solid var(--gold);
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            color: var(--blue);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .logout {
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--red);
+            padding: 10px 15px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card,
+        .panel {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card {
+            padding: 21px;
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 29px;
+            color: var(--blue);
+            margin-top: 9px;
+        }
+
+        .panel {
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header {
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            font-size: 17px;
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .panel-header p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #34445B;
+        }
+
+        input, select {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 12px;
+            background: white;
+            color: var(--text);
+            outline: none;
+            font-size: 13px;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--blue-light);
+            box-shadow: 0 0 0 3px rgba(7,87,166,.09);
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .checkbox-field input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--blue);
+        }
+
+        .checkbox-field label {
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            border: 0;
+            background: var(--blue);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-btn:hover {
+            background: var(--blue-light);
+            transform: translateY(-1px);
+        }
+
+        .primary-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .message.success {
+            display: block;
+            color: #12663F;
+            background: #E8F7EF;
+        }
+
+        .message.error {
+            display: block;
+            color: #A52C36;
+            background: #FCEBED;
+        }
+
+        .table-tools {
+            margin-bottom: 15px;
+        }
+
+        .table-tools input {
+            max-width: 350px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 13px 12px;
+            background: #F7F9FC;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--line);
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        td strong {
+            color: var(--blue);
+        }
+
+        .certificate {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .certificate.yes {
+            background: #E8F7EF;
+            color: var(--green);
+        }
+
+        .certificate.no {
+            background: #FFF4DD;
+            color: #986300;
+        }
+
+        .source-badge {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: #EAF2FC;
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+        }
+
+        .loading {
+            color: var(--muted);
+            font-size: 12px;
+            padding: 15px 0;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 17px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+                margin-bottom: 12px;
+            }
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-title {
+                display: none;
+            }
+
+            .nav a {
+                padding: 9px 10px;
+                font-size: 11px;
+                margin: 0;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .topbar h1 {
+                font-size: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <strong>PTK Administration</strong>
+            <span>Passerelle Tech Kédougou</span>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-title">Général</div>
+            <a href="dashboard.html">Tableau de bord</a>
+
+            <div class="nav-title">Gestion du site</div>
+            <a href="contenus.html">Contenus</a>
+            <a href="programmes.html">Programmes</a>
+            <a href="formations.html">Formations</a>
+
+            <div class="nav-title">Participants</div>
+            <a href="inscriptions.html">Candidatures</a>
+            <a href="personnes-formees.html" class="active">Personnes formées</a>
+            <a href="demandes.html">Demandes</a>
+
+            <div class="nav-title">Communication</div>
+            <a href="messages.html">Messages</a>
+            <a href="../index.html" target="_blank">Voir le site</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Personnes formées</h1>
+                <p>Suivi des participants ayant terminé une formation PTK.</p>
+            </div>
+
+            <button class="logout" id="logoutBtn">Déconnexion</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Participations réussies</span>
+                <strong id="totalParticipations">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Personnes distinctes formées</span>
+                <strong id="totalPersonnes">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Certificats délivrés</span>
+                <strong id="totalCertificats">—</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Enregistrer une personne formée</h2>
+                <p>
+                    Sélectionne un candidat accepté ou une inscription officielle
+                    acceptée, puis confirme la fin effective de sa formation.
+                </p>
+            </div>
+
+            <div id="formMessage" class="message"></div>
+
+            <form id="personneForm">
+                <div class="form-grid">
+
+                    <div class="field full">
+                        <label for="inscriptionSelect">Participant accepté *</label>
+                        <select id="inscriptionSelect" required>
+                            <option value="">Chargement des participants...</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="dateFin">Date de fin effective *</label>
+                        <input type="date" id="dateFin" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Certificat</label>
+                        <div class="checkbox-field">
+                            <input type="checkbox" id="certificat">
+                            <label for="certificat">Certificat délivré</label>
+                        </div>
+                    </div>
+
+                    <div class="field full">
+                        <button type="submit" class="primary-btn" id="saveBtn">
+                            Enregistrer la formation terminée
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Historique des personnes formées</h2>
+                <p>Liste des participations confirmées comme terminées.</p>
+            </div>
+
+            <div class="table-tools">
+                <input
+                    type="search"
+                    id="searchHistory"
+                    placeholder="Rechercher un participant ou une formation..."
+                >
+            </div>
+
+            <div id="historyMessage" class="loading">
+                Chargement de l'historique...
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Participant</th>
+                            <th>Formation</th>
+                            <th>Origine</th>
+                            <th>Date de fin</th>
+                            <th>Certificat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="5" class="empty">Chargement...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+(() => {
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        const clientPTK = window.ptkSupabase;
+
+        const inscriptionSelect = document.getElementById("inscriptionSelect");
+        const personneForm = document.getElementById("personneForm");
+        const saveBtn = document.getElementById("saveBtn");
+        const formMessage = document.getElementById("formMessage");
+        const historyMessage = document.getElementById("historyMessage");
+        const historyBody = document.getElementById("historyBody");
+        const searchHistory = document.getElementById("searchHistory");
+
+        let historyRows = [];
+
+        function showMessage(element, message, type) {
+            element.textContent = message;
+            element.className = "message " + type;
+        }
+
+        function formatDate(value) {
+            if (!value) return "—";
+
+            const parts = value.split("-");
+            if (parts.length !== 3) return value;
+
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function localToday() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+        }
+
+        function addOption(select, value, label) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            select.appendChild(option);
+        }
+
+        function addCell(row, value, strong = false) {
+            const cell = document.createElement("td");
+
+            if (strong) {
+                const bold = document.createElement("strong");
+                bold.textContent = value || "—";
+                cell.appendChild(bold);
+            } else {
+                cell.textContent = value || "—";
+            }
+
+            row.appendChild(cell);
+            return cell;
+        }
+
+        function showEmptyHistory(message) {
+            historyBody.replaceChildren();
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 5;
+            cell.className = "empty";
+            cell.textContent = message;
+
+            row.appendChild(cell);
+            historyBody.appendChild(row);
+        }
+
+        function renderHistory() {
+            const query = searchHistory.value.trim().toLowerCase();
+
+            const filtered = historyRows.filter(item => {
+                const text = [
+                    item.nom,
+                    item.email,
+                    item.formation,
+                    item.origine
+                ].join(" ").toLowerCase();
+
+                return text.includes(query);
+            });
+
+            historyBody.replaceChildren();
+
+            if (!filtered.length) {
+                showEmptyHistory(
+                    historyRows.length
+                        ? "Aucun résultat pour cette recherche."
+                        : "Aucune personne formée enregistrée pour le moment."
+                );
+                return;
+            }
+
+            filtered.forEach(item => {
+                const row = document.createElement("tr");
+
+                const nameCell = addCell(row, item.nom, true);
+
+                const email = document.createElement("small");
+                email.textContent = item.email;
+                email.style.display = "block";
+                email.style.color = "#68778D";
+                email.style.marginTop = "4px";
+                nameCell.appendChild(email);
+
+                addCell(row, item.formation);
+
+                const sourceCell = document.createElement("td");
+                const sourceBadge = document.createElement("span");
+                sourceBadge.className = "source-badge";
+                sourceBadge.textContent = item.origine;
+                sourceCell.appendChild(sourceBadge);
+                row.appendChild(sourceCell);
+
+                addCell(row, formatDate(item.date_fin));
+
+                const certificateCell = document.createElement("td");
+                const badge = document.createElement("span");
+
+                badge.className = "certificate " +
+                    (item.certificat ? "yes" : "no");
+
+                badge.textContent = item.certificat
+                    ? "Délivré"
+                    : "Non délivré";
+
+                certificateCell.appendChild(badge);
+                row.appendChild(certificateCell);
+
+                historyBody.appendChild(row);
+            });
+        }
+
+        async function verifierAcces() {
+            if (!clientPTK) {
+                throw new Error(
+                    "Connexion Supabase introuvable. Vérifie supabase-config.js."
+                );
+            }
+
+            const { data: sessionData, error: sessionError } =
+                await clientPTK.auth.getSession();
+
+            if (sessionError) throw sessionError;
+
+            const session = sessionData.session;
+
+            if (!session) {
+                window.location.href = "login.html";
+                return false;
+            }
+
+            const { data: admin, error: adminError } = await clientPTK
+                .from("admin_users")
+                .select("user_id, role")
+                .eq("user_id", session.user.id)
+                .eq("role", "president")
+                .maybeSingle();
+
+            if (adminError) throw adminError;
+
+            if (!admin) {
+                await clientPTK.auth.signOut();
+                window.location.href = "login.html";
+                return false;
+            }
+
+            return true;
+        }
+
+        // Charge les candidats acceptés des deux parcours.
+        async function chargerCandidats() {
+            inscriptionSelect.replaceChildren();
+            addOption(
+                inscriptionSelect,
+                "",
+                "Chargement des participants..."
+            );
+
+            const [
+                inscriptionsResult,
+                campsResult,
+                dejaFormesResult
+            ] = await Promise.all([
+
+                clientPTK
+                    .from("inscriptions")
+                    .select("id, nom_complet, email, formation_id")
+                    .eq("statut", "acceptee")
+                    .order("nom_complet", { ascending: true }),
+
+                clientPTK
+                    .from("candidatures_camp")
+                    .select("id, prenom, nom, email, camp_id")
+                    .eq("statut", "acceptee")
+                    .order("nom", { ascending: true }),
+
+                clientPTK
+                    .from("personnes_formees")
+                    .select("inscription_id, candidature_camp_id")
+            ]);
+
+            if (inscriptionsResult.error) throw inscriptionsResult.error;
+            if (campsResult.error) throw campsResult.error;
+            if (dejaFormesResult.error) throw dejaFormesResult.error;
+
+            const inscriptions = inscriptionsResult.data || [];
+            const candidatsCamp = campsResult.data || [];
+            const dejaFormes = dejaFormesResult.data || [];
+
+            const inscriptionsDejaFormees = new Set(
+                dejaFormes
+                    .filter(item => item.inscription_id !== null)
+                    .map(item => String(item.inscription_id))
+            );
+
+            const candidaturesDejaFormees = new Set(
+                dejaFormes
+                    .filter(item => item.candidature_camp_id !== null)
+                    .map(item => String(item.candidature_camp_id))
+            );
+
+            // Récupérer les formations des inscriptions officielles.
+            const formationIds = [
+                ...new Set(
+                    inscriptions.map(item => item.formation_id)
+                )
+            ];
+
+            // Les candidatures du Camp utilisent camp_id.
+            const campIds = [
+                ...new Set(
+                    candidatsCamp.map(item => item.camp_id)
+                )
+            ];
+
+            const tousLesIds = [
+                ...new Set([...formationIds, ...campIds])
+            ];
+
+            let formations = [];
+
+            if (tousLesIds.length) {
+                const { data, error } = await clientPTK
+                    .from("formations")
+                    .select("id, nom")
+                    .in("id", tousLesIds);
+
+                if (error) throw error;
+                formations = data || [];
+            }
+
+            const formationsMap = new Map(
+                formations.map(item => [
+                    String(item.id),
+                    item.nom
+                ])
+            );
+
+            inscriptionSelect.replaceChildren();
+
+            addOption(
+                inscriptionSelect,
+                "",
+                "Sélectionner un participant"
+            );
+
+            // Inscriptions officielles acceptées.
+            const inscriptionsDisponibles = inscriptions.filter(
+                item => !inscriptionsDejaFormees.has(String(item.id))
+            );
+
+            // Candidatures au Camp acceptées.
+            const campsDisponibles = candidatsCamp.filter(
+                item => !candidaturesDejaFormees.has(String(item.id))
+            );
+
+            if (inscriptionsDisponibles.length) {
+                const groupe = document.createElement("optgroup");
+                groupe.label = "Inscriptions officielles";
+
+                inscriptionsDisponibles.forEach(item => {
+                    const formation = formationsMap.get(
+                        String(item.formation_id)
+                    ) || "Formation non renseignée";
+
+                    const label =
+                        `${item.nom_complet} — ${formation} (${item.email})`;
+
+                    const option = document.createElement("option");
+                    option.value = `inscription:${item.id}`;
+                    option.textContent = label;
+                    groupe.appendChild(option);
+                });
+
+                inscriptionSelect.appendChild(groupe);
+            }
+
+            if (campsDisponibles.length) {
+                const groupe = document.createElement("optgroup");
+                groupe.label = "Camp technologique";
+
+                campsDisponibles.forEach(item => {
+                    const formation = formationsMap.get(
+                        String(item.camp_id)
+                    ) || "Camp technologique";
+
+                    const nomComplet =
+                        `${item.prenom} ${item.nom}`.trim();
+
+                    const option = document.createElement("option");
+                    option.value = `camp:${item.id}`;
+                    option.textContent =
+                        `${nomComplet} — ${formation} (${item.email})`;
+
+                    groupe.appendChild(option);
+                });
+
+                inscriptionSelect.appendChild(groupe);
+            }
+
+            if (
+                !inscriptionsDisponibles.length &&
+                !campsDisponibles.length
+            ) {
+                addOption(
+                    inscriptionSelect,
+                    "",
+                    "Aucun participant accepté disponible"
+                );
+            }
+        }
+
+        // Charge l'historique des deux sources.
+        async function chargerHistorique() {
+            historyMessage.textContent = "Chargement de l'historique...";
+
+            const { data: personnes, error: personnesError } =
+                await clientPTK
+                    .from("personnes_formees")
+                    .select(
+                        "id, inscription_id, candidature_camp_id, date_fin_effective, certificat_delivre"
+                    )
+                    .order("date_fin_effective", { ascending: false });
+
+            if (personnesError) throw personnesError;
+
+            const lignes = personnes || [];
+
+            const inscriptionIds = [
+                ...new Set(
+                    lignes
+                        .filter(item => item.inscription_id !== null)
+                        .map(item => item.inscription_id)
+                )
+            ];
+
+            const candidatureIds = [
+                ...new Set(
+                    lignes
+                        .filter(item => item.candidature_camp_id !== null)
+                        .map(item => item.candidature_camp_id)
+                )
+            ];
+
+            let inscriptions = [];
+            let candidatures = [];
+
+            if (inscriptionIds.length) {
+                const { data, error } = await clientPTK
+                    .from("inscriptions")
+                    .select("id, nom_complet, email, formation_id")
+                    .in("id", inscriptionIds);
+
+                if (error) throw error;
+                inscriptions = data || [];
+            }
+
+            if (candidatureIds.length) {
+                const { data, error } = await clientPTK
+                    .from("candidatures_camp")
+                    .select("id, prenom, nom, email, camp_id")
+                    .in("id", candidatureIds);
+
+                if (error) throw error;
+                candidatures = data || [];
+            }
+
+            const inscriptionsMap = new Map(
+                inscriptions.map(item => [
+                    String(item.id),
+                    item
+                ])
+            );
+
+            const candidaturesMap = new Map(
+                candidatures.map(item => [
+                    String(item.id),
+                    item
+                ])
+            );
+
+            const formationIds = [
+                ...new Set([
+                    ...inscriptions.map(item => item.formation_id),
+                    ...candidatures.map(item => item.camp_id)
+                ])
+            ];
+
+            let formations = [];
+
+            if (formationIds.length) {
+                const { data, error } = await clientPTK
+                    .from("formations")
+                    .select("id, nom")
+                    .in("id", formationIds);
+
+                if (error) throw error;
+                formations = data || [];
+            }
+
+            const formationsMap = new Map(
+                formations.map(item => [
+                    String(item.id),
+                    item.nom
+                ])
+            );
+
+            historyRows = lignes.map(personne => {
+
+                if (personne.candidature_camp_id) {
+                    const candidature = candidaturesMap.get(
+                        String(personne.candidature_camp_id)
+                    );
+
+                    return {
+                        nom: candidature
+                            ? `${candidature.prenom} ${candidature.nom}`.trim()
+                            : "Candidat introuvable",
+
+                        email: candidature?.email || "",
+
+                        formation: candidature
+                            ? formationsMap.get(String(candidature.camp_id))
+                                || "Camp technologique"
+                            : "Formation inconnue",
+
+                        origine: "Camp technologique",
+                        date_fin: personne.date_fin_effective,
+                        certificat: personne.certificat_delivre
+                    };
+                }
+
+                const inscription = inscriptionsMap.get(
+                    String(personne.inscription_id)
+                );
+
+                return {
+                    nom: inscription?.nom_complet || "Participant introuvable",
+                    email: inscription?.email || "",
+
+                    formation: inscription
+                        ? formationsMap.get(String(inscription.formation_id))
+                            || "Formation inconnue"
+                        : "Formation inconnue",
+
+                    origine: "Inscription officielle",
+                    date_fin: personne.date_fin_effective,
+                    certificat: personne.certificat_delivre
+                };
+            });
+
+            const totalParticipations = historyRows.length;
+
+            const emailsUniques = new Set(
+                historyRows
+                    .map(item => item.email.trim().toLowerCase())
+                    .filter(Boolean)
+            );
+
+            const totalCertificats = historyRows.filter(
+                item => item.certificat
+            ).length;
+
+            document.getElementById("totalParticipations").textContent =
+                totalParticipations;
+
+            document.getElementById("totalPersonnes").textContent =
+                emailsUniques.size;
+
+            document.getElementById("totalCertificats").textContent =
+                totalCertificats;
+
+            historyMessage.textContent =
+                `${totalParticipations} participation(s) enregistrée(s).`;
+
+            renderHistory();
+        }
+
+        // Enregistrement d'une formation terminée.
+        personneForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            formMessage.className = "message";
+
+            const selectedValue = inscriptionSelect.value;
+            const dateFin = document.getElementById("dateFin").value;
+            const certificat =
+                document.getElementById("certificat").checked;
+
+            if (!selectedValue || !dateFin) {
+                showMessage(
+                    formMessage,
+                    "Sélectionne un participant et renseigne la date de fin.",
+                    "error"
+                );
+                return;
+            }
+
+            if (dateFin > localToday()) {
+                showMessage(
+                    formMessage,
+                    "La date de fin ne peut pas être dans le futur.",
+                    "error"
+                );
+                return;
+            }
+
+            const [source, identifiant] = selectedValue.split(":");
+
+            if (
+                !["camp", "inscription"].includes(source) ||
+                !identifiant
+            ) {
+                showMessage(
+                    formMessage,
+                    "Le participant sélectionné est invalide.",
+                    "error"
+                );
+                return;
+            }
+
+            const donnees = {
+                inscription_id: source === "inscription"
+                    ? Number(identifiant)
+                    : null,
+
+                candidature_camp_id: source === "camp"
+                    ? identifiant
+                    : null,
+
+                date_fin_effective: dateFin,
+                certificat_delivre: certificat
+            };
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Enregistrement...";
+
+            try {
+                const { error } = await clientPTK
+                    .from("personnes_formees")
+                    .insert(donnees);
+
+                if (error) throw error;
+
+                showMessage(
+                    formMessage,
+                    "La formation terminée a été enregistrée avec succès.",
+                    "success"
+                );
+
+                personneForm.reset();
+                document.getElementById("dateFin").value = localToday();
+
+                await Promise.all([
+                    chargerCandidats(),
+                    chargerHistorique()
+                ]);
+
+            } catch (error) {
+                console.error(
+                    "Erreur enregistrement personne formée :",
+                    error
+                );
+
+                if (error.code === "23505") {
+                    showMessage(
+                        formMessage,
+                        "Ce participant est déjà enregistré comme formation terminée.",
+                        "error"
+                    );
+                } else {
+                    showMessage(
+                        formMessage,
+                        error.message ||
+                        "Une erreur est survenue pendant l'enregistrement.",
+                        "error"
+                    );
+                }
+
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent =
+                    "Enregistrer la formation terminée";
+            }
+        });
+
+        searchHistory.addEventListener("input", renderHistory);
+
+        document.getElementById("logoutBtn").addEventListener(
+            "click",
+            async () => {
+                const { error } = await clientPTK.auth.signOut();
+
+                if (error) {
+                    alert("Impossible de se déconnecter : " + error.message);
+                    return;
+                }
+
+                window.location.href = "login.html";
+            }
+        );
+
+        try {
+            const accesAutorise = await verifierAcces();
+
+            if (!accesAutorise) return;
+
+            document.getElementById("dateFin").value = localToday();
+
+            await Promise.all([
+                chargerCandidats(),
+                chargerHistorique()
+            ]);
+
+        } catch (error) {
+            console.error(
+                "Erreur page personnes formées :",
+                error
+            );
+
+            historyMessage.textContent =
+                "Impossible de charger les données : " + error.message;
+
+            showMessage(
+                formMessage,
+                "Erreur de chargement : " + error.message,
+                "error"
+            );
+        }
+    });
+})();
+</script>
+
+</body>
+</html>

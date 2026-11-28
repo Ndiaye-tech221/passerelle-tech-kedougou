@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#003A79">
+
+    <title>Demandes de participation | Administration PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #172033;
+            --muted: #64748B;
+            --line: #E2E8F0;
+            --green: #15803D;
+            --red: #DC2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .topbar {
+            background: var(--blue);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #DCE9F8;
+        }
+
+        .logout {
+            border: 1px solid rgba(255,255,255,.35);
+            background: transparent;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        main {
+            width: min(1200px, 92%);
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--blue);
+            font-size: clamp(24px, 4vw, 32px);
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--blue);
+            border: 1px solid var(--line);
+            background: white;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .back-link:hover {
+            border-color: var(--blue);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid var(--line);
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .stat-card strong {
+            font-size: 27px;
+            color: var(--blue);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 12px 14px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .toolbar select {
+            min-width: 190px;
+        }
+
+        .toolbar input:focus,
+        .toolbar select:focus {
+            border-color: var(--blue-light);
+        }
+
+        .message {
+            display: none;
+            padding: 13px 15px;
+            margin-bottom: 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.success {
+            display: block;
+            color: #166534;
+            background: #DCFCE7;
+        }
+
+        .message.error {
+            display: block;
+            color: #991B1B;
+            background: #FEE2E2;
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 19px 20px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-header h2 {
+            font-size: 16px;
+            color: var(--blue);
+        }
+
+        .table-header span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--line);
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #F8FAFC;
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        .candidate {
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        .email {
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status.nouveau {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .status.lu {
+            background: #EDE9FE;
+            color: #6D28D9;
+        }
+
+        .status.en_traitement {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status.accepte {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .status.refuse {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .status.cloture {
+            background: #E2E8F0;
+            color: #475569;
+        }
+
+        .action-btn {
+            border: none;
+            background: var(--blue);
+            color: white;
+            border-radius: 7px;
+            padding: 8px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: var(--blue-light);
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, .65);
+            padding: 20px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: min(560px, 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+        }
+
+        .modal-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .modal-heading h2 {
+            color: var(--blue);
+            font-size: 19px;
+        }
+
+        .close-modal {
+            border: none;
+            background: #F1F5F9;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+        .detail {
+            margin-bottom: 16px;
+        }
+
+        .detail label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .detail p {
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .modal select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            margin-top: 8px;
+        }
+
+        .save-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: var(--blue);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .save-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            main {
+                margin: 25px auto;
+            }
+
+            .stats {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-card strong {
+                font-size: 23px;
+            }
+
+            .topbar {
+                padding: 15px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">PTK <span>ADMINISTRATION</span></div>
+
+    <div class="topbar-right">
+        <span class="user-email" id="user-email">Vérification...</span>
+        <button class="logout" id="logout-btn" type="button">Déconnexion</button>
+    </div>
+</header>
+
+<main id="admin-app" hidden>
+
+    <section class="page-heading">
+        <div>
+            <h1>Demandes de participation</h1>
+            <p class="subtitle">
+                Consulte les manifestations d'intérêt et assure leur suivi.
+                Ces demandes ne constituent pas des inscriptions officielles.
+            </p>
+        </div>
+
+        <a class="back-link" href="dashboard.html">← Tableau de bord</a>
+    </section>
+
+    <section class="stats">
+        <article class="stat-card">
+            <p>Total des demandes</p>
+            <strong id="stat-total">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <p>Nouvelles demandes</p>
+            <strong id="stat-nouveau">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <p>En traitement</p>
+            <strong id="stat-traitement">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <p>Demandes acceptées</p>
+            <strong id="stat-accepte">0</strong>
+        </article>
+    </section>
+
+    <div id="page-message" class="message" role="status"></div>
+
+    <section class="toolbar">
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Rechercher un nom ou une adresse e-mail..."
+            aria-label="Rechercher une demande"
+        >
+
+        <select id="status-filter" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option>
+            <option value="nouveau">Nouveau</option>
+            <option value="lu">Lu</option>
+            <option value="en_traitement">En traitement</option>
+            <option value="accepte">Accepté</option>
+            <option value="refuse">Refusé</option>
+            <option value="cloture">Clôturé</option>
+        </select>
+
+        <select id="interest-filter" aria-label="Filtrer par intérêt">
+            <option value="">Tous les intérêts</option>
+            <option value="formation">Formations</option>
+            <option value="camp">Camp technologique</option>
+            <option value="benevolat">Bénévolat</option>
+            <option value="adhesion">Adhésion</option>
+            <option value="partenariat">Partenariat</option>
+            <option value="projet">Projet</option>
+            <option value="autre">Autre</option>
+        </select>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <h2>Liste des demandes</h2>
+            <span id="result-count">Chargement...</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>E-mail</th>
+                        <th>Centre d'intérêt</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="demands-list">
+                    <tr>
+                        <td colspan="6" class="loading">
+                            Chargement des demandes...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<div class="modal" id="demand-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h2 id="modal-title">Détail de la demande</h2>
+            <button class="close-modal" id="close-modal" type="button" aria-label="Fermer">×</button>
+        </div>
+
+        <div class="detail">
+            <label>Nom du candidat</label>
+            <p id="detail-name"></p>
+        </div>
+
+        <div class="detail">
+            <label>Adresse e-mail</label>
+            <p id="detail-email"></p>
+        </div>
+
+        <div class="detail">
+            <label>Centre d'intérêt</label>
+            <p id="detail-interest"></p>
+        </div>
+
+        <div class="detail">
+            <label>Message</label>
+            <p id="detail-message"></p>
+        </div>
+
+        <div class="detail">
+            <label>Date d'envoi</label>
+            <p id="detail-date"></p>
+        </div>
+
+        <div class="detail">
+            <label>Statut de la demande</label>
+
+            <select id="detail-status">
+                <option value="nouveau">Nouveau</option>
+                <option value="lu">Lu</option>
+                <option value="en_traitement">En traitement</option>
+                <option value="accepte">Accepté</option>
+                <option value="refuse">Refusé</option>
+                <option value="cloture">Clôturé</option>
+            </select>
+        </div>
+
+        <button class="save-btn" id="save-status" type="button">
+            Enregistrer le statut
+        </button>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const supabase = window.ptkSupabase;
+
+    const adminApp = document.getElementById("admin-app");
+    const userEmail = document.getElementById("user-email");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    const demandsList = document.getElementById("demands-list");
+    const searchInput = document.getElementById("search-input");
+    const statusFilter = document.getElementById("status-filter");
+    const interestFilter = document.getElementById("interest-filter");
+
+    const modal = document.getElementById("demand-modal");
+    const closeModalBtn = document.getElementById("close-modal");
+    const saveStatusBtn = document.getElementById("save-status");
+    const detailStatus = document.getElementById("detail-status");
+
+    let demandes = [];
+    let demandeSelectionnee = null;
+    let messageTimer = null;
+
+    const statuts = {
+        nouveau: "Nouveau",
+        lu: "Lu",
+        en_traitement: "En traitement",
+        accepte: "Accepté",
+        refuse: "Refusé",
+        cloture: "Clôturé"
+    };
+
+    const interets = {
+        formation: "Formations numériques",
+        camp: "Camp technologique",
+        benevolat: "Bénévolat",
+        adhesion: "Adhésion",
+        partenariat: "Partenariat",
+        projet: "Proposition de projet",
+        autre: "Autre"
+    };
+
+    function afficherMessage(texte, type = "success") {
+        const element = document.getElementById("page-message");
+
+        clearTimeout(messageTimer);
+
+        element.textContent = texte;
+        element.className = "message " + type;
+
+        messageTimer = setTimeout(() => {
+            element.className = "message";
+            element.textContent = "";
+        }, 6000);
+    }
+
+    function formaterDate(date) {
+        if (!date) return "Date inconnue";
+
+        return new Date(date).toLocaleString("fr-FR", {
+            dateStyle: "short",
+            timeStyle: "short"
+        });
+    }
+
+    function creerCellule(texte, classe = "") {
+        const td = document.createElement("td");
+        td.textContent = texte ?? "";
+        if (classe) td.className = classe;
+        return td;
+    }
+
+    function mettreAJourStatistiques() {
+        document.getElementById("stat-total").textContent = demandes.length;
+
+        document.getElementById("stat-nouveau").textContent =
+            demandes.filter(d => d.statut === "nouveau").length;
+
+        document.getElementById("stat-traitement").textContent =
+            demandes.filter(d => d.statut === "en_traitement").length;
+
+        document.getElementById("stat-accepte").textContent =
+            demandes.filter(d => d.statut === "accepte").length;
+    }
+
+    function afficherDemandes() {
+        const recherche = searchInput.value.trim().toLowerCase();
+        const statut = statusFilter.value;
+        const interet = interestFilter.value;
+
+        const resultats = demandes.filter(demande => {
+            const correspondRecherche =
+                (demande.nom || "").toLowerCase().includes(recherche) ||
+                (demande.email || "").toLowerCase().includes(recherche);
+
+            const correspondStatut =
+                !statut || demande.statut === statut;
+
+            const correspondInteret =
+                !interet || demande.interet === interet;
+
+            return correspondRecherche &&
+                correspondStatut &&
+                correspondInteret;
+        });
+
+        demandsList.replaceChildren();
+
+        document.getElementById("result-count").textContent =
+            resultats.length + " résultat(s)";
+
+        if (resultats.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+
+            td.colSpan = 6;
+            td.className = "empty";
+            td.textContent = "Aucune demande ne correspond à votre recherche.";
+
+            tr.appendChild(td);
+            demandsList.appendChild(tr);
+            return;
+        }
+
+        resultats.forEach(demande => {
+            const tr = document.createElement("tr");
+
+            tr.appendChild(creerCellule(demande.nom, "candidate"));
+            tr.appendChild(creerCellule(demande.email, "email"));
+            tr.appendChild(creerCellule(interets[demande.interet] || demande.interet));
+            tr.appendChild(creerCellule(formaterDate(demande.created_at)));
+
+            const statusCell = document.createElement("td");
+            const badge = document.createElement("span");
+
+            badge.className = "status " + demande.statut;
+            badge.textContent = statuts[demande.statut] || demande.statut;
+
+            statusCell.appendChild(badge);
+            tr.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "action-btn";
+            button.textContent = "Consulter";
+
+            button.addEventListener("click", () => ouvrirDemande(demande.id));
+
+            actionCell.appendChild(button);
+            tr.appendChild(actionCell);
+
+            demandsList.appendChild(tr);
+        });
+    }
+
+    function ouvrirDemande(id) {
+        const demande = demandes.find(d => d.id === id);
+        if (!demande) return;
+
+        demandeSelectionnee = demande;
+
+        document.getElementById("detail-name").textContent = demande.nom;
+        document.getElementById("detail-email").textContent = demande.email;
+        document.getElementById("detail-interest").textContent =
+            interets[demande.interet] || demande.interet;
+
+        document.getElementById("detail-message").textContent = demande.message;
+        document.getElementById("detail-date").textContent =
+            formaterDate(demande.created_at);
+
+        detailStatus.value = demande.statut;
+
+        modal.classList.add("active");
+    }
+
+    function fermerModal() {
+        modal.classList.remove("active");
+        demandeSelectionnee = null;
+    }
+
+    async function chargerDemandes() {
+        demandsList.innerHTML = `
+            <tr>
+                <td colspan="6" class="loading">Chargement des demandes...</td>
+            </tr>
+        `;
+
+        const { data, error } = await supabase
+            .from("demandes_participation")
+            .select("id, nom, email, interet, message, statut, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        demandes = data || [];
+
+        mettreAJourStatistiques();
+        afficherDemandes();
+    }
+
+    async function verifierAcces() {
+        if (!supabase) {
+            throw new Error("Configuration Supabase indisponible.");
+        }
+
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData?.session?.user;
+
+        if (!user) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: admin, error: adminError } = await supabase
+            .from("admin_users")
+            .select("role")
+            .eq("user_id", user.id)
+            .eq("role", "president")
+            .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin) {
+            await supabase.auth.signOut();
+            window.location.replace("login.html");
+            return false;
+        }
+
+        userEmail.textContent = user.email || "Président PTK";
+        adminApp.hidden = false;
+
+        return true;
+    }
+
+    saveStatusBtn.addEventListener("click", async () => {
+        if (!demandeSelectionnee || saveStatusBtn.disabled) return;
+
+        const nouvelEtat = detailStatus.value;
+        const ancienEtat = demandeSelectionnee.statut;
+
+        if (nouvelEtat === ancienEtat) {
+            afficherMessage("Aucune modification du statut.", "success");
+            fermerModal();
+            return;
+        }
+
+        saveStatusBtn.disabled = true;
+        saveStatusBtn.textContent = "Enregistrement...";
+
+        try {
+            const { data, error } = await supabase
+                .from("demandes_participation")
+                .update({ statut: nouvelEtat })
+                .eq("id", demandeSelectionnee.id)
+                .select("id, statut")
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                throw new Error("Aucune demande n'a été modifiée.");
+            }
+
+            demandeSelectionnee.statut = data.statut;
+
+            const index = demandes.findIndex(
+                d => d.id === demandeSelectionnee.id
+            );
+
+            if (index !== -1) {
+                demandes[index].statut = data.statut;
+            }
+
+            mettreAJourStatistiques();
+            afficherDemandes();
+            fermerModal();
+
+            afficherMessage("Le statut de la demande a été mis à jour.");
+
+        } catch (error) {
+            console.error("Erreur de modification :", error);
+            afficherMessage(
+                "Impossible de modifier le statut. Vérifie ta connexion et tes autorisations.",
+                "error"
+            );
+        } finally {
+            saveStatusBtn.disabled = false;
+            saveStatusBtn.textContent = "Enregistrer le statut";
+        }
+    });
+
+    searchInput.addEventListener("input", afficherDemandes);
+    statusFilter.addEventListener("change", afficherDemandes);
+    interestFilter.addEventListener("change", afficherDemandes);
+
+    closeModalBtn.addEventListener("click", fermerModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) fermerModal();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") fermerModal();
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+        logoutBtn.disabled = true;
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            console.error("Erreur de déconnexion :", error);
+            afficherMessage("La déconnexion a échoué.", "error");
+            logoutBtn.disabled = false;
+            return;
+        }
+
+        window.location.replace("login.html");
+    });
+
+    try {
+        const accesAutorise = await verifierAcces();
+
+        if (!accesAutorise) return;
+
+        await chargerDemandes();
+
+    } catch (error) {
+        console.error("Erreur d'initialisation :", error);
+
+        adminApp.hidden = true;
+
+        window.alert(
+            "Impossible de charger l'administration. Vérifie la connexion Supabase et les autorisations."
+        );
+
+        window.location.replace("login.html");
+    }
+});
+</script>
+
+</body>
+</html>

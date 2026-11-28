@@ -1,0 +1,709 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#003A79">
+
+    <title>Candidature au Camp technologique | PTK</title>
+
+    <meta name="description" content="Déposez votre candidature pour participer au Camp technologique de Passerelle Tech Kédougou.">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" href="./favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/candidature-camp.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         EN-TÊTE
+    ========================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="index.html" class="brand">
+                <img src="Logo PTK.jpeg" alt="Logo Passerelle Tech Kédougou" class="brand-logo">
+                <span>Passerelle Tech <strong>Kédougou</strong></span>
+            </a>
+
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="site-nav">
+                <a href="index.html">Accueil</a>
+                <a href="A propos.html">À propos</a>
+                <a href="Formations.html">Formations</a>
+                <a href="Blog.html">Actualités</a>
+                <a href="Contact.html">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="application-page">
+
+        <!-- =========================
+             INTRODUCTION
+        ========================== -->
+        <section class="application-hero">
+            <div class="container application-hero-content">
+
+                <a href="Camp-technologique.html" class="application-back-link">
+                    <span aria-hidden="true">←</span>
+                    Retour au Camp technologique
+                </a>
+
+                <span class="application-eyebrow">
+                    PASSERELLE TECH KÉDOUGOU
+                </span>
+
+                <h1>
+                    Construis ton avenir
+                    <span>dans le numérique.</span>
+                </h1>
+
+                <p>
+                    Tu souhaites découvrir les technologies, développer tes compétences
+                    et réaliser des projets concrets ? Présente ta candidature au
+                    Camp technologique de Kédougou.
+                </p>
+
+                <div class="application-hero-points">
+                    <span>✓ Candidature en ligne</span>
+                    <span>✓ Sélection après clôture</span>
+                    <span>✓ Informations officielles par e-mail</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             FORMULAIRE
+        ========================== -->
+        <section class="application-section">
+            <div class="container">
+
+                <!-- Chargement / indisponibilité -->
+                <div id="camp-loading" class="application-message">
+                    <div class="application-loader"></div>
+                    <p>Vérification des candidatures disponibles...</p>
+                </div>
+
+                <div id="camp-unavailable" class="application-unavailable" hidden>
+                    <div class="application-unavailable-icon">!</div>
+
+                    <h2>Les candidatures ne sont pas ouvertes</h2>
+
+                    <p id="camp-unavailable-message">
+                        Les candidatures au Camp technologique ne sont pas disponibles actuellement.
+                        Consultez la présentation du Camp pour suivre les prochaines annonces.
+                    </p>
+
+                    <a href="Camp-technologique.html" class="btn btn-primary">
+                        Découvrir le Camp
+                    </a>
+                </div>
+
+
+                <!-- Formulaire principal -->
+                <div id="application-wrapper" class="application-wrapper" hidden>
+
+                    <div class="application-heading">
+                        <div>
+                            <span class="application-small-label">FORMULAIRE DE CANDIDATURE</span>
+                            <h2>Présente ta candidature</h2>
+                            <p>
+                                Renseigne soigneusement les informations demandées.
+                                Les champs marqués d'un astérisque sont obligatoires.
+                            </p>
+                        </div>
+
+                        <div class="application-required-note">
+                            <span>*</span> Champ obligatoire
+                        </div>
+                    </div>
+
+
+                    <!-- Barre de progression -->
+                    <div class="application-progress">
+
+                        <div class="application-progress-top">
+                            <span id="step-counter">Étape 1 sur 5</span>
+                            <span id="step-percent">20 %</span>
+                        </div>
+
+                        <div class="application-progress-track">
+                            <div id="progress-fill" class="application-progress-fill"></div>
+                        </div>
+
+                        <div class="application-steps-labels">
+                            <span class="step-label active" data-step-label="1">Identité</span>
+                            <span class="step-label" data-step-label="2">Contact</span>
+                            <span class="step-label" data-step-label="3">Études</span>
+                            <span class="step-label" data-step-label="4">Motivation</span>
+                            <span class="step-label" data-step-label="5">Validation</span>
+                        </div>
+
+                    </div>
+
+
+                    <form id="candidature-form" novalidate>
+
+                        <!-- Identifiant du Camp chargé depuis Supabase -->
+                        <input type="hidden" id="camp-id" name="camp_id">
+
+
+                        <!-- =========================
+                             ÉTAPE 1 : IDENTITÉ
+                        ========================== -->
+                        <section class="application-step active" data-step="1">
+
+                            <div class="step-heading">
+                                <span class="step-number">01</span>
+                                <div>
+                                    <h3>Qui es-tu ?</h3>
+                                    <p>Commençons par tes informations personnelles.</p>
+                                </div>
+                            </div>
+
+                            <div class="application-fields-grid">
+
+                                <div class="form-group">
+                                    <label for="prenom">Prénom(s) <span>*</span></label>
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        placeholder="Ton ou tes prénoms"
+                                        autocomplete="given-name"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="nom">Nom de famille <span>*</span></label>
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        placeholder="Ton nom de famille"
+                                        autocomplete="family-name"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="date-naissance">Date de naissance <span>*</span></label>
+                                    <input
+                                        type="date"
+                                        id="date-naissance"
+                                        name="date_naissance"
+                                        required
+                                    >
+                                    <small>
+                                        L'âge sera vérifié à la date de début du Camp.
+                                        Les candidats doivent avoir entre 15 et 27 ans.
+                                    </small>
+                                </div>
+
+                                <div class="form-group photo-field">
+                                    <label for="photo">Photo récente et professionnelle <span>*</span></label>
+
+                                    <div class="photo-upload-area">
+
+                                        <div class="photo-preview" id="photo-preview">
+                                            <span id="photo-placeholder">PHOTO</span>
+                                            <img id="photo-preview-image" src="" alt="Aperçu de votre photo" hidden>
+                                        </div>
+
+                                        <div class="photo-upload-content">
+                                            <label for="photo" class="photo-upload-button">
+                                                <span aria-hidden="true">＋</span>
+                                                Choisir une photo
+                                            </label>
+
+                                            <input
+                                                type="file"
+                                                id="photo"
+                                                name="photo"
+                                                accept="image/jpeg,image/png,image/webp"
+                                                required
+                                                hidden
+                                            >
+
+                                            <p>JPG, PNG ou WEBP — 5 Mo maximum.</p>
+                                            <small>
+                                                Choisis une photo nette, récente et où ton visage est clairement visible.
+                                            </small>
+
+                                            <button type="button" id="remove-photo" class="remove-photo-button" hidden>
+                                                Supprimer la photo
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =========================
+                             ÉTAPE 2 : CONTACT
+                        ========================== -->
+                        <section class="application-step" data-step="2">
+
+                            <div class="step-heading">
+                                <span class="step-number">02</span>
+                                <div>
+                                    <h3>Comment te contacter ?</h3>
+                                    <p>Ces informations permettront à PTK de te joindre.</p>
+                                </div>
+                            </div>
+
+                            <div class="application-fields-grid">
+
+                                <div class="form-group">
+                                    <label for="telephone">Numéro de téléphone <span>*</span></label>
+                                    <input
+                                        type="tel"
+                                        id="telephone"
+                                        name="telephone"
+                                        placeholder="Ex. : 77 000 00 00"
+                                        autocomplete="tel"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Adresse e-mail <span>*</span></label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="exemple@email.com"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                    <small>
+                                        Utilise une adresse e-mail personnelle et accessible.
+                                    </small>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="localite">Ville ou localité de résidence <span>*</span></label>
+                                    <input
+                                        type="text"
+                                        id="localite"
+                                        name="localite"
+                                        placeholder="Ex. : Kédougou, Saraya, Dakar..."
+                                        autocomplete="address-level2"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =========================
+                             ÉTAPE 3 : ÉTUDES
+                        ========================== -->
+                        <section class="application-step" data-step="3">
+
+                            <div class="step-heading">
+                                <span class="step-number">03</span>
+                                <div>
+                                    <h3>Quel est ton parcours scolaire ?</h3>
+                                    <p>Indique ton niveau actuel et le dernier diplôme obtenu.</p>
+                                </div>
+                            </div>
+
+                            <div class="application-fields-grid">
+
+                                <div class="form-group full-width">
+                                    <label for="niveau-etudes">Niveau d'études actuel <span>*</span></label>
+
+                                    <select id="niveau-etudes" name="niveau_etudes" required>
+                                        <option value="">Sélectionner ton niveau</option>
+                                        <option value="Troisième">Troisième</option>
+                                        <option value="Seconde">Seconde</option>
+                                        <option value="Première">Première</option>
+                                        <option value="Terminale">Terminale</option>
+                                        <option value="Baccalauréat">Baccalauréat</option>
+                                        <option value="BT1">BT1</option>
+                                        <option value="BT2">BT2</option>
+                                        <option value="BTS1">BTS1</option>
+                                        <option value="BTS2">BTS2</option>
+                                        <option value="Licence 1">Licence 1</option>
+                                        <option value="Licence 2">Licence 2</option>
+                                        <option value="Licence 3">Licence 3</option>
+                                        <option value="Master 1">Master 1</option>
+                                        <option value="Master 2">Master 2</option>
+                                        <option value="Autre niveau supérieur">Autre niveau supérieur</option>
+                                    </select>
+
+                                    <small>
+                                        Sélectionne ton niveau actuel, même si tu n'as pas encore obtenu le diplôme correspondant.
+                                    </small>
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label for="dernier-diplome">Dernier diplôme obtenu <span>*</span></label>
+
+                                    <select id="dernier-diplome" name="dernier_diplome" required>
+                                        <option value="">Sélectionner ton dernier diplôme</option>
+                                        <option value="Aucun diplôme">Aucun diplôme</option>
+                                        <option value="CFEE">CFEE</option>
+                                        <option value="BFEM">BFEM</option>
+                                        <option value="Baccalauréat">Baccalauréat</option>
+                                        <option value="BT">BT</option>
+                                        <option value="BTS">BTS</option>
+                                        <option value="Licence">Licence</option>
+                                        <option value="Master">Master</option>
+                                        <option value="Autre">Autre diplôme</option>
+                                    </select>
+
+                                    <small>
+                                        Exemple : si tu es en Terminale sans avoir encore obtenu le Bac,
+                                        indique BFEM si c'est ton dernier diplôme.
+                                    </small>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="etablissement">Établissement fréquenté</label>
+                                    <input
+                                        type="text"
+                                        id="etablissement"
+                                        name="etablissement"
+                                        placeholder="Nom de ton établissement"
+                                    >
+                                    <small>Facultatif.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="specialite">Filière ou spécialité</label>
+                                    <input
+                                        type="text"
+                                        id="specialite"
+                                        name="specialite"
+                                        placeholder="Ex. : STEG, Informatique..."
+                                    >
+                                    <small>Facultatif.</small>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =========================
+                             ÉTAPE 4 : EXPÉRIENCE
+                             ET MOTIVATION
+                        ========================== -->
+                        <section class="application-step" data-step="4">
+
+                            <div class="step-heading">
+                                <span class="step-number">04</span>
+                                <div>
+                                    <h3>Parle-nous de toi</h3>
+                                    <p>Nous souhaitons connaître ton intérêt pour le numérique.</p>
+                                </div>
+                            </div>
+
+
+                            <div class="application-fields-grid">
+
+                                <div class="form-group full-width">
+                                    <label>
+                                        As-tu déjà une expérience dans le domaine du numérique ?
+                                        <span>*</span>
+                                    </label>
+
+                                    <div class="choice-cards">
+
+                                        <label class="choice-card">
+                                            <input
+                                                type="radio"
+                                                name="a_experience_numerique"
+                                                value="oui"
+                                                required
+                                            >
+                                            <span class="choice-card-content">
+                                                <strong>Oui</strong>
+                                                <small>J'ai déjà appris ou pratiqué quelque chose.</small>
+                                            </span>
+                                        </label>
+
+                                        <label class="choice-card">
+                                            <input
+                                                type="radio"
+                                                name="a_experience_numerique"
+                                                value="non"
+                                                required
+                                            >
+                                            <span class="choice-card-content">
+                                                <strong>Non</strong>
+                                                <small>Je souhaite découvrir et apprendre.</small>
+                                            </span>
+                                        </label>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group full-width" id="experience-description-group" hidden>
+                                    <label for="experience-description">
+                                        Décris brièvement ton expérience <span>*</span>
+                                    </label>
+
+                                    <textarea
+                                        id="experience-description"
+                                        name="experience_description"
+                                        rows="4"
+                                        placeholder="Ex. : bureautique, programmation, robotique, création graphique, maintenance informatique..."
+                                    ></textarea>
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label for="motivation">Pourquoi souhaites-tu participer au Camp ? <span>*</span></label>
+
+                                    <textarea
+                                        id="motivation"
+                                        name="motivation"
+                                        rows="7"
+                                        placeholder="Présente tes motivations, ce que tu souhaites apprendre et ce que tu aimerais réaliser grâce à cette expérience..."
+                                        required
+                                    ></textarea>
+
+                                    <div class="textarea-counter">
+                                        <span id="motivation-count">0</span> caractère(s)
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =========================
+                             ÉTAPE 5 : RÉCAPITULATIF
+                        ========================== -->
+                        <section class="application-step" data-step="5">
+
+                            <div class="step-heading">
+                                <span class="step-number">05</span>
+                                <div>
+                                    <h3>Vérifie ta candidature</h3>
+                                    <p>Relis tes informations avant de transmettre ton dossier.</p>
+                                </div>
+                            </div>
+
+
+                            <div id="application-summary" class="application-summary">
+
+                                <div class="summary-loading">
+                                    Le récapitulatif apparaîtra ici.
+                                </div>
+
+                            </div>
+
+
+                            <div class="application-declarations">
+
+                                <label class="declaration-item">
+                                    <input
+                                        type="checkbox"
+                                        id="declaration-exactitude"
+                                        name="declaration_exactitude"
+                                        required
+                                    >
+                                    <span>
+                                        Je certifie que les informations fournies dans ce formulaire
+                                        sont exactes et sincères.
+                                    </span>
+                                </label>
+
+                                <label class="declaration-item">
+                                    <input
+                                        type="checkbox"
+                                        id="engagement-reglement"
+                                        name="engagement_reglement"
+                                        required
+                                    >
+                                    <span>
+                                        Je m'engage à respecter les règles, les consignes et le règlement
+                                        du Camp technologique de Passerelle Tech Kédougou.
+                                    </span>
+                                </label>
+
+                            </div>
+
+
+                            <div class="application-privacy-note">
+                                <span aria-hidden="true">🔒</span>
+                                <p>
+                                    Tes informations personnelles sont destinées à l'équipe PTK
+                                    dans le cadre de l'étude de ta candidature. Elles ne sont pas
+                                    affichées publiquement.
+                                </p>
+                            </div>
+
+                        </section>
+
+
+                        <!-- Erreurs et retours -->
+                        <div id="application-error" class="application-form-message error" role="alert" hidden></div>
+
+
+                        <!-- Navigation entre les étapes -->
+                        <div class="application-navigation">
+
+                            <button
+                                type="button"
+                                id="previous-step"
+                                class="application-prev-button"
+                                hidden
+                            >
+                                ← Précédent
+                            </button>
+
+                            <span class="application-navigation-spacer"></span>
+
+                            <button
+                                type="button"
+                                id="next-step"
+                                class="btn btn-primary"
+                            >
+                                Continuer →
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="submit-application"
+                                class="btn btn-primary"
+                                hidden
+                            >
+                                Envoyer ma candidature
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- =========================
+                     CONFIRMATION
+                ========================== -->
+                <div id="application-success" class="application-success" hidden>
+
+                    <div class="success-icon">✓</div>
+
+                    <span class="application-small-label">CANDIDATURE TRANSMISE</span>
+
+                    <h2>Ta candidature a bien été enregistrée !</h2>
+
+                    <p>
+                        Merci pour ton intérêt envers le Camp technologique de Passerelle Tech Kédougou.
+                        Ton dossier sera étudié par l'équipe PTK après la clôture des candidatures.
+                    </p>
+
+                    <div class="success-information">
+                        <strong>Et maintenant ?</strong>
+
+                        <p>
+                            Aucune confirmation par e-mail n'est envoyée lors du dépôt de candidature.
+                            Si ta candidature est retenue, tu recevras un e-mail officiel contenant
+                            les informations relatives au démarrage du Camp, au lieu, au programme
+                            et aux consignes pratiques.
+                        </p>
+                    </div>
+
+                    <a href="Camp-technologique.html" class="btn btn-primary">
+                        Retour à la présentation du Camp
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         PIED DE PAGE
+    ========================== -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <a href="index.html" class="brand footer-brand">
+                        <img src="Logo PTK.jpeg" alt="Logo PTK" class="brand-logo">
+                        <span>Passerelle Tech <strong>Kédougou</strong></span>
+                    </a>
+
+                    <p>
+                        Former, inspirer et accompagner les jeunes pour construire
+                        les leaders de demain.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Navigation</h3>
+                    <a href="index.html">Accueil</a>
+                    <a href="A propos.html">À propos</a>
+                    <a href="Formations.html">Formations</a>
+                    <a href="Camp-technologique.html">Camp technologique</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Nous contacter</h3>
+                    <a href="Contact.html">Page de contact</a>
+                    <a href="mailto:ndiaye.tech101@gmail.com">E-mail PTK</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © <span id="current-year"></span> Passerelle Tech Kédougou.
+                    Tous droits réservés.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- =========================
+         SCRIPTS
+    ========================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/candidature-camp.js"></script>
+
+</body>
+</html>

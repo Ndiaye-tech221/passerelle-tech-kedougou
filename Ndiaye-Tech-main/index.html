@@ -1,0 +1,650 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Passerelle Tech Kédougou | PTK</title>
+    <meta name="description" content="Passerelle Tech Kédougou accompagne les jeunes par la formation numérique, l'orientation, l'innovation et les projets technologiques.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ndiaye-tech221.github.io/Ndiaye-Tech/">
+    <meta name="theme-color" content="#003A79">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_SN">
+    <meta property="og:site_name" content="Passerelle Tech Kédougou">
+    <meta property="og:title" content="Passerelle Tech Kédougou | PTK">
+    <meta property="og:description" content="Former, inspirer et accompagner les jeunes pour construire les leaders de demain.">
+    <meta property="og:url" content="https://ndiaye-tech221.github.io/Ndiaye-Tech/">
+    <meta property="og:image" content="https://ndiaye-tech221.github.io/Ndiaye-Tech/Logo%20PTK.jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Passerelle Tech Kédougou | PTK">
+    <meta name="twitter:description" content="Former, inspirer et accompagner les jeunes pour construire les leaders de demain.">
+    <meta name="twitter:image" content="https://ndiaye-tech221.github.io/Ndiaye-Tech/Logo%20PTK.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <style>
+        .hero-countdown {
+            margin-top: 24px;
+            padding: 16px 18px;
+            max-width: 470px;
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 14px;
+            background: rgba(255,255,255,.09);
+            backdrop-filter: blur(10px);
+            color: #fff;
+        }
+
+        .hero-countdown[hidden] {
+            display: none !important;
+        }
+
+        .hero-countdown-label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: .76rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .hero-countdown-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-countdown-unit {
+            min-width: 62px;
+            text-align: center;
+        }
+
+        .hero-countdown-number {
+            display: block;
+            font-size: 1.65rem;
+            line-height: 1.2;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-countdown-caption {
+            display: block;
+            margin-top: 4px;
+            font-size: .68rem;
+            opacity: .8;
+        }
+
+        .hero-camp-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: .84rem;
+            font-weight: 700;
+        }
+
+        .hero-camp-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            flex: 0 0 8px;
+            border-radius: 50%;
+            background: #FFB817;
+        }
+
+        @media (max-width: 480px) {
+            .hero-countdown {
+                padding: 14px;
+            }
+
+            .hero-countdown-values {
+                gap: 8px;
+            }
+
+            .hero-countdown-unit {
+                min-width: 54px;
+            }
+
+            .hero-countdown-number {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <!-- NAVIGATION PRINCIPALE -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a class="brand" href="index.html" aria-label="Accueil Passerelle Tech Kédougou">
+                <span class="brand-logo">
+                    <img src="Logo PTK.jpeg" alt="Logo officiel de Passerelle Tech Kédougou">
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigation principale">
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+                    ☰
+                    <span class="sr-only">Menu</span>
+                </button>
+
+                <ul id="menu">
+                    <li><a href="index.html" aria-current="page">Accueil</a></li>
+                    <li><a href="A propos.html">À propos</a></li>
+                    <li><a href="Formations.html">Formations</a></li>
+                    <li><a href="#activites">Nos domaines</a></li>
+                    <li><a href="#programmes">Programmes</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="Blog.html">Actualités</a></li>
+                    <li><a class="nav-cta" href="Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="contenu">
+
+        <!-- 1. BANDEAU PRINCIPAL -->
+        <section class="hero">
+            <canvas class="hero-canvas" aria-hidden="true"></canvas>
+
+            <div class="container hero-grid">
+
+                <div class="hero-copy">
+
+                    <span class="eyebrow" id="hero-eyebrow">
+                        Passerelle Tech Kédougou · Sénégal
+                    </span>
+
+                    <h1 id="hero-titre">
+                        Former aujourd'hui.
+                        <span>Construire les leaders de demain.</span>
+                    </h1>
+
+                    <p class="hero-lead" id="hero-description">
+                        PTK accompagne les jeunes dans le développement de leurs
+                        compétences, l'accès au numérique et la réalisation de
+                        projets technologiques concrets.
+                    </p>
+
+                    <div class="hero-actions" id="hero-actions">
+                        <a class="btn" href="A propos.html">
+                            Découvrir notre association
+                        </a>
+
+                        <a class="btn btn-secondary" href="Contact.html">
+                            Collaborer avec PTK
+                        </a>
+                    </div>
+
+                    <div class="hero-trust" id="hero-trust">
+                        <span>Formation</span>
+                        <span>Innovation</span>
+                        <span>Accompagnement</span>
+                    </div>
+
+                    <div class="hero-countdown" id="hero-compte-rebours" hidden>
+                        <span class="hero-countdown-label">Début du Camp technologique dans</span>
+                        <div class="hero-countdown-values" id="hero-compte-rebours-valeurs"></div>
+                    </div>
+
+                    <div class="hero-camp-status" id="hero-camp-statut" hidden></div>
+
+                </div>
+
+                <aside class="hero-note" id="hero-note" aria-label="Notre ambition">
+
+                    <div class="hero-note-top">
+                        <span class="hero-note-label">NOTRE AMBITION</span>
+                        <span class="hero-note-indicator"></span>
+                    </div>
+
+                    <div class="hero-note-symbol" aria-hidden="true">PTK</div>
+
+                    <h2 id="hero-note-titre">
+                        Le potentiel des jeunes, au cœur de l'innovation.
+                    </h2>
+
+                    <p id="hero-note-description">
+                        Créer des passerelles entre apprentissage, technologie
+                        et opportunités pour contribuer au développement de
+                        notre territoire.
+                    </p>
+
+                    <div class="hero-note-bottom">
+                        <span>KÉDOUGOU</span>
+                        <span>·</span>
+                        <span>SÉNÉGAL</span>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- 2. PRÉSENTATION DE PTK -->
+        <section class="section introduction">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Qui sommes-nous ?</span>
+                    <h2>Une passerelle entre la jeunesse et les opportunités.</h2>
+                    <p>
+                        Passerelle Tech Kédougou est une initiative associative
+                        tournée vers l'éducation, les compétences numériques,
+                        l'innovation et l'accompagnement des jeunes.
+                    </p>
+                </div>
+
+                <div class="intro-content">
+
+                    <div class="intro-text">
+                        <h3>Agir aujourd'hui pour préparer demain.</h3>
+                        <p>
+                            Nous souhaitons contribuer à réduire les obstacles
+                            qui limitent l'accès des jeunes aux compétences
+                            technologiques et aux opportunités d'apprentissage.
+                        </p>
+                        <p>
+                            À travers des activités éducatives, des formations,
+                            des expérimentations et des collaborations,
+                            PTK veut encourager les jeunes à apprendre,
+                            entreprendre et développer leur potentiel.
+                        </p>
+                        <a class="text-link" href="A propos.html">
+                            En savoir plus sur PTK →
+                        </a>
+                    </div>
+
+                    <div class="intro-values">
+
+                        <article class="value-item">
+                            <span class="value-number">01</span>
+                            <div>
+                                <h3>Passion</h3>
+                                <p>Apprendre, créer et transmettre avec engagement.</p>
+                            </div>
+                        </article>
+
+                        <article class="value-item">
+                            <span class="value-number">02</span>
+                            <div>
+                                <h3>Engagement</h3>
+                                <p>Agir concrètement pour l'épanouissement des jeunes.</p>
+                            </div>
+                        </article>
+
+                        <article class="value-item">
+                            <span class="value-number">03</span>
+                            <div>
+                                <h3>Ambition</h3>
+                                <p>Développer des compétences et construire des perspectives.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DOMAINES D'INTERVENTION -->
+        <section class="section section-alt" id="activites">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Nos domaines d'intervention</span>
+                    <h2>Des compétences aux opportunités.</h2>
+                    <p>
+                        Nos domaines d'action s'articulent autour de la formation,
+                        de l'accompagnement, de l'innovation et de l'engagement
+                        éducatif des jeunes.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+
+                    <article class="card activity-card">
+                        <div class="card-icon" aria-hidden="true">01</div>
+                        <h3>Formation numérique</h3>
+                        <p>
+                            Développer des compétences pratiques en informatique,
+                            bureautique, programmation et outils numériques.
+                        </p>
+                        <a class="text-link" href="Formations-numeriques.html">Découvrir →</a>
+                    </article>
+
+                    <article class="card activity-card">
+                        <div class="card-icon" aria-hidden="true">02</div>
+                        <h3>Orientation</h3>
+                        <p>
+                            Aider les jeunes à mieux comprendre leurs possibilités
+                            d'apprentissage et leurs perspectives d'évolution.
+                        </p>
+                        <a class="text-link" href="Contact.html">Échanger avec PTK →</a>
+                    </article>
+
+                    <article class="card activity-card">
+                        <div class="card-icon" aria-hidden="true">03</div>
+                        <h3>Accompagnement</h3>
+                        <p>
+                            Encourager les initiatives, la progression personnelle
+                            et la concrétisation des idées des jeunes.
+                        </p>
+                        <a class="text-link" href="Contact.html">Nous contacter →</a>
+                    </article>
+
+                    <article class="card activity-card">
+                        <div class="card-icon" aria-hidden="true">04</div>
+                        <h3>Numérique et innovation</h3>
+                        <p>
+                            Faire découvrir les technologies comme outils
+                            de création et de résolution de problèmes.
+                        </p>
+                        <a class="text-link" href="Camp-technologique.html">Découvrir le camp →</a>
+                    </article>
+
+                    <article class="card activity-card">
+                        <div class="card-icon" aria-hidden="true">05</div>
+                        <h3>Projets technologiques</h3>
+                        <p>
+                            Expérimenter, concevoir des prototypes et apprendre
+                            en reliant théorie et pratique.
+                        </p>
+                        <a class="text-link" href="#projets">Voir les réalisations →</a>
+                    </article>
+
+                    <article class="card activity-card">
+                        <div class="card-icon" aria-hidden="true">06</div>
+                        <h3>Initiatives éducatives</h3>
+                        <p>
+                            Favoriser la transmission des connaissances,
+                            les échanges et l'engagement collectif.
+                        </p>
+                        <a class="text-link" href="A propos.html">En savoir plus →</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROGRAMMES ET ACTIVITÉS -->
+        <section class="section" id="programmes">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Nos programmes</span>
+                    <h2>Des espaces pour apprendre et progresser.</h2>
+                    <p>
+                        PTK développe des activités d'apprentissage et des
+                        initiatives destinées à renforcer les compétences
+                        numériques et techniques des jeunes.
+                    </p>
+                </div>
+
+                <div class="grid-2">
+
+                    <article class="card program-card">
+                        <span class="pill">Apprentissage numérique</span>
+                        <h3>Formations numériques</h3>
+                        <p>
+                            Des parcours d'apprentissage destinés à développer
+                            des compétences informatiques et numériques utiles
+                            dans les études, les projets et la vie professionnelle.
+                        </p>
+                        <a class="btn" href="Formations-numeriques.html">
+                            Découvrir les formations
+                        </a>
+                    </article>
+
+                    <article class="card program-card">
+                        <span class="pill">Initiative technologique</span>
+                        <h3>Camp technologique</h3>
+                        <p>
+                            Une initiative éducative autour de la bureautique,
+                            de la programmation, de la robotique et de
+                            l'expérimentation technologique.
+                        </p>
+                        <p class="program-status">
+                            <strong>Prochaine édition :</strong>
+                            informations et calendrier à venir.
+                        </p>
+                        <a class="btn btn-secondary" href="Camp-technologique.html">
+                            Découvrir le camp
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RÉALISATIONS TECHNOLOGIQUES -->
+        <section class="section section-alt" id="projets">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Apprendre par la pratique</span>
+                    <h2>Des projets qui rendent la technologie concrète.</h2>
+                    <p>
+                        Les projets présentés illustrent des expérimentations
+                        pédagogiques réalisées dans le domaine de l'électronique,
+                        de la robotique et de l'automatisation.
+                    </p>
+                </div>
+
+                <div class="grid-2">
+
+                    <article class="card project-card project-card-barrage">
+                        <img
+                            src="barrage-automatique.png"
+                            alt="Maquette du barrage automatique avec Arduino et barrière"
+                            loading="lazy"
+                        >
+                        <div class="project-body">
+                            <span class="pill">Robotique · Arduino</span>
+                            <h3>Barrage automatique</h3>
+                            <p>
+                                Un projet d'initiation à l'automatisation,
+                                à la détection et au contrôle d'un mécanisme.
+                            </p>
+                            <ul>
+                                <li>Capteur ultrasonique</li>
+                                <li>Servomoteur</li>
+                                <li>LED et buzzer</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card project-card project-card-rfid">
+                        <img
+                            src="porte-automatique-rfid.jpeg"
+                            alt="Prototype de porte automatique avec Arduino et module RFID"
+                            loading="lazy"
+                        >
+                        <div class="project-body">
+                            <span class="pill">Électronique · RFID</span>
+                            <h3>Porte automatique avec RFID</h3>
+                            <p>
+                                Un projet pédagogique autour de l'identification
+                                et du contrôle d'accès électronique.
+                            </p>
+                            <ul>
+                                <li>Arduino et module RFID RC522</li>
+                                <li>Badge ou carte RFID</li>
+                                <li>Servomoteur, LED et buzzer</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="section-action">
+                    <a class="btn" href="Formations.html">Découvrir nos formations</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. ACTUALITÉS -->
+        <section class="section" id="actualites">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Vie de l'association</span>
+                    <h2>Suivre les initiatives de PTK.</h2>
+                    <p>
+                        Retrouvez les informations, les activités,
+                        les réalisations et les nouvelles de Passerelle
+                        Tech Kédougou dans notre espace actualités.
+                    </p>
+                </div>
+
+                <div class="news-callout">
+                    <div>
+                        <h3>Restez informés de nos activités.</h3>
+                        <p>
+                            Consultez les publications et les informations
+                            partagées par PTK.
+                        </p>
+                    </div>
+                    <a class="btn" href="Blog.html">Consulter les actualités</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. PARTENARIATS ET COLLABORATIONS -->
+        <section class="section section-alt" id="partenaires">
+            <div class="container">
+
+                <div class="partnership-content">
+                    <div>
+                        <span class="eyebrow">Ensemble, aller plus loin</span>
+                        <h2>Construisons des opportunités pour la jeunesse.</h2>
+                        <p>
+                            PTK souhaite développer des collaborations avec
+                            les établissements, les organisations, les acteurs
+                            institutionnels, les entreprises et les personnes
+                            engagées pour l'éducation et le numérique.
+                        </p>
+                        <p>
+                            Chaque collaboration peut contribuer à créer
+                            de nouvelles possibilités d'apprentissage,
+                            d'accompagnement et d'innovation.
+                        </p>
+                    </div>
+
+                    <div class="partnership-action">
+                        <a class="btn" href="Contact.html">
+                            Devenir partenaire ou collaborateur
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 8. APPEL À L'ACTION FINAL -->
+        <section class="section">
+            <div class="container">
+
+                <div class="callout">
+                    <div>
+                        <span class="eyebrow">Construisons ensemble</span>
+                        <h2>Vous souhaitez contribuer à une initiative utile ?</h2>
+                        <p>
+                            Vous êtes jeune, établissement, organisation,
+                            partenaire potentiel ou acteur engagé ?
+                            Échangeons sur les possibilités de collaboration
+                            avec Passerelle Tech Kédougou.
+                        </p>
+                    </div>
+                    <a class="btn" href="Contact.html">Prendre contact</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <h2>PTK</h2>
+                    <p>Passerelle Tech Kédougou</p>
+                    <p>
+                        Former, inspirer et accompagner les jeunes
+                        pour construire les leaders de demain.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Découvrir PTK</h3>
+                    <p>
+                        <a href="A propos.html">À propos</a><br>
+                        <a href="Formations.html">Formations</a><br>
+                        <a href="#activites">Nos domaines</a><br>
+                        <a href="#projets">Nos projets</a>
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Nos initiatives</h3>
+                    <p>
+                        <a href="Formations-numeriques.html">Formations numériques</a><br>
+                        <a href="Camp-technologique.html">Camp technologique</a><br>
+                        <a href="Blog.html">Actualités</a><br>
+                        <a href="#partenaires">Collaborations</a>
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Nous contacter</h3>
+                    <p>
+                        <a href="Contact.html">Nous contacter</a><br>
+                        <a href="admin/login.html">Administration</a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 Passerelle Tech Kédougou.
+                    Tous droits réservés.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONFIGURATION SUPABASE -->
+    <script src="js/supabase-config.js"></script>
+
+    <!-- JAVASCRIPT PRINCIPAL : NAVIGATION ET ANIMATION -->
+    <script src="js/main.js"></script>
+
+    <!-- ANNONCE DYNAMIQUE DU CAMP SUR L'ACCUEIL -->
+    <script src="js/accueil-camp.js"></script>
+
+</body>
+</html>
