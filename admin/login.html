@@ -1,10 +1,10 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Connexion sécurisée à l'administration de Passerelle Tech Kédougou.">
+    <meta name="description" content="Connexion sÃ©curisÃ©e Ã  l'administration de Passerelle Tech KÃ©dougou.">
     <title>Administration PTK | Connexion</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -420,20 +420,20 @@
 
     <main class="page">
 
-        <!-- IDENTITÉ VISUELLE PTK -->
+        <!-- IDENTITÃ‰ VISUELLE PTK -->
         <section class="brand-panel">
 
             <div class="brand-top">
                 <img
                     src="../Logo PTK.jpeg"
-                    alt="Logo Passerelle Tech Kédougou"
+                    alt="Logo Passerelle Tech KÃ©dougou"
                     class="brand-logo"
                 >
             </div>
 
             <div class="brand-content">
 
-                <div class="eyebrow">Espace de gestion sécurisé</div>
+                <div class="eyebrow">Espace de gestion sÃ©curisÃ©</div>
 
                 <h1>
                     Construire aujourd'hui
@@ -442,25 +442,25 @@
 
                 <p class="brand-description">
                     Bienvenue dans l'espace d'administration de Passerelle
-                    Tech Kédougou. Gérez les activités, les formations et
+                    Tech KÃ©dougou. GÃ©rez les activitÃ©s, les formations et
                     les contenus de votre plateforme depuis un seul endroit.
                 </p>
 
                 <div class="brand-features">
 
                     <div class="feature">
-                        <span class="feature-icon">✦</span>
+                        <span class="feature-icon">âœ¦</span>
                         Gestion des formations et programmes
                     </div>
 
                     <div class="feature">
-                        <span class="feature-icon">⌘</span>
+                        <span class="feature-icon">âŒ˜</span>
                         Administration des contenus du site
                     </div>
 
                     <div class="feature">
-                        <span class="feature-icon">✓</span>
-                        Accès réservé aux personnes autorisées
+                        <span class="feature-icon">âœ“</span>
+                        AccÃ¨s rÃ©servÃ© aux personnes autorisÃ©es
                     </div>
 
                 </div>
@@ -468,7 +468,7 @@
             </div>
 
             <div class="brand-bottom">
-                © 2026 Passerelle Tech Kédougou · Tous droits réservés.
+                Â© 2026 Passerelle Tech KÃ©dougou Â· Tous droits rÃ©servÃ©s.
             </div>
 
         </section>
@@ -489,8 +489,8 @@
                 <h2>Content de vous revoir.</h2>
 
                 <p class="login-description">
-                    Connectez-vous avec vos identifiants pour accéder
-                    à votre espace président.
+                    Connectez-vous avec vos identifiants pour accÃ©der
+                    Ã  votre espace prÃ©sident.
                 </p>
 
                 <form id="login-form">
@@ -539,7 +539,7 @@
                         class="forgot-password"
                         id="forgot-password"
                     >
-                        Mot de passe oublié ?
+                        Mot de passe oubliÃ© ?
                     </a>
 
                     <button
@@ -547,7 +547,7 @@
                         type="submit"
                         id="login-button"
                     >
-                        Se connecter <span>→</span>
+                        Se connecter <span>â†’</span>
                     </button>
 
                     <div
@@ -560,12 +560,12 @@
                 </form>
 
                 <div class="security-note">
-                    <span>🔒</span>
-                    Connexion sécurisée · Accès autorisé uniquement
+                    <span>ðŸ”’</span>
+                    Connexion sÃ©curisÃ©e Â· AccÃ¨s autorisÃ© uniquement
                 </div>
 
                 <a href="../index.html" class="back-link">
-                    ← Retour au site PTK
+                    â† Retour au site PTK
                 </a>
 
             </div>
@@ -577,166 +577,249 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-config.js"></script>
 
-    <script>
-        const formulaire = document.getElementById("login-form");
-        const bouton = document.getElementById("login-button");
-        const message = document.getElementById("login-message");
-        const lienOublie = document.getElementById("forgot-password");
-        const champMotDePasse = document.getElementById("password");
-        const boutonAfficher = document.getElementById("toggle-password");
 
-        // Adresse de réinitialisation relative à cette page.
-        // Fonctionne en local et sur GitHub Pages.
-        const adresseReinitialisation = new URL(
-            "reset-password.html",
-            window.location.href
-        ).href;
+<script>
+    const formulaire = document.getElementById("login-form");
+    const bouton = document.getElementById("login-button");
+    const message = document.getElementById("login-message");
+    const lienOublie = document.getElementById("forgot-password");
+    const champEmail = document.getElementById("email");
+    const champMotDePasse = document.getElementById("password");
+    const boutonAfficher = document.getElementById("toggle-password");
 
-        function afficherMessage(texte, type) {
-            message.textContent = texte;
-            message.className = "login-message " + type;
+    let operationEnCours = false;
+
+    const adresseReinitialisation = new URL(
+        "reset-password.html",
+        window.location.href
+    ).href;
+
+    function afficherMessage(texte, type) {
+        message.textContent = texte;
+        message.className = "login-message " + type;
+    }
+
+    function masquerMessage() {
+        message.textContent = "";
+        message.className = "login-message";
+    }
+
+    function actualiserEtat(occupe) {
+        operationEnCours = occupe;
+
+        bouton.disabled = occupe;
+        lienOublie.style.pointerEvents = occupe ? "none" : "auto";
+        lienOublie.style.opacity = occupe ? "0.6" : "1";
+
+        bouton.textContent = occupe
+            ? "Veuillez patienter..."
+            : "Se connecter â†’";
+    }
+
+    // VÃ©rification de la disponibilitÃ© de Supabase
+    function clientDisponible() {
+        return Boolean(
+            window.ptkSupabase &&
+            window.ptkSupabase.auth
+        );
+    }
+
+    // AFFICHER / MASQUER LE MOT DE PASSE
+    boutonAfficher.addEventListener("click", function() {
+        const visible = champMotDePasse.type === "text";
+
+        champMotDePasse.type = visible ? "password" : "text";
+        boutonAfficher.textContent = visible ? "Afficher" : "Masquer";
+        boutonAfficher.setAttribute(
+            "aria-label",
+            visible ? "Afficher le mot de passe" : "Masquer le mot de passe"
+        );
+    });
+
+    // CONNEXION DU PRÃ‰SIDENT
+    formulaire.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (operationEnCours) return;
+
+        masquerMessage();
+
+        const email = champEmail.value.trim();
+        const password = champMotDePasse.value;
+
+        if (!clientDisponible()) {
+            afficherMessage(
+                "Le service de connexion est momentanÃ©ment indisponible.",
+                "error"
+            );
+            return;
         }
 
-        // AFFICHER OU MASQUER LE MOT DE PASSE
-        boutonAfficher.addEventListener("click", function() {
-            const motDePasseVisible = champMotDePasse.type === "text";
+        if (!email || !password) {
+            afficherMessage(
+                "Veuillez renseigner votre adresse e-mail et votre mot de passe.",
+                "error"
+            );
+            return;
+        }
 
-            champMotDePasse.type = motDePasseVisible ? "password" : "text";
-            boutonAfficher.textContent = motDePasseVisible
-                ? "Afficher"
-                : "Masquer";
-        });
+        actualiserEtat(true);
 
-        // CONNEXION DU PRÉSIDENT
-        formulaire.addEventListener("submit", async function(event) {
-            event.preventDefault();
+        let sessionADeconnecter = false;
 
-            const email = document.getElementById("email").value.trim();
-            const password = champMotDePasse.value;
+        try {
+            const { data: connexion, error: erreurConnexion } =
+                await window.ptkSupabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
 
-            if (!window.ptkSupabase) {
-                afficherMessage(
-                    "Connexion à Supabase indisponible.",
-                    "error"
-                );
-                return;
+            if (erreurConnexion) {
+                throw new Error("Identifiants incorrects ou connexion impossible.");
             }
 
-            bouton.disabled = true;
-            bouton.textContent = "Connexion en cours...";
-            message.className = "login-message";
+            if (!connexion.user) {
+                throw new Error("La connexion n'a pas pu Ãªtre Ã©tablie.");
+            }
 
-            try {
-                const { data: connexion, error: erreurConnexion } =
-                    await window.ptkSupabase.auth.signInWithPassword({
-                        email: email,
-                        password: password
-                    });
+            sessionADeconnecter = true;
 
-                if (erreurConnexion) {
-                    throw erreurConnexion;
-                }
+            // VÃ©rification obligatoire du rÃ´le prÃ©sident
+            const { data: admin, error: erreurAdmin } =
+                await window.ptkSupabase
+                    .from("admin_users")
+                    .select("role")
+                    .eq("user_id", connexion.user.id)
+                    .eq("role", "president")
+                    .maybeSingle();
 
-                const utilisateur = connexion.user;
+            if (erreurAdmin) {
+                throw new Error(
+                    "Impossible de vÃ©rifier les autorisations de ce compte. RÃ©essayez."
+                );
+            }
 
-                const { data: admin, error: erreurAdmin } =
-                    await window.ptkSupabase
-                        .from("admin_users")
-                        .select("role")
-                        .eq("user_id", utilisateur.id)
-                        .eq("role", "president")
-                        .maybeSingle();
+            if (!admin) {
+                throw new Error(
+                    "Ce compte n'est pas autorisÃ© Ã  accÃ©der Ã  l'administration."
+                );
+            }
 
-                if (erreurAdmin) {
-                    throw erreurAdmin;
-                }
+            afficherMessage(
+                "Connexion rÃ©ussie. Redirection...",
+                "success"
+            );
 
-                if (!admin) {
+            window.location.replace("dashboard.html");
+            return;
+
+        } catch (erreur) {
+            console.error("Erreur de connexion :", erreur);
+
+            // Toute session crÃ©Ã©e pendant cette tentative doit Ãªtre fermÃ©e
+            if (sessionADeconnecter) {
+                const { error: erreurDeconnexion } =
                     await window.ptkSupabase.auth.signOut();
 
-                    throw new Error(
-                        "Ce compte n'est pas autorisé à accéder à l'administration."
-                    );
-                }
-
-                afficherMessage(
-                    "Connexion réussie. Redirection...",
-                    "success"
-                );
-
-                window.location.href = "dashboard.html";
-
-            } catch (erreur) {
-                console.error("Erreur de connexion :", erreur);
-
-                afficherMessage(
-                    erreur.message || "Une erreur est survenue pendant la connexion.",
-                    "error"
-                );
-
-                bouton.disabled = false;
-                bouton.innerHTML = 'Se connecter <span>→</span>';
-            }
-        });
-
-        // RÉINITIALISATION DU MOT DE PASSE
-        lienOublie.addEventListener("click", async function(event) {
-            event.preventDefault();
-
-            const email = document.getElementById("email").value.trim();
-
-            if (!email) {
-                afficherMessage(
-                    "Entre d'abord ton adresse e-mail dans le champ prévu.",
-                    "error"
-                );
-                document.getElementById("email").focus();
-                return;
-            }
-
-            if (!window.ptkSupabase) {
-                afficherMessage(
-                    "Connexion à Supabase indisponible.",
-                    "error"
-                );
-                return;
-            }
-
-            lienOublie.style.pointerEvents = "none";
-            lienOublie.textContent = "Envoi en cours...";
-
-            try {
-                const { error } =
-                    await window.ptkSupabase.auth.resetPasswordForEmail(
-                        email,
-                        {
-                            redirectTo: adresseReinitialisation
-                        }
+                if (erreurDeconnexion) {
+                    console.error(
+                        "Ã‰chec de la dÃ©connexion aprÃ¨s refus d'accÃ¨s :",
+                        erreurDeconnexion
                     );
 
-                if (error) {
-                    throw error;
+                    afficherMessage(
+                        "La vÃ©rification des autorisations a Ã©chouÃ©. La dÃ©connexion automatique n'a pas pu Ãªtre confirmÃ©e. Fermez votre session et rÃ©essayez.",
+                        "error"
+                    );
+
+                    actualiserEtat(false);
+                    return;
                 }
-
-                afficherMessage(
-                    "Demande envoyée. Consulte ta boîte e-mail pour récupérer le lien de réinitialisation.",
-                    "success"
-                );
-
-            } catch (erreur) {
-                console.error("Erreur de réinitialisation :", erreur);
-
-                afficherMessage(
-                    erreur.message || "Impossible d'envoyer le courrier.",
-                    "error"
-                );
-
-            } finally {
-                lienOublie.style.pointerEvents = "auto";
-                lienOublie.textContent = "Mot de passe oublié ?";
             }
-        });
-    </script>
+
+            afficherMessage(
+                erreur.message || "Une erreur est survenue. Veuillez rÃ©essayer.",
+                "error"
+            );
+
+            actualiserEtat(false);
+        }
+    });
+
+    // RÃ‰INITIALISATION DU MOT DE PASSE
+    lienOublie.addEventListener("click", async function(event) {
+        event.preventDefault();
+
+        if (operationEnCours) return;
+
+        masquerMessage();
+
+        const email = champEmail.value.trim();
+
+        if (!email) {
+            afficherMessage(
+                "Saisissez d'abord votre adresse e-mail.",
+                "error"
+            );
+            champEmail.focus();
+            return;
+        }
+
+        if (!clientDisponible()) {
+            afficherMessage(
+                "Le service de rÃ©initialisation est momentanÃ©ment indisponible.",
+                "error"
+            );
+            return;
+        }
+
+        if (!champEmail.checkValidity()) {
+            afficherMessage(
+                "Veuillez saisir une adresse e-mail valide.",
+                "error"
+            );
+            champEmail.focus();
+            return;
+        }
+
+        actualiserEtat(true);
+
+        try {
+            const { error } =
+                await window.ptkSupabase.auth.resetPasswordForEmail(
+                    email,
+                    {
+                        redirectTo: adresseReinitialisation
+                    }
+                );
+
+            if (error) {
+                throw error;
+            }
+
+            // Message neutre : ne rÃ©vÃ¨le pas si l'adresse possÃ¨de un compte
+            afficherMessage(
+                "Si cette adresse correspond Ã  un compte enregistrÃ©, un e-mail de rÃ©initialisation sera envoyÃ©. VÃ©rifiez Ã©galement vos courriers indÃ©sirables.",
+                "success"
+            );
+
+        } catch (erreur) {
+            console.error(
+                "Erreur de rÃ©initialisation du mot de passe :",
+                erreur
+            );
+
+            afficherMessage(
+                "Impossible de traiter la demande pour le moment. Veuillez rÃ©essayer plus tard.",
+                "error"
+            );
+
+        } finally {
+            actualiserEtat(false);
+        }
+    });
+</script>
+
 
 </body>
 </html>

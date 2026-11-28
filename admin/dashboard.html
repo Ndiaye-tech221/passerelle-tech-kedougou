@@ -4,6 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#003A79">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Tableau de bord de l'administration Passerelle Tech Kédougou.">
 
     <title>Tableau de bord | Administration PTK</title>
@@ -12,266 +14,1108 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../css/style.css">
-
     <style>
+        :root {
+            --blue: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #172033;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --green: #15803D;
+            --red: #B91C1C;
+            --orange: #B45309;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            background: #f4f7fb;
+            margin: 0;
             min-height: 100vh;
+            font-family: "Manrope", sans-serif;
+            background: var(--bg);
+            color: var(--text);
         }
 
-        .admin-header {
-            background: #fff;
-            border-bottom: 1px solid #e5eaf1;
+        button { font: inherit; }
+        [hidden] { display: none !important; }
+
+        .topbar {
+            background: var(--blue);
+            color: white;
+            padding: 17px 5%;
         }
 
-        .admin-header-inner {
-            min-height: 76px;
+        .topbar-inner {
+            width: min(1250px, 100%);
+            margin: auto;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             gap: 20px;
+            flex-wrap: wrap;
         }
 
-        .admin-brand {
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 19px;
             font-weight: 800;
-            font-size: 20px;
-            color: #173b70;
         }
 
-        .admin-user {
+        .brand span { color: var(--gold); }
+
+        .user-area {
             display: flex;
             align-items: center;
+            gap: 16px;
+        }
+
+        .user-email {
+            font-size: 13px;
+            color: rgba(255,255,255,.85);
+            overflow-wrap: anywhere;
+        }
+
+        .public-link {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .public-link:hover { color: var(--gold); }
+
+        .logout-button {
+            padding: 10px 15px;
+            border: 1px solid rgba(255,255,255,.4);
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .logout-button:hover { background: rgba(255,255,255,.12); }
+        .logout-button:disabled { opacity: .6; cursor: wait; }
+
+        main {
+            width: min(1250px, 92%);
+            margin: 38px auto;
+        }
+
+        .welcome { margin-bottom: 30px; }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 9px;
+            color: var(--blue-light);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 9px;
+            color: var(--blue);
+            font-size: clamp(27px, 4vw, 36px);
+        }
+
+        .welcome p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            margin: 34px 0 16px;
+            color: var(--blue);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 15px;
         }
 
-        .admin-user span {
-            font-size: 14px;
-            color: #64748b;
+        .stat-card {
+            position: relative;
+            padding: 19px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            min-width: 0;
+            overflow: hidden;
         }
 
-        .admin-main {
-            padding: 45px 0;
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--blue-light);
         }
 
-        .admin-welcome {
-            margin-bottom: 30px;
+        .stat-card.gold::before { background: var(--gold); }
+        .stat-card.green::before { background: var(--green); }
+        .stat-card.orange::before { background: var(--orange); }
+        .stat-card.red::before { background: var(--red); }
+
+        .stat-label {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
         }
 
-        .admin-welcome h1 {
-            margin-bottom: 8px;
+        .stat-value {
+            display: block;
+            margin-top: 9px;
+            color: var(--blue);
+            font-size: 29px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
         }
 
-        .admin-welcome p {
-            color: #64748b;
+        .stat-description {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
         }
 
         .admin-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
         }
 
         .admin-card {
+            position: relative;
             display: block;
-            padding: 25px;
-            background: #fff;
-            border: 1px solid #e5eaf1;
+            min-height: 175px;
+            padding: 22px;
+            background: var(--white);
+            border: 1px solid var(--border);
             border-radius: 14px;
             color: inherit;
             text-decoration: none;
-            transition: transform .2s, box-shadow .2s;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
         }
 
         .admin-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(20, 40, 70, .08);
+            border-color: #B8CCE3;
+            box-shadow: 0 12px 28px rgba(15, 40, 75, .08);
         }
 
-        .admin-card .admin-icon {
-            font-size: 28px;
-            margin-bottom: 15px;
+        .admin-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+            border-radius: 11px;
+            background: #EAF2FB;
+            font-size: 23px;
         }
 
-        .admin-card h2 {
-            font-size: 18px;
-            margin-bottom: 8px;
+        .admin-card h3 {
+            margin: 0 0 7px;
+            color: var(--blue);
+            font-size: 16px;
         }
 
         .admin-card p {
-            color: #64748b;
-            font-size: 14px;
             margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.65;
         }
 
-        .admin-status {
-            margin-top: 30px;
-            padding: 18px 20px;
-            background: #fff;
-            border: 1px solid #e5eaf1;
-            border-radius: 12px;
-            color: #64748b;
-            font-size: 14px;
+        .admin-card .arrow {
+            position: absolute;
+            top: 23px;
+            right: 20px;
+            color: var(--blue-light);
+            font-size: 19px;
+            font-weight: 800;
         }
 
-        .admin-message {
-            padding: 20px;
+        .activity-panel {
+            padding: 21px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-item:last-child { border-bottom: none; }
+
+        .activity-dot {
+            flex: 0 0 10px;
+            width: 10px;
+            height: 10px;
+            margin-top: 6px;
+            border-radius: 50%;
+            background: var(--blue-light);
+        }
+
+        .activity-content { min-width: 0; }
+
+        .activity-title {
+            margin: 0;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-date {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .empty-activity {
+            padding: 20px 0;
+            color: var(--muted);
+            font-size: 13px;
             text-align: center;
-            color: #64748b;
         }
 
-        @media (max-width: 600px) {
-            .admin-header-inner {
+        .status-panel {
+            margin-top: 28px;
+            padding: 16px 19px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .status-panel strong { color: var(--blue); }
+
+        .status-panel.success {
+            border-color: #BBF7D0;
+            background: #F0FDF4;
+        }
+
+        .status-panel.error {
+            border-color: #FECACA;
+            background: #FEF2F2;
+            color: #991B1B;
+        }
+
+        .notice {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #FEF2F2;
+            color: #991B1B;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .access-error {
+            width: min(600px, 92%);
+            margin: 75px auto;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: white;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .access-error h2 {
+            margin: 0 0 10px;
+            color: var(--blue);
+        }
+
+        .access-error a {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--blue-light);
+            font-weight: 800;
+        }
+
+        footer {
+            padding: 25px 15px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1000px) {
+            .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 650px) {
+            .topbar-inner {
                 align-items: flex-start;
                 flex-direction: column;
-                padding: 16px 0;
             }
 
-            .admin-user {
+            .user-area {
                 width: 100%;
                 justify-content: space-between;
+                flex-wrap: wrap;
             }
+
+            main { margin: 27px auto; }
+
+            .admin-grid, .stats-grid { grid-template-columns: 1fr; }
+
+            .admin-card { min-height: auto; }
+            .activity-panel { padding: 15px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .admin-card { transition: none; }
+            .admin-card:hover { transform: none; }
         }
     </style>
 </head>
 
 <body>
 
-    <header class="admin-header">
-        <div class="container admin-header-inner">
+<div id="admin-app" hidden>
 
-            <a href="../index.html" class="admin-brand">
-                PTK · Administration
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand">
+                PTK <span>| Administration</span>
             </a>
 
-            <div class="admin-user">
-                <span id="admin-email">Vérification de la session...</span>
-
-                <button class="btn btn-secondary" id="logout-button" type="button">
-                    Déconnexion
-                </button>
+            <div class="user-area">
+                <span class="user-email" id="admin-email">Président</span>
+                <a href="../index.html" class="public-link">Voir le site public ↗</a>
+                <button class="logout-button" id="logout-button" type="button">Déconnexion</button>
             </div>
-
         </div>
     </header>
 
-    <main class="admin-main">
-        <div class="container">
+    <main>
 
-            <section class="admin-welcome">
-                <span class="eyebrow">Espace sécurisé</span>
-                <h1>Tableau de bord</h1>
-                <p>
-                    Bienvenue dans l’espace d’administration de Passerelle Tech Kédougou.
-                </p>
-            </section>
+        <section class="welcome">
+            <span class="eyebrow">Espace sécurisé</span>
+            <h1>Tableau de bord</h1>
+            <p>
+                Bienvenue dans l'espace d'administration de
+                Passerelle Tech Kédougou.
+                Suivez les activités et gérez les contenus du site depuis cet espace.
+            </p>
+        </section>
 
-            <section class="admin-grid" aria-label="Gestion du site">
+        <h2 class="section-heading">Vue d'ensemble</h2>
 
-                <a href="contenus.html" class="admin-card">
-                    <div class="admin-icon" aria-hidden="true">📝</div>
-                    <h2>Contenus des pages</h2>
-                    <p>
-                        Modifier les présentations et les textes des pages du site.
-                    </p>
-                </a>
+        <section class="stats-grid" aria-label="Statistiques générales">
 
-                <a href="programmes.html" class="admin-card">
-                    <div class="admin-icon" aria-hidden="true">📚</div>
-                    <h2>Programmes</h2>
-                    <p>
-                        Gérer les objectifs, modules et domaines de formation.
-                    </p>
-                </a>
+            <article class="stat-card">
+                <span class="stat-label">Formations enregistrées</span>
+                <strong class="stat-value" id="stat-formations">—</strong>
+                <span class="stat-description">Toutes les formations</span>
+            </article>
 
-                <a href="formations.html" class="admin-card">
-                    <div class="admin-icon" aria-hidden="true">🎓</div>
-                    <h2>Formations et sessions</h2>
-                    <p>
-                        Préparer et gérer les différentes sessions de formation.
-                    </p>
-                </a>
+            <article class="stat-card green">
+                <span class="stat-label">Formations publiées</span>
+                <strong class="stat-value" id="stat-publiees">—</strong>
+                <span class="stat-description">Visibles sur le site public</span>
+            </article>
 
-                <a href="inscriptions.html" class="admin-card">
-                    <div class="admin-icon" aria-hidden="true">📋</div>
-                    <h2>Inscriptions</h2>
-                    <p>
-                        Consulter et suivre les demandes d’inscription.
-                    </p>
-                </a>
+            <article class="stat-card gold">
+                <span class="stat-label">Activités en cours</span>
+                <strong class="stat-value" id="stat-en-cours">—</strong>
+                <span class="stat-description">Formations actuellement en cours</span>
+            </article>
 
-            </section>
+            <article class="stat-card">
+                <span class="stat-label">Activités terminées</span>
+                <strong class="stat-value" id="stat-terminees">—</strong>
+                <span class="stat-description">Formations terminées</span>
+            </article>
 
-            <div class="admin-status" id="admin-status">
-                Vérification de votre autorisation...
+            <article class="stat-card green">
+                <span class="stat-label">Inscriptions ouvertes</span>
+                <strong class="stat-value" id="stat-ouvertes">—</strong>
+                <span class="stat-description">Formations avec inscriptions ouvertes</span>
+            </article>
+
+            <article class="stat-card orange">
+                <span class="stat-label">Inscriptions fermées ou non ouvertes</span>
+                <strong class="stat-value" id="stat-fermees">—</strong>
+                <span class="stat-description">Formations sans inscriptions ouvertes</span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Total des candidatures</span>
+                <strong class="stat-value" id="stat-inscriptions">—</strong>
+                <span class="stat-description">Toutes les candidatures reçues</span>
+            </article>
+
+            <article class="stat-card green">
+                <span class="stat-label">Candidatures acceptées</span>
+                <strong class="stat-value" id="stat-acceptees">—</strong>
+                <span class="stat-description">Candidats sélectionnés</span>
+            </article>
+
+            <article class="stat-card red">
+                <span class="stat-label">Candidatures refusées</span>
+                <strong class="stat-value" id="stat-refusees">—</strong>
+                <span class="stat-description">Candidats non retenus</span>
+            </article>
+
+            <article class="stat-card gold">
+                <span class="stat-label">Candidatures en attente</span>
+                <strong class="stat-value" id="stat-attente">—</strong>
+                <span class="stat-description">Dossiers à examiner</span>
+            </article>
+
+            <article class="stat-card orange">
+                <span class="stat-label">Candidatures annulées</span>
+                <strong class="stat-value" id="stat-annulees">—</strong>
+                <span class="stat-description">Dossiers annulés</span>
+            </article>
+
+            <article class="stat-card green">
+                <span class="stat-label">Personnes distinctes formées</span>
+                <strong class="stat-value" id="stat-personnes-formees">—</strong>
+                <span class="stat-description">Personnes ayant terminé au moins une formation</span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Participations réussies</span>
+                <strong class="stat-value" id="stat-participations-reussies">—</strong>
+                <span class="stat-description">Nombre total de formations terminées par les participants</span>
+            </article>
+
+            <article class="stat-card gold">
+                <span class="stat-label">Nouveaux messages</span>
+                <strong class="stat-value" id="stat-messages">—</strong>
+                <span class="stat-description">Messages encore au statut nouveau</span>
+            </article>
+
+            <article class="stat-card red">
+                <span class="stat-label">Nouvelles demandes</span>
+                <strong class="stat-value" id="stat-demandes">—</strong>
+                <span class="stat-description">Demandes de participation au statut nouveau</span>
+            </article>
+
+        </section>
+
+        <h2 class="section-heading">Gestion du site</h2>
+
+        <section class="admin-grid" aria-label="Gestion du site">
+
+            <a href="contenus.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">📝</div>
+                <h3>Contenus des pages</h3>
+                <p>Modifier les présentations et les textes des pages publiques.</p>
+            </a>
+
+            <a href="programmes.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">📚</div>
+                <h3>Programmes</h3>
+                <p>Gérer les objectifs, les modules et les domaines de formation.</p>
+            </a>
+
+            <a href="formations.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">🎓</div>
+                <h3>Formations et sessions</h3>
+                <p>Préparer, modifier et gérer les différentes sessions.</p>
+            </a>
+
+        </section>
+
+        <h2 class="section-heading">Suivi des demandes et des participants</h2>
+
+        <section class="admin-grid" aria-label="Suivi des demandes et des participants">
+
+            <a href="inscriptions.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">📋</div>
+                <h3>Inscriptions officielles</h3>
+                <p>Consulter les candidatures aux formations et suivre leur statut.</p>
+            </a>
+
+            <a href="candidatures-camp.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">🚀</div>
+                <h3>Candidatures au Camp technologique</h3>
+                <p>Examiner les dossiers des candidats, consulter leurs informations et gérer les présélections, les admissions et les listes d'attente.</p>
+            </a>
+
+            <a href="personnes-formees.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">🏅</div>
+                <h3>Personnes formées</h3>
+                <p>Enregistrer les participants ayant terminé une formation et consulter l'historique des bénéficiaires de PTK.</p>
+            </a>
+
+            <a href="messages.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">✉️</div>
+                <h3>Messages reçus</h3>
+                <p>Consulter les messages envoyés depuis la page Contact et les traiter.</p>
+            </a>
+
+            <a href="demandes.html" class="admin-card">
+                <span class="arrow">→</span>
+                <div class="admin-icon">🤝</div>
+                <h3>Demandes de participation</h3>
+                <p>Suivre les manifestations d'intérêt, les demandes d'adhésion et les propositions de partenariat.</p>
+            </a>
+
+        </section>
+
+        <h2 class="section-heading">Activité récente des candidatures</h2>
+
+        <section class="activity-panel">
+            <div class="activity-list" id="activity-list" aria-live="polite">
+                <p class="empty-activity">Chargement de l'historique...</p>
             </div>
+        </section>
 
+        <div class="status-panel" id="admin-status" role="status" aria-live="polite">
+            Vérification de votre autorisation...
         </div>
+
+        <div class="notice" id="admin-notice" role="alert" hidden></div>
+
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/supabase-config.js"></script>
+    <footer>
+        Passerelle Tech Kédougou — Former, inspirer et accompagner les jeunes.
+    </footer>
 
-    <script>
-        const statut = document.getElementById("admin-status");
-        const emailAdmin = document.getElementById("admin-email");
-        const boutonDeconnexion = document.getElementById("logout-button");
+</div>
+
+<div class="access-error" id="access-error" hidden>
+    <h2>Accès non autorisé</h2>
+    <p id="access-error-message">
+        Votre session n'est pas valide ou votre compte ne dispose pas des droits nécessaires.
+    </p>
+    <a href="login.html">Retour à la connexion</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+(() => {
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        const clientPTK = window.ptkSupabase;
+
+        const adminApp = document.getElementById("admin-app");
+        const accessError = document.getElementById("access-error");
+        const accessErrorMessage = document.getElementById("access-error-message");
+
+        const adminEmail = document.getElementById("admin-email");
+        const adminStatus = document.getElementById("admin-status");
+        const adminNotice = document.getElementById("admin-notice");
+        const logoutButton = document.getElementById("logout-button");
+        const activityList = document.getElementById("activity-list");
+
+        const statistiques = {
+            formations: document.getElementById("stat-formations"),
+            publiees: document.getElementById("stat-publiees"),
+            enCours: document.getElementById("stat-en-cours"),
+            terminees: document.getElementById("stat-terminees"),
+            ouvertes: document.getElementById("stat-ouvertes"),
+            fermees: document.getElementById("stat-fermees"),
+            inscriptions: document.getElementById("stat-inscriptions"),
+            acceptees: document.getElementById("stat-acceptees"),
+            refusees: document.getElementById("stat-refusees"),
+            attente: document.getElementById("stat-attente"),
+            annulees: document.getElementById("stat-annulees"),
+            personnesFormees: document.getElementById("stat-personnes-formees"),
+            participationsReussies: document.getElementById("stat-participations-reussies"),
+            messages: document.getElementById("stat-messages"),
+            demandes: document.getElementById("stat-demandes")
+        };
+
+        function afficherErreurAcces(message) {
+            adminApp.hidden = true;
+            accessErrorMessage.textContent = message;
+            accessError.hidden = false;
+        }
+
+        function afficherNotice(message) {
+            adminNotice.textContent = message;
+            adminNotice.hidden = false;
+        }
+
+        function afficherStatut(message, type = "") {
+            adminStatus.className = "status-panel";
+
+            if (type) adminStatus.classList.add(type);
+
+            adminStatus.textContent = "";
+
+            const strong = document.createElement("strong");
+            strong.textContent = "État de l'administration : ";
+
+            adminStatus.appendChild(strong);
+            adminStatus.appendChild(document.createTextNode(message));
+        }
 
         async function verifierAcces() {
 
-            if (!window.ptkSupabase) {
-                statut.textContent = "Connexion à Supabase indisponible.";
-                return;
+            if (!clientPTK) {
+                afficherErreurAcces(
+                    "La connexion à Supabase est indisponible. Vérifiez la configuration."
+                );
+                return false;
             }
 
             const { data: sessionData, error: sessionError } =
-                await window.ptkSupabase.auth.getSession();
+                await clientPTK.auth.getSession();
 
-            if (sessionError || !sessionData.session) {
+            if (sessionError) throw sessionError;
+
+            const utilisateur = sessionData.session?.user;
+
+            if (!utilisateur) {
                 window.location.replace("login.html");
-                return;
+                return false;
             }
 
-            const utilisateur = sessionData.session.user;
+            const { data: admin, error: adminError } = await clientPTK
+                .from("admin_users")
+                .select("role")
+                .eq("user_id", utilisateur.id)
+                .eq("role", "president")
+                .maybeSingle();
 
-            const { data: admin, error: adminError } =
-                await window.ptkSupabase
-                    .from("admin_users")
-                    .select("role")
-                    .eq("user_id", utilisateur.id)
-                    .eq("role", "president")
-                    .maybeSingle();
+            if (adminError) throw adminError;
 
-            if (adminError || !admin) {
-                await window.ptkSupabase.auth.signOut();
-                window.location.replace("login.html");
-                return;
+            if (!admin) {
+                await clientPTK.auth.signOut();
+
+                afficherErreurAcces(
+                    "Votre compte est connecté, mais il ne possède pas le rôle président autorisé à accéder à cette administration."
+                );
+
+                return false;
             }
 
-            emailAdmin.textContent = utilisateur.email || "Président";
-            statut.textContent = "Accès autorisé : votre compte possède le rôle président.";
+            adminEmail.textContent = utilisateur.email || "Président";
+            adminApp.hidden = false;
+
+            return true;
         }
 
-        boutonDeconnexion.addEventListener("click", async function() {
+        async function compter(table, colonne = null, valeur = null) {
 
-            boutonDeconnexion.disabled = true;
-            boutonDeconnexion.textContent = "Déconnexion...";
+            let requete = clientPTK
+                .from(table)
+                .select("id", { count: "exact", head: true });
 
-            const { error } = await window.ptkSupabase.auth.signOut();
+            if (colonne !== null) {
+                requete = requete.eq(colonne, valeur);
+            }
+
+            const { count, error } = await requete;
+
+            if (error) throw error;
+
+            return count ?? 0;
+        }
+
+        // Compte les personnes formées issues des deux parcours.
+        async function compterPersonnesDistinctes() {
+
+            const { data: personnes, error: personnesError } =
+                await clientPTK
+                    .from("personnes_formees")
+                    .select("id, inscription_id, candidature_camp_id");
+
+            if (personnesError) throw personnesError;
+
+            if (!personnes || personnes.length === 0) return 0;
+
+            const inscriptionIds = [
+                ...new Set(
+                    personnes
+                        .filter(item => item.inscription_id !== null)
+                        .map(item => item.inscription_id)
+                )
+            ];
+
+            const candidatureIds = [
+                ...new Set(
+                    personnes
+                        .filter(item => item.candidature_camp_id !== null)
+                        .map(item => item.candidature_camp_id)
+                )
+            ];
+
+            let inscriptions = [];
+            let candidaturesCamp = [];
+
+            // Récupérer les adresses e-mail des inscriptions classiques.
+            if (inscriptionIds.length > 0) {
+
+                const { data, error } = await clientPTK
+                    .from("inscriptions")
+                    .select("id, email")
+                    .in("id", inscriptionIds);
+
+                if (error) throw error;
+
+                inscriptions = data || [];
+            }
+
+            // Récupérer les adresses e-mail des candidats du Camp.
+            if (candidatureIds.length > 0) {
+
+                const { data, error } = await clientPTK
+                    .from("candidatures_camp")
+                    .select("id, email")
+                    .in("id", candidatureIds);
+
+                if (error) throw error;
+
+                candidaturesCamp = data || [];
+            }
+
+            const emailsUniques = new Set();
+
+            // Ajouter les e-mails des inscriptions officielles.
+            inscriptions.forEach(item => {
+
+                const email = (item.email || "").trim().toLowerCase();
+
+                if (email) {
+                    emailsUniques.add(email);
+                }
+            });
+
+            // Ajouter les e-mails des candidatures au Camp.
+            candidaturesCamp.forEach(item => {
+
+                const email = (item.email || "").trim().toLowerCase();
+
+                if (email) {
+                    emailsUniques.add(email);
+                }
+            });
+
+            // Si un participant n'a pas d'e-mail, utiliser son identifiant
+            // pour éviter de le faire disparaître du décompte.
+            const inscriptionsAvecEmail = new Set(
+                inscriptions
+                    .filter(item => item.email && item.email.trim())
+                    .map(item => String(item.id))
+            );
+
+            const candidaturesAvecEmail = new Set(
+                candidaturesCamp
+                    .filter(item => item.email && item.email.trim())
+                    .map(item => String(item.id))
+            );
+
+            personnes.forEach(personne => {
+
+                if (personne.inscription_id !== null) {
+
+                    const id = String(personne.inscription_id);
+
+                    if (!inscriptionsAvecEmail.has(id)) {
+                        emailsUniques.add("inscription:" + id);
+                    }
+                }
+
+                if (personne.candidature_camp_id !== null) {
+
+                    const id = String(personne.candidature_camp_id);
+
+                    if (!candidaturesAvecEmail.has(id)) {
+                        emailsUniques.add("camp:" + id);
+                    }
+                }
+            });
+
+            return emailsUniques.size;
+        }
+
+        async function chargerStatistiques() {
+
+            const definitions = [
+                { cle: "formations", table: "formations" },
+                { cle: "publiees", table: "formations", colonne: "est_publiee", valeur: true },
+                { cle: "enCours", table: "formations", colonne: "statut_activite", valeur: "en_cours" },
+                { cle: "terminees", table: "formations", colonne: "statut_activite", valeur: "terminee" },
+                { cle: "ouvertes", table: "formations", colonne: "statut_inscriptions", valeur: "ouvertes" },
+                { cle: "fermees", table: "formations", colonne: "statut_inscriptions", valeur: "fermees" },
+                { cle: "nonOuvertes", table: "formations", colonne: "statut_inscriptions", valeur: "non_ouvertes" },
+                { cle: "inscriptions", table: "inscriptions" },
+                { cle: "acceptees", table: "inscriptions", colonne: "statut", valeur: "acceptee" },
+                { cle: "refusees", table: "inscriptions", colonne: "statut", valeur: "refusee" },
+                { cle: "attente", table: "inscriptions", colonne: "statut", valeur: "en_attente" },
+                { cle: "annulees", table: "inscriptions", colonne: "statut", valeur: "annulee" },
+                { cle: "messages", table: "messages_contact", colonne: "statut", valeur: "nouveau" },
+                { cle: "demandes", table: "demandes_participation", colonne: "statut", valeur: "nouveau" }
+            ];
+
+            const resultats = await Promise.all(
+                definitions.map(async definition => {
+                    try {
+                        const nombre = await compter(
+                            definition.table,
+                            definition.colonne ?? null,
+                            definition.valeur ?? null
+                        );
+
+                        return { cle: definition.cle, nombre, erreur: null };
+
+                    } catch (erreur) {
+                        console.error("Erreur statistique " + definition.cle, erreur);
+                        return { cle: definition.cle, nombre: null, erreur };
+                    }
+                })
+            );
+
+            let nombreErreurs = 0;
+            const valeurs = {};
+
+            resultats.forEach(resultat => {
+                if (resultat.erreur) {
+                    nombreErreurs++;
+                    return;
+                }
+
+                valeurs[resultat.cle] = resultat.nombre;
+
+                if (statistiques[resultat.cle]) {
+                    statistiques[resultat.cle].textContent = resultat.nombre;
+                }
+            });
+
+            resultats.forEach(resultat => {
+                if (resultat.erreur && statistiques[resultat.cle]) {
+                    statistiques[resultat.cle].textContent = "—";
+                }
+            });
+
+            if (valeurs.fermees !== undefined && valeurs.nonOuvertes !== undefined) {
+                statistiques.fermees.textContent =
+                    valeurs.fermees + valeurs.nonOuvertes;
+            } else {
+                statistiques.fermees.textContent = "—";
+                nombreErreurs++;
+            }
+
+            try {
+
+                const [
+                    participations,
+                    personnesDistinctes
+                ] = await Promise.all([
+                    compter("personnes_formees"),
+                    compterPersonnesDistinctes()
+                ]);
+
+                statistiques.participationsReussies.textContent = participations;
+                statistiques.personnesFormees.textContent = personnesDistinctes;
+
+            } catch (error) {
+
+                console.error("Erreur statistiques personnes formées :", error);
+
+                statistiques.participationsReussies.textContent = "—";
+                statistiques.personnesFormees.textContent = "—";
+
+                nombreErreurs++;
+            }
+
+            if (nombreErreurs === 0) {
+                afficherStatut(
+                    "Accès président confirmé. Toutes les statistiques ont été chargées.",
+                    "success"
+                );
+            } else {
+                afficherStatut(
+                    "Accès président confirmé, mais certaines statistiques n'ont pas pu être chargées. Consultez la console du navigateur.",
+                    "error"
+                );
+            }
+        }
+
+        function formaterDate(dateTexte) {
+
+            if (!dateTexte) return "Date non disponible";
+
+            const date = new Date(dateTexte);
+
+            if (Number.isNaN(date.getTime())) return "Date non disponible";
+
+            return new Intl.DateTimeFormat("fr-FR", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            }).format(date);
+        }
+
+        function afficherActiviteVide(message) {
+            activityList.textContent = "";
+
+            const paragraphe = document.createElement("p");
+            paragraphe.className = "empty-activity";
+            paragraphe.textContent = message;
+
+            activityList.appendChild(paragraphe);
+        }
+
+        async function chargerActivitesRecentes() {
+
+            const { data, error } = await clientPTK
+                .from("historique_inscriptions")
+                .select("*")
+                .order("created_at", { ascending: false })
+                .limit(6);
 
             if (error) {
-                console.error("Erreur de déconnexion :", error);
-                boutonDeconnexion.disabled = false;
-                boutonDeconnexion.textContent = "Déconnexion";
-                statut.textContent = "La déconnexion a échoué. Réessayez.";
+                console.error("Erreur de chargement de l'historique :", error);
+                afficherActiviteVide(
+                    "L'historique des candidatures n'a pas pu être chargé."
+                );
                 return;
             }
 
-            window.location.replace("login.html");
+            activityList.textContent = "";
+
+            if (!data || data.length === 0) {
+                afficherActiviteVide(
+                    "Aucune activité de candidature enregistrée pour le moment."
+                );
+                return;
+            }
+
+            data.forEach(activite => {
+
+                const item = document.createElement("article");
+                item.className = "activity-item";
+
+                const dot = document.createElement("span");
+                dot.className = "activity-dot";
+                dot.setAttribute("aria-hidden", "true");
+
+                const content = document.createElement("div");
+                content.className = "activity-content";
+
+                const titre = document.createElement("p");
+                titre.className = "activity-title";
+                titre.textContent = activite.action || "Opération enregistrée";
+
+                const date = document.createElement("span");
+                date.className = "activity-date";
+                date.textContent = formaterDate(activite.created_at);
+
+                content.appendChild(titre);
+
+                if (activite.ancien_statut || activite.nouveau_statut) {
+                    const details = document.createElement("p");
+                    details.className = "activity-date";
+
+                    details.textContent =
+                        "Statut précédent : " + (activite.ancien_statut || "—") +
+                        " | Nouveau statut : " + (activite.nouveau_statut || "—");
+
+                    content.appendChild(details);
+                }
+
+                content.appendChild(date);
+                item.appendChild(dot);
+                item.appendChild(content);
+
+                activityList.appendChild(item);
+            });
+        }
+
+        logoutButton.addEventListener("click", async () => {
+
+            if (!clientPTK) return;
+
+            logoutButton.disabled = true;
+            logoutButton.textContent = "Déconnexion...";
+
+            try {
+                const { error } = await clientPTK.auth.signOut();
+
+                if (error) throw error;
+
+                window.location.replace("login.html");
+
+            } catch (error) {
+                console.error("Erreur de déconnexion :", error);
+
+                afficherNotice(
+                    "La déconnexion a échoué. Vérifiez votre connexion et réessayez."
+                );
+
+                logoutButton.disabled = false;
+                logoutButton.textContent = "Déconnexion";
+            }
         });
 
-        verifierAcces();
-    </script>
+        try {
+            const accesAutorise = await verifierAcces();
+
+            if (!accesAutorise) return;
+
+            await Promise.all([
+                chargerStatistiques(),
+                chargerActivitesRecentes()
+            ]);
+
+        } catch (error) {
+            console.error("Erreur du tableau de bord :", error);
+
+            afficherErreurAcces(
+                "Impossible de vérifier vos autorisations ou de charger le tableau de bord. Réessayez ultérieurement."
+            );
+        }
+
+    });
+
+})();
+</script>
 
 </body>
 </html>
