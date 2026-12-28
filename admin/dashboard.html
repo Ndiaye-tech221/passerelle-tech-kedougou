@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A1F44">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Tableau de bord de l'administration Passerelle Tech Kédougou.">
+    <title>Tableau de bord | Administration PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --navy-900: #08172E;
+            --navy-800: #0A1F44;
+            --navy-700: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --green: #15803D;
+            --green-bg: #DCFCE7;
+            --red: #B91C1C;
+            --red-bg: #FEE2E2;
+            --orange: #B45309;
+            --orange-bg: #FEF3C7;
+            --radius: 16px;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+        button { font: inherit; cursor: pointer; }
+        a { text-decoration: none; color: inherit; }
+        [hidden] { display: none !important; }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            color: #CBD5E1;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            padding: 22px 14px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0 10px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 18px;
+        }
+        .brand-badge {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--gold); color: var(--navy-900);
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 15px;
+        }
+        .brand-text h1 { font-size: 15px; color: #fff; font-weight: 800; line-height: 1.2; }
+        .brand-text span { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+
+        .menu-label {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+            color: #64748B; font-weight: 800;
+            padding: 14px 12px 6px;
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 11px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13.5px; font-weight: 600;
+            color: #CBD5E1;
+            margin-bottom: 3px;
+            transition: var(--transition);
+        }
+        .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-link.active {
+            background: var(--gold); color: var(--navy-900); font-weight: 800;
+            box-shadow: 0 8px 20px -6px rgba(255, 184, 23, 0.45);
+        }
+        .nav-badge {
+            margin-left: auto; font-size: 11px; font-weight: 800;
+            background: rgba(255,255,255,0.14); padding: 2px 8px; border-radius: 99px;
+        }
+        .nav-link.active .nav-badge { background: rgba(8,23,46,0.15); color: var(--navy-900); }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .logout-button {
+            width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 13px; font-weight: 700;
+            transition: var(--transition);
+        }
+        .logout-button:hover { background: rgba(255,255,255,0.12); }
+        .logout-button:disabled { opacity: .6; cursor: wait; }
+
+        /* ================= MAIN ================= */
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 24px 30px 48px;
+            width: calc(100% - 260px);
+        }
+
+        /* TOPBAR */
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 18px; flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+        .topbar h2 { font-size: 22px; font-weight: 800; color: var(--navy-800); }
+        .topbar p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+        .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        .search-box {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            padding: 9px 14px; border-radius: 12px;
+            box-shadow: var(--shadow);
+            min-width: 240px;
+        }
+        .search-box input { border: none; outline: none; font-family: inherit; font-size: 13px; width: 100%; }
+
+        .date-pill {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            padding: 9px 14px; border-radius: 12px;
+            font-size: 12.5px; font-weight: 700; color: var(--navy-800);
+            box-shadow: var(--shadow);
+        }
+        .user-pill {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--white); border: 1px solid var(--border);
+            padding: 6px 12px 6px 6px; border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--navy-800); color: var(--gold);
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 12px;
+        }
+        .user-pill-info { line-height: 1.2; }
+        .user-pill-info strong { display: block; font-size: 12.5px; color: var(--navy-800); }
+        .user-pill-info span { font-size: 11px; color: var(--muted); }
+
+        /* KPI PRINCIPAUX */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+        .kpi-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex; align-items: center; gap: 14px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(15,23,42,0.12); }
+        .kpi-icon {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .kpi-icon.blue { background: #EFF6FF; color: #1D4ED8; }
+        .kpi-icon.gold { background: #FEF3C7; color: #B45309; }
+        .kpi-icon.purple { background: #F3E8FF; color: #6D28D9; }
+        .kpi-icon.green { background: #DCFCE7; color: #15803D; }
+        .kpi-icon svg { width: 22px; height: 22px; }
+        .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy-800); line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+        .kpi-sub { font-size: 11px; font-weight: 700; color: var(--green); margin-top: 4px; display: block; }
+
+        /* GRILLE GRAPHIQUES */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            box-shadow: var(--shadow);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 12px; margin-bottom: 16px;
+        }
+        .card-header h3 { font-size: 15.5px; font-weight: 800; color: var(--navy-800); }
+        .card-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .pill-live {
+            font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+            background: var(--green-bg); color: var(--green);
+        }
+        .chart-wrap { position: relative; height: 220px; }
+        .donut-wrap { position: relative; height: 220px; }
+
+        /* SECTION HEADING */
+        .section-heading {
+            font-size: 16px; font-weight: 800; color: var(--navy-800);
+            margin: 26px 0 14px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* INDICATEURS DÉTAILLÉS */
+        .detailed-stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .mini-stat {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        .mini-stat::before {
+            content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+            background: var(--blue-light);
+        }
+        .mini-stat.green::before { background: var(--green); }
+        .mini-stat.gold::before { background: var(--gold); }
+        .mini-stat.red::before { background: var(--red); }
+        .mini-stat.orange::before { background: var(--orange); }
+        .mini-label { font-size: 11px; color: var(--muted); font-weight: 700; line-height: 1.35; display: block; }
+        .mini-value { font-size: 20px; font-weight: 800; color: var(--navy-800); margin-top: 4px; display: block; font-variant-numeric: tabular-nums; }
+
+        /* MODULES DE GESTION */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .module-card {
+            position: relative;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex; flex-direction: column;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+            border-color: #B8CCE3;
+            box-shadow: 0 14px 30px -10px rgba(0, 58, 121, 0.18);
+        }
+        .module-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: #EAF2FB; color: var(--navy-700);
+            display: grid; place-items: center;
+            margin-bottom: 14px;
+        }
+        .module-icon svg { width: 22px; height: 22px; }
+        .module-card h3 { font-size: 14.5px; font-weight: 800; color: var(--navy-800); margin-bottom: 6px; }
+        .module-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; flex: 1; }
+        .module-arrow {
+            margin-top: 14px;
+            font-size: 12px; font-weight: 800; color: var(--blue-light);
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+
+        /* ACTIVITÉ RÉCENTE (TABLEAU) */
+        .table-wrap { overflow-x: auto; }
+        .activity-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .activity-table th {
+            text-align: left; padding: 10px 12px;
+            font-size: 11.5px; font-weight: 800; color: var(--muted);
+            text-transform: uppercase; letter-spacing: .5px;
+            border-bottom: 1px solid var(--border);
+        }
+        .activity-table td {
+            padding: 12px; border-bottom: 1px solid #F1F5F9;
+            vertical-align: middle;
+        }
+        .activity-table tr:last-child td { border-bottom: none; }
+        .action-title { font-weight: 700; color: var(--text); }
+        .status-badge {
+            display: inline-block; padding: 4px 10px; border-radius: 99px;
+            font-size: 11.5px; font-weight: 800;
+        }
+        .status-badge.ok { background: var(--green-bg); color: var(--green); }
+        .status-badge.warn { background: var(--orange-bg); color: var(--orange); }
+        .status-badge.bad { background: var(--red-bg); color: var(--red); }
+        .status-badge.neutral { background: #E2E8F0; color: #334155; }
+
+        .empty-activity {
+            padding: 22px 10px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* PANNEAUX STATUT / ERREUR */
+        .status-panel {
+            margin-top: 22px;
+            padding: 13px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--muted);
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+        .status-panel strong { color: var(--navy-800); }
+        .status-panel.success { border-color: #BBF7D0; background: #F0FDF4; }
+        .status-panel.error { border-color: #FECACA; background: #FEF2F2; color: #991B1B; }
+
+        .notice {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: #FEF2F2;
+            color: #991B1B;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .access-error {
+            width: min(600px, 92%);
+            margin: 80px auto;
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--white);
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.7;
+            box-shadow: var(--shadow);
+        }
+        .access-error h2 { margin-bottom: 10px; color: var(--navy-800); }
+        .access-error a {
+            display: inline-block; margin-top: 16px;
+            color: var(--blue-light); font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1250px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .detailed-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            body { flex-direction: column; }
+            .sidebar {
+                position: static; width: 100%; height: auto;
+                padding: 14px;
+            }
+            .sidebar .menu-label, .sidebar-footer { margin-top: 10px; }
+            .main { margin-left: 0; width: 100%; padding: 18px; }
+            .kpi-grid, .detailed-stats, .modules-grid { grid-template-columns: 1fr; }
+            .search-box { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="admin-app" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="brand-badge">PT</div>
+            <div class="brand-text">
+                <h1>Passerelle Tech</h1>
+                <span>Kédougou · Admin</span>
+            </div>
+        </a>
+
+        <div class="menu-label">Menu principal</div>
+        <a href="index.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+        </a>
+        <a href="formations.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Formations & sessions
+            <span class="nav-badge" id="badge-formations">0</span>
+        </a>
+        <a href="inscriptions.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Inscriptions
+            <span class="nav-badge" id="badge-inscriptions">0</span>
+        </a>
+        <a href="candidatures-camp.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+            Camp technologique
+        </a>
+        <a href="personnes-formees.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Personnes formées
+        </a>
+
+        <div class="menu-label">Contenus & suivi</div>
+        <a href="contenus.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Contenus des pages
+        </a>
+        <a href="programmes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Programmes
+        </a>
+        <a href="messages.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Messages reçus
+        </a>
+        <a href="demandes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Demandes de participation
+        </a>
+
+        <div class="menu-label">Association</div>
+<a href="membres.html" class="nav-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Membres de l'association
+</a>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-link" style="margin-bottom:8px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Voir le site public
+            </a>
+            <button class="logout-button" id="logout-button" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Bienvenue dans l'espace président de Passerelle Tech Kédougou.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Rechercher..." aria-label="Recherche">
+                </div>
+                <div class="date-pill" id="today-date">—</div>
+                <div class="user-pill">
+                    <div class="avatar">PR</div>
+                    <div class="user-pill-info">
+                        <strong>Président</strong>
+                        <span id="admin-email">Président</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI VEDETTES -->
+        <section class="kpi-grid" aria-label="Indicateurs clés">
+            <article class="kpi-card">
+                <div class="kpi-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="kpi-formations">—</div>
+                    <div class="kpi-label">Formations enregistrées</div>
+                    <span class="kpi-sub" id="kpi-formations-sub">Publiées : —</span>
+                </div>
+            </article>
+
+            <article class="kpi-card">
+                <div class="kpi-icon gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="kpi-inscriptions">—</div>
+                    <div class="kpi-label">Candidatures / Inscriptions</div>
+                    <span class="kpi-sub" id="kpi-inscriptions-sub">Acceptées : —</span>
+                </div>
+            </article>
+
+            <article class="kpi-card">
+                <div class="kpi-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="kpi-personnes">—</div>
+                    <div class="kpi-label">Personnes distinctes formées</div>
+                    <span class="kpi-sub" id="kpi-personnes-sub">Participations : —</span>
+                </div>
+            </article>
+
+            <article class="kpi-card">
+                <div class="kpi-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="kpi-messages">—</div>
+                    <div class="kpi-label">Nouveaux messages</div>
+                    <span class="kpi-sub" id="kpi-demandes-sub">Demandes : —</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- GRAPHIQUES -->
+        <section class="charts-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>Activité des candidatures</h3>
+                        <p>Évolution basée sur l'historique des statuts</p>
+                    </div>
+                    <span class="pill-live">Supabase en direct</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>Répartition des candidatures</h3>
+                        <p>Par statut actuel</p>
+                    </div>
+                </div>
+                <div class="donut-wrap">
+                    <canvas id="donutChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- INDICATEURS DÉTAILLÉS (on garde tous tes IDs) -->
+        <h2 class="section-heading">Indicateurs détaillés</h2>
+        <section class="detailed-stats" aria-label="Statistiques détaillées">
+            <div class="mini-stat"><span class="mini-label">Formations publiées</span><strong class="mini-value" id="stat-publiees">—</strong></div>
+            <div class="mini-stat gold"><span class="mini-label">Activités en cours</span><strong class="mini-value" id="stat-en-cours">—</strong></div>
+            <div class="mini-stat"><span class="mini-label">Activités terminées</span><strong class="mini-value" id="stat-terminees">—</strong></div>
+            <div class="mini-stat green"><span class="mini-label">Inscriptions ouvertes</span><strong class="mini-value" id="stat-ouvertes">—</strong></div>
+            <div class="mini-stat orange"><span class="mini-label">Inscriptions fermées / non ouvertes</span><strong class="mini-value" id="stat-fermees">—</strong></div>
+            <div class="mini-stat"><span class="mini-label">Total candidatures</span><strong class="mini-value" id="stat-inscriptions">—</strong></div>
+            <div class="mini-stat green"><span class="mini-label">Candidatures acceptées</span><strong class="mini-value" id="stat-acceptees">—</strong></div>
+            <div class="mini-stat red"><span class="mini-label">Candidatures refusées</span><strong class="mini-value" id="stat-refusees">—</strong></div>
+            <div class="mini-stat gold"><span class="mini-label">Candidatures en attente</span><strong class="mini-value" id="stat-attente">—</strong></div>
+            <div class="mini-stat orange"><span class="mini-label">Candidatures annulées</span><strong class="mini-value" id="stat-annulees">—</strong></div>
+            <div class="mini-stat green"><span class="mini-label">Personnes distinctes formées</span><strong class="mini-value" id="stat-personnes-formees">—</strong></div>
+            <div class="mini-stat"><span class="mini-label">Participations réussies</span><strong class="mini-value" id="stat-participations-reussies">—</strong></div>
+            <div class="mini-stat gold"><span class="mini-label">Nouveaux messages</span><strong class="mini-value" id="stat-messages">—</strong></div>
+            <div class="mini-stat red"><span class="mini-label">Nouvelles demandes</span><strong class="mini-value" id="stat-demandes">—</strong></div>
+            <div class="mini-stat"><span class="mini-label">Formations (total)</span><strong class="mini-value" id="stat-formations">—</strong></div>
+        </section>
+
+        <!-- MODULES DE GESTION -->
+        <h2 class="section-heading">Gestion du site & suivi</h2>
+        <section class="modules-grid" aria-label="Modules d'administration">
+
+            <a href="contenus.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <h3>Contenus des pages</h3>
+                <p>Modifier les présentations et les textes des pages publiques.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="programmes.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <h3>Programmes</h3>
+                <p>Gérer les objectifs, les modules et les domaines de formation.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="formations.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <h3>Formations et sessions</h3>
+                <p>Préparer, modifier et gérer les différentes sessions.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="inscriptions.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <h3>Inscriptions officielles</h3>
+                <p>Consulter les candidatures aux formations et suivre leur statut.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="candidatures-camp.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+                </div>
+                <h3>Candidatures Camp</h3>
+                <p>Gérer les présélections, admissions et listes d'attente du Camp technologique.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="personnes-formees.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </div>
+                <h3>Personnes formées</h3>
+                <p>Enregistrer les participants ayant terminé une formation et consulter l'historique.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="messages.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h3>Messages reçus</h3>
+                <p>Consulter les messages envoyés depuis la page Contact et les traiter.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+            <a href="demandes.html" class="module-card">
+                <div class="module-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </div>
+                <h3>Demandes de participation</h3>
+                <p>Suivre les manifestations d'intérêt, adhésions et propositions de partenariat.</p>
+                <span class="module-arrow">Ouvrir →</span>
+            </a>
+
+        </section>
+
+        <!-- ACTIVITÉ RÉCENTE -->
+        <h2 class="section-heading">Activité récente des candidatures</h2>
+        <section class="card">
+            <div class="table-wrap">
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Ancien statut</th>
+                            <th>Nouveau statut</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activity-list" aria-live="polite">
+                        <tr><td colspan="4" class="empty-activity">Chargement de l'historique...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="status-panel" id="admin-status" role="status" aria-live="polite">
+            Vérification de votre autorisation...
+        </div>
+
+        <div class="notice" id="admin-notice" role="alert" hidden></div>
+
+    </main>
+</div>
+
+<div class="access-error" id="access-error" hidden>
+    <h2>Accès non autorisé</h2>
+    <p id="access-error-message">
+        Votre session n'est pas valide ou votre compte ne dispose pas des droits nécessaires.
+    </p>
+    <a href="login.html">Retour à la connexion</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+(() => {
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        const clientPTK = window.ptkSupabase;
+
+        const adminApp = document.getElementById("admin-app");
+        const accessError = document.getElementById("access-error");
+        const accessErrorMessage = document.getElementById("access-error-message");
+
+        const adminEmail = document.getElementById("admin-email");
+        const adminStatus = document.getElementById("admin-status");
+        const adminNotice = document.getElementById("admin-notice");
+        const logoutButton = document.getElementById("logout-button");
+        const activityList = document.getElementById("activity-list");
+
+        // Date du jour
+        const todayDate = document.getElementById("today-date");
+        if (todayDate) {
+            todayDate.textContent = new Date().toLocaleDateString("fr-FR", {
+                weekday: "short", day: "numeric", month: "short", year: "numeric"
+            });
+        }
+
+        const statistiques = {
+            formations: document.getElementById("stat-formations"),
+            publiees: document.getElementById("stat-publiees"),
+            enCours: document.getElementById("stat-en-cours"),
+            terminees: document.getElementById("stat-terminees"),
+            ouvertes: document.getElementById("stat-ouvertes"),
+            fermees: document.getElementById("stat-fermees"),
+            inscriptions: document.getElementById("stat-inscriptions"),
+            acceptees: document.getElementById("stat-acceptees"),
+            refusees: document.getElementById("stat-refusees"),
+            attente: document.getElementById("stat-attente"),
+            annulees: document.getElementById("stat-annulees"),
+            personnesFormees: document.getElementById("stat-personnes-formees"),
+            participationsReussies: document.getElementById("stat-participations-reussies"),
+            messages: document.getElementById("stat-messages"),
+            demandes: document.getElementById("stat-demandes")
+        };
+
+        const kpi = {
+            formations: document.getElementById("kpi-formations"),
+            formationsSub: document.getElementById("kpi-formations-sub"),
+            inscriptions: document.getElementById("kpi-inscriptions"),
+            inscriptionsSub: document.getElementById("kpi-inscriptions-sub"),
+            personnes: document.getElementById("kpi-personnes"),
+            personnesSub: document.getElementById("kpi-personnes-sub"),
+            messages: document.getElementById("kpi-messages"),
+            demandesSub: document.getElementById("kpi-demandes-sub")
+        };
+
+        const badges = {
+            formations: document.getElementById("badge-formations"),
+            inscriptions: document.getElementById("badge-inscriptions")
+        };
+
+        let trendChartInstance = null;
+        let donutChartInstance = null;
+
+        function afficherErreurAcces(message) {
+            adminApp.hidden = true;
+            accessErrorMessage.textContent = message;
+            accessError.hidden = false;
+        }
+
+        function afficherNotice(message) {
+            adminNotice.textContent = message;
+            adminNotice.hidden = false;
+        }
+
+        function afficherStatut(message, type = "") {
+            adminStatus.className = "status-panel";
+            if (type) adminStatus.classList.add(type);
+            adminStatus.textContent = "";
+            const strong = document.createElement("strong");
+            strong.textContent = "État de l'administration : ";
+            adminStatus.appendChild(strong);
+            adminStatus.appendChild(document.createTextNode(message));
+        }
+
+        async function verifierAcces() {
+            if (!clientPTK) {
+                afficherErreurAcces("La connexion à Supabase est indisponible. Vérifiez la configuration.");
+                return false;
+            }
+
+            const { data: sessionData, error: sessionError } = await clientPTK.auth.getSession();
+            if (sessionError) throw sessionError;
+
+            const utilisateur = sessionData.session?.user;
+            if (!utilisateur) {
+                window.location.replace("login.html");
+                return false;
+            }
+
+            const { data: admin, error: adminError } = await clientPTK
+                .from("admin_users")
+                .select("role")
+                .eq("user_id", utilisateur.id)
+                .eq("role", "president")
+                .maybeSingle();
+
+            if (adminError) throw adminError;
+
+            if (!admin) {
+                await clientPTK.auth.signOut();
+                afficherErreurAcces("Votre compte est connecté, mais il ne possède pas le rôle président autorisé à accéder à cette administration.");
+                return false;
+            }
+
+            adminEmail.textContent = utilisateur.email || "Président";
+            adminApp.hidden = false;
+            return true;
+        }
+
+        async function compter(table, colonne = null, valeur = null) {
+            let requete = clientPTK.from(table).select("id", { count: "exact", head: true });
+            if (colonne !== null) requete = requete.eq(colonne, valeur);
+            const { count, error } = await requete;
+            if (error) throw error;
+            return count ?? 0;
+        }
+
+        async function compterPersonnesDistinctes() {
+            const { data: personnes, error: personnesError } = await clientPTK
+                .from("personnes_formees")
+                .select("id, inscription_id, candidature_camp_id");
+
+            if (personnesError) throw personnesError;
+            if (!personnes || personnes.length === 0) return 0;
+
+            const inscriptionIds = [...new Set(
+                personnes.filter(item => item.inscription_id !== null).map(item => item.inscription_id)
+            )];
+
+            const candidatureIds = [...new Set(
+                personnes.filter(item => item.candidature_camp_id !== null).map(item => item.candidature_camp_id)
+            )];
+
+            let inscriptions = [];
+            let candidaturesCamp = [];
+
+            if (inscriptionIds.length > 0) {
+                const { data, error } = await clientPTK.from("inscriptions").select("id, email").in("id", inscriptionIds);
+                if (error) throw error;
+                inscriptions = data || [];
+            }
+
+            if (candidatureIds.length > 0) {
+                const { data, error } = await clientPTK.from("candidatures_camp").select("id, email").in("id", candidatureIds);
+                if (error) throw error;
+                candidaturesCamp = data || [];
+            }
+
+            const emailsUniques = new Set();
+            inscriptions.forEach(item => {
+                const email = (item.email || "").trim().toLowerCase();
+                if (email) emailsUniques.add(email);
+            });
+            candidaturesCamp.forEach(item => {
+                const email = (item.email || "").trim().toLowerCase();
+                if (email) emailsUniques.add(email);
+            });
+
+            const inscriptionsAvecEmail = new Set(inscriptions.filter(i => i.email && i.email.trim()).map(i => String(i.id)));
+            const candidaturesAvecEmail = new Set(candidaturesCamp.filter(c => c.email && c.email.trim()).map(c => String(c.id)));
+
+            personnes.forEach(personne => {
+                if (personne.inscription_id !== null) {
+                    const id = String(personne.inscription_id);
+                    if (!inscriptionsAvecEmail.has(id)) emailsUniques.add("inscription:" + id);
+                }
+                if (personne.candidature_camp_id !== null) {
+                    const id = String(personne.candidature_camp_id);
+                    if (!candidaturesAvecEmail.has(id)) emailsUniques.add("camp:" + id);
+                }
+            });
+
+            return emailsUniques.size;
+        }
+
+        async function chargerStatistiques() {
+            const definitions = [
+                { cle: "formations", table: "formations" },
+                { cle: "publiees", table: "formations", colonne: "est_publiee", valeur: true },
+                { cle: "enCours", table: "formations", colonne: "statut_activite", valeur: "en_cours" },
+                { cle: "terminees", table: "formations", colonne: "statut_activite", valeur: "terminee" },
+                { cle: "ouvertes", table: "formations", colonne: "statut_inscriptions", valeur: "ouvertes" },
+                { cle: "fermees", table: "formations", colonne: "statut_inscriptions", valeur: "fermees" },
+                { cle: "nonOuvertes", table: "formations", colonne: "statut_inscriptions", valeur: "non_ouvertes" },
+                { cle: "inscriptions", table: "inscriptions" },
+                { cle: "acceptees", table: "inscriptions", colonne: "statut", valeur: "acceptee" },
+                { cle: "refusees", table: "inscriptions", colonne: "statut", valeur: "refusee" },
+                { cle: "attente", table: "inscriptions", colonne: "statut", valeur: "en_attente" },
+                { cle: "annulees", table: "inscriptions", colonne: "statut", valeur: "annulee" },
+                { cle: "messages", table: "messages_contact", colonne: "statut", valeur: "nouveau" },
+                { cle: "demandes", table: "demandes_participation", colonne: "statut", valeur: "nouveau" }
+            ];
+
+            const resultats = await Promise.all(definitions.map(async def => {
+                try {
+                    const nombre = await compter(def.table, def.colonne ?? null, def.valeur ?? null);
+                    return { cle: def.cle, nombre, erreur: null };
+                } catch (erreur) {
+                    console.error("Erreur statistique " + def.cle, erreur);
+                    return { cle: def.cle, nombre: null, erreur };
+                }
+            }));
+
+            let nombreErreurs = 0;
+            const valeurs = {};
+
+            resultats.forEach(r => {
+                if (r.erreur) { nombreErreurs++; return; }
+                valeurs[r.cle] = r.nombre;
+                if (statistiques[r.cle]) statistiques[r.cle].textContent = r.nombre;
+            });
+
+            resultats.forEach(r => {
+                if (r.erreur && statistiques[r.cle]) statistiques[r.cle].textContent = "—";
+            });
+
+            if (valeurs.fermees !== undefined && valeurs.nonOuvertes !== undefined) {
+                statistiques.fermees.textContent = valeurs.fermees + valeurs.nonOuvertes;
+            } else {
+                statistiques.fermees.textContent = "—";
+                nombreErreurs++;
+            }
+
+            try {
+                const [participations, personnesDistinctes] = await Promise.all([
+                    compter("personnes_formees"),
+                    compterPersonnesDistinctes()
+                ]);
+
+                statistiques.participationsReussies.textContent = participations;
+                statistiques.personnesFormees.textContent = personnesDistinctes;
+
+                // Remplir les KPI vedettes
+                if (kpi.personnes) kpi.personnes.textContent = personnesDistinctes;
+                if (kpi.personnesSub) kpi.personnesSub.textContent = "Participations : " + participations;
+
+            } catch (error) {
+                console.error("Erreur statistiques personnes formées :", error);
+                statistiques.participationsReussies.textContent = "—";
+                statistiques.personnesFormees.textContent = "—";
+                nombreErreurs++;
+            }
+
+            // Remplir les autres KPI
+            if (kpi.formations) kpi.formations.textContent = valeurs.formations ?? "—";
+            if (kpi.formationsSub) kpi.formationsSub.textContent = "Publiées : " + (valeurs.publiees ?? "—");
+
+            if (kpi.inscriptions) kpi.inscriptions.textContent = valeurs.inscriptions ?? "—";
+            if (kpi.inscriptionsSub) kpi.inscriptionsSub.textContent = "Acceptées : " + (valeurs.acceptees ?? "—");
+
+            if (kpi.messages) kpi.messages.textContent = valeurs.messages ?? "—";
+            if (kpi.demandesSub) kpi.demandesSub.textContent = "Demandes : " + (valeurs.demandes ?? "—");
+
+            if (badges.formations) badges.formations.textContent = valeurs.formations ?? "0";
+            if (badges.inscriptions) badges.inscriptions.textContent = valeurs.inscriptions ?? "0";
+
+            // Graphique donut (répartition inscriptions)
+            const statsDonut = [
+                valeurs.acceptees || 0,
+                valeurs.attente || 0,
+                valeurs.refusees || 0,
+                valeurs.annulees || 0
+            ];
+            if (statsDonut.every(v => v === 0)) statsDonut[1] = 1;
+
+            if (window.Chart) {
+                const donutCtx = document.getElementById("donutChart")?.getContext("2d");
+                if (donutCtx) {
+                    if (donutChartInstance) donutChartInstance.destroy();
+                    donutChartInstance = new Chart(donutCtx, {
+                        type: "doughnut",
+                        data: {
+                            labels: ["Acceptées", "En attente", "Refusées", "Annulées"],
+                            datasets: [{
+                                data: statsDonut,
+                                backgroundColor: ["#15803D", "#FFB817", "#B91C1C", "#64748B"],
+                                borderWidth: 0
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: "68%",
+                            plugins: {
+                                legend: { position: "bottom", labels: { boxWidth: 10, font: { family: "Plus Jakarta Sans", size: 11 } } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            if (nombreErreurs === 0) {
+                afficherStatut("Accès président confirmé. Toutes les statistiques ont été chargées.", "success");
+            } else {
+                afficherStatut("Accès président confirmé, mais certaines statistiques n'ont pas pu être chargées. Consultez la console du navigateur.", "error");
+            }
+        }
+
+        function formaterDate(dateTexte) {
+            if (!dateTexte) return "Date non disponible";
+            const date = new Date(dateTexte);
+            if (Number.isNaN(date.getTime())) return "Date non disponible";
+            return new Intl.DateTimeFormat("fr-FR", {
+                day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+            }).format(date);
+        }
+
+        function badgeStatut(statut) {
+            const s = (statut || "").toLowerCase();
+            if (["acceptee", "accepte", "valide", "actif"].includes(s)) return `<span class="status-badge ok">${statut}</span>`;
+            if (["refusee", "refuse", "annulee"].includes(s)) return `<span class="status-badge bad">${statut}</span>`;
+            if (["en_attente", "attente", "nouveau"].includes(s)) return `<span class="status-badge warn">${statut}</span>`;
+            return `<span class="status-badge neutral">${statut || "—"}</span>`;
+        }
+
+        function afficherActiviteVide(message) {
+            activityList.innerHTML = `<tr><td colspan="4" class="empty-activity">${message}</td></tr>`;
+        }
+
+        async function chargerActivitesRecentes() {
+            const { data, error } = await clientPTK
+                .from("historique_inscriptions")
+                .select("*")
+                .order("date_evenement", { ascending: false })
+                .limit(8);
+
+            if (error) {
+                console.error("Erreur de chargement de l'historique :", error);
+                afficherActiviteVide("L'historique des candidatures n'a pas pu être chargé.");
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                afficherActiviteVide("Aucune activité de candidature enregistrée pour le moment.");
+                return;
+            }
+
+            // Préparer les données pour la courbe (7 derniers jours / mois)
+            const parMois = new Array(6).fill(0);
+            const labelsMois = [];
+            const maintenant = new Date();
+            for (let i = 5; i >= 0; i--) {
+                const d = new Date(maintenant.getFullYear(), maintenant.getMonth() - i, 1);
+                labelsMois.push(d.toLocaleDateString("fr-FR", { month: "short" }));
+            }
+            data.forEach(item => {
+                const d = new Date(item.date_evenement || item.created_at);
+                if (Number.isNaN(d.getTime())) return;
+                const diff = (maintenant.getFullYear() - d.getFullYear()) * 12 + (maintenant.getMonth() - d.getMonth());
+                if (diff >= 0 && diff < 6) parMois[5 - diff]++;
+            });
+
+            if (window.Chart) {
+                const trendCtx = document.getElementById("trendChart")?.getContext("2d");
+                if (trendCtx) {
+                    if (trendChartInstance) trendChartInstance.destroy();
+                    trendChartInstance = new Chart(trendCtx, {
+                        type: "line",
+                        data: {
+                            labels: labelsMois,
+                            datasets: [{
+                                label: "Actions enregistrées",
+                                data: parMois,
+                                borderColor: "#0A1F44",
+                                backgroundColor: "rgba(10,31,68,0.08)",
+                                fill: true,
+                                tension: 0.4,
+                                pointBackgroundColor: "#FFB817",
+                                pointBorderColor: "#0A1F44",
+                                pointRadius: 5
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, grid: { color: "#EEF2F6" } },
+                                x: { grid: { display: false } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            activityList.innerHTML = data.map(activite => `
+                <tr>
+                    <td><span class="action-title">${activite.action || "Opération enregistrée"}</span></td>
+                    <td>${badgeStatut(activite.ancien_statut)}</td>
+                    <td>${badgeStatut(activite.nouveau_statut)}</td>
+                    <td style="color:var(--muted);font-size:12px;">${formaterDate(activite.date_evenement || activite.created_at)}</td>
+                </tr>
+            `).join("");
+        }
+
+        logoutButton.addEventListener("click", async () => {
+            if (!clientPTK) return;
+            logoutButton.disabled = true;
+            logoutButton.textContent = "Déconnexion...";
+            try {
+                const { error } = await clientPTK.auth.signOut();
+                if (error) throw error;
+                window.location.replace("login.html");
+            } catch (error) {
+                console.error("Erreur de déconnexion :", error);
+                afficherNotice("La déconnexion a échoué. Vérifiez votre connexion et réessayez.");
+                logoutButton.disabled = false;
+                logoutButton.innerHTML = "Déconnexion";
+            }
+        });
+
+        try {
+            const accesAutorise = await verifierAcces();
+            if (!accesAutorise) return;
+
+            await Promise.all([
+                chargerStatistiques(),
+                chargerActivitesRecentes()
+            ]);
+        } catch (error) {
+            console.error("Erreur du tableau de bord :", error);
+            afficherErreurAcces("Impossible de vérifier vos autorisations ou de charger le tableau de bord. Réessayez ultérieurement.");
+        }
+    });
+
+})();
+</script>
+
+</body>
+</html>

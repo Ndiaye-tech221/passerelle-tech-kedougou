@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ma fiche membre | Passerelle Tech Kédougou</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0A1F44">
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/v63.css">
+
+    <style>
+        .profile-page { padding: 60px 0 90px; }
+        .profile-header { margin-bottom: 26px; max-width: 720px; margin-left: auto; margin-right: auto; }
+        .profile-header h1 { font-size: 26px; font-weight: 800; color: var(--navy-800); margin: 0 0 6px; letter-spacing: -0.5px; }
+        .profile-header p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+        .profile-card { max-width: 720px; margin: 0 auto; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-md); }
+
+        .account-info { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .account-info .init-avatar { width: 42px; height: 42px; border-radius: 12px; background: var(--navy-800); color: var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+        .account-info .info-text { flex: 1; min-width: 0; }
+        .account-info .info-text strong { display: block; font-size: 13.5px; color: var(--navy-800); overflow-wrap: anywhere; }
+        .account-info .info-text small { font-size: 12px; color: var(--muted); }
+        .btn-logout { background: transparent; border: 1px solid var(--border); color: var(--red); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-logout:hover { background: var(--red-bg); border-color: #FECACA; }
+
+        .profile-card h2 { font-size: 18px; font-weight: 800; color: var(--navy-800); margin: 0 0 6px; }
+        .profile-card .hint { font-size: 13px; color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
+
+        .form-status { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.5; display: none; }
+        .form-status.success { display: block; background: var(--green-bg); color: var(--green); border: 1px solid #BBF7D0; }
+        .form-status.error { display: block; background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
+        .form-status.loading { display: block; background: var(--blue-bg); color: var(--blue-txt); border: 1px solid #BFDBFE; }
+
+        #loading-state { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; }
+
+        .btn-full { width: 100%; margin-top: 20px; }
+        .btn-full:disabled { opacity: .6; cursor: wait; }
+
+        /* Success flash (après sauvegarde) */
+        .success-flash { max-width: 720px; margin: 0 auto 24px; padding: 32px; background: var(--white); border: 1px solid #BBF7D0; border-radius: var(--radius-lg); text-align: center; box-shadow: var(--shadow-md); }
+        .success-flash .check { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+        .success-flash h2 { font-size: 22px; font-weight: 800; color: var(--navy-800); margin: 0 0 8px; }
+        .success-flash p { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.55; }
+
+        .custom-field { margin-top: 10px; }
+        .custom-field[hidden] { display: none; }
+
+        @media (max-width: 480px) {
+            .profile-card { padding: 22px 18px; }
+            .profile-header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Accueil Passerelle Tech Kédougou">
+            <span class="brand-logo">
+                <img src="Logo PTK.jpeg" alt="Logo officiel de Passerelle Tech Kédougou">
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰<span class="sr-only">Menu</span></button>
+            <ul id="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="A propos.html">À propos</a></li>
+                <li><a href="Formations.html">Formations</a></li>
+                <li><a href="Blog.html">Actualités</a></li>
+                <li><a href="Espace-membre.html" aria-current="page">Mon espace</a></li>
+                <li><a class="nav-cta" href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="contenu" class="profile-page">
+    <div class="container">
+        <div id="loading-state">Chargement de votre espace membre…</div>
+
+        <div id="success-flash" class="success-flash" hidden>
+            <div class="check">✓</div>
+            <h2 id="success-flash-title">Fiche enregistrée !</h2>
+            <p id="success-flash-message">Vos informations sont à jour.</p>
+        </div>
+
+        <div id="profile-wrapper" hidden>
+            <div class="profile-header">
+                <h1 id="profile-title">Mon espace membre</h1>
+                <p id="profile-subtitle">Complétez ou mettez à jour vos informations de membre PTK.</p>
+            </div>
+
+            <div class="profile-card">
+                <div class="account-info">
+                    <div class="init-avatar" id="user-avatar">??</div>
+                    <div class="info-text">
+                        <strong id="user-email">—</strong>
+                        <small>Compte membre connecté</small>
+                    </div>
+                    <button type="button" class="btn-logout" id="logout-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Déconnexion
+                    </button>
+                </div>
+
+                <h2 id="form-title">Ma fiche membre</h2>
+                <p class="hint" id="form-hint">Ces informations restent privées. Elles sont uniquement visibles par vous et par l'administration de Passerelle Tech Kédougou.</p>
+
+                <form id="profile-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" maxlength="80" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" maxlength="80" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date-naissance">Date de naissance</label>
+                            <input type="date" id="date-naissance">
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" maxlength="30" placeholder="+221 77 000 00 00">
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="fonction">Fonction dans l'association</label>
+                            <select id="fonction">
+                                <option value="">Non précisée</option>
+                                <option value="Président">Président</option>
+                                <option value="Vice-président">Vice-président</option>
+                                <option value="Secrétaire Générale">Secrétaire Générale</option>
+                                <option value="Adjointe Secrétaire">Adjointe Secrétaire</option>
+                                <option value="Trésorier Général">Trésorier Général</option>
+                                <option value="Adjoint Trésorier">Adjoint Trésorier</option>
+                                <option value="Responsable Technique">Responsable Technique</option>
+                                <option value="Coordinatrice Formation">Coordinatrice Formation</option>
+                                <option value="Assistante Formation">Assistante Formation</option>
+                                <option value="Community Manager">Community Manager</option>
+                                <option value="Responsable Logistique">Responsable Logistique</option>
+                                <option value="Créateur de Contenu">Créateur de Contenu</option>
+                                <option value="Responsable Communication">Responsable Communication</option>
+                                <option value="Contrôleur Financier">Contrôleur Financier</option>
+                                <option value="Membre actif">Membre actif</option>
+                                <option value="Bénévole">Bénévole</option>
+                                <option value="Autre">Autre (préciser)</option>
+                            </select>
+                            <div class="custom-field" id="fonction-autre-group" hidden>
+                                <input type="text" id="fonction-autre" maxlength="100" placeholder="Précisez votre fonction dans l'association">
+                            </div>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="role-association">Rôle / pôle dans l'association</label>
+                            <input type="text" id="role-association" maxlength="150" placeholder="Ex. : Pôle formation, Communication, Logistique…">
+                        </div>
+                        <div class="form-group full">
+                            <label for="domaine-competence">Domaine(s) de compétence</label>
+                            <input type="text" id="domaine-competence" maxlength="200" placeholder="Ex. : Développement web, Bureautique, Robotique…">
+                        </div>
+                        <div class="form-group full">
+                            <label for="bio">Bio / présentation courte</label>
+                            <textarea id="bio" maxlength="2000" rows="4" placeholder="Quelques lignes pour vous présenter…"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-full" id="save-btn">Enregistrer ma fiche</button>
+                    <div class="form-status" id="profile-status" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h2>PTK</h2>
+                <p>Passerelle Tech Kédougou<br>Former, inspirer et accompagner les jeunes pour construire les leaders de demain.</p>
+            </div>
+            <div>
+                <h3>Explorer</h3>
+                <p>
+                    <a href="index.html">Accueil</a><br>
+                    <a href="A propos.html">À propos</a><br>
+                    <a href="Formations.html">Formations</a><br>
+                    <a href="Blog.html">Actualités</a>
+                </p>
+            </div>
+            <div>
+                <h3>Participer</h3>
+                <p>
+                    <a href="Inscription.html">Manifester son intérêt</a><br>
+                    <a href="Contact.html">Nous contacter</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Passerelle Tech Kédougou. Tous droits réservés.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const sb = window.ptkSupabase;
+    const loadingState = document.getElementById("loading-state");
+    const profileWrapper = document.getElementById("profile-wrapper");
+    const successFlash = document.getElementById("success-flash");
+    const successTitle = document.getElementById("success-flash-title");
+    const successMessage = document.getElementById("success-flash-message");
+    const profileStatus = document.getElementById("profile-status");
+    const saveBtn = document.getElementById("save-btn");
+    const fonctionSelect = document.getElementById("fonction");
+    const fonctionAutreGroup = document.getElementById("fonction-autre-group");
+    const fonctionAutreInput = document.getElementById("fonction-autre");
+
+    if (!sb) {
+        loadingState.textContent = "Service indisponible. Veuillez réessayer plus tard.";
+        return;
+    }
+
+    function showStatus(message, type) {
+        profileStatus.textContent = message;
+        profileStatus.className = "form-status " + type;
+    }
+
+    function showSuccessFlash(title, message) {
+        successTitle.textContent = title;
+        successMessage.textContent = message;
+        successFlash.hidden = false;
+        successFlash.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { successFlash.hidden = true; }, 6000);
+    }
+
+    /* ---- Toggle « Autre » ---- */
+    fonctionSelect.addEventListener("change", () => {
+        if (fonctionSelect.value === "Autre") {
+            fonctionAutreGroup.hidden = false;
+            fonctionAutreInput.required = true;
+            fonctionAutreInput.focus();
+        } else {
+            fonctionAutreGroup.hidden = true;
+            fonctionAutreInput.required = false;
+            fonctionAutreInput.value = "";
+        }
+    });
+
+    /* ---- Vérification de session ---- */
+    const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+    if (sessionError || !sessionData.session) {
+        window.location.replace("Espace-membre.html");
+        return;
+    }
+
+    const user = sessionData.session.user;
+    document.getElementById("user-email").textContent = user.email || "—";
+    document.getElementById("user-avatar").textContent = (user.email || "?").slice(0, 2).toUpperCase();
+
+    /* ---- Chargement de la fiche membre liée ---- */
+    let membre = null;
+    const { data: found, error: findError } = await sb
+        .from("membres")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (findError) console.error("Erreur chargement fiche :", findError);
+
+    const POSTES = [
+        "Président","Vice-président","Secrétaire Générale","Adjointe Secrétaire",
+        "Trésorier Général","Adjoint Trésorier","Responsable Technique",
+        "Coordinatrice Formation","Assistante Formation","Community Manager",
+        "Responsable Logistique","Créateur de Contenu","Responsable Communication",
+        "Contrôleur Financier","Membre actif","Bénévole"
+    ];
+
+    if (found) {
+        membre = found;
+        document.getElementById("form-title").textContent = "Ma fiche membre";
+        document.getElementById("form-hint").textContent = "Mettez à jour vos informations. Elles sont visibles uniquement par vous et l'administration de PTK.";
+        document.getElementById("prenom").value = membre.prenom || "";
+        document.getElementById("nom").value = membre.nom || "";
+        document.getElementById("date-naissance").value = membre.date_naissance || "";
+        document.getElementById("telephone").value = membre.telephone || "";
+        document.getElementById("role-association").value = membre.role_association || "";
+        document.getElementById("domaine-competence").value = membre.domaine_competence || "";
+        document.getElementById("bio").value = membre.bio || "";
+
+        // Restaure la fonction (custom si pas dans la liste)
+        if (membre.fonction && POSTES.includes(membre.fonction)) {
+            fonctionSelect.value = membre.fonction;
+        } else if (membre.fonction) {
+            fonctionSelect.value = "Autre";
+            fonctionAutreGroup.hidden = false;
+            fonctionAutreInput.value = membre.fonction;
+        }
+    } else {
+        document.getElementById("form-title").textContent = "Créer ma fiche membre";
+        document.getElementById("form-hint").textContent = "Bienvenue ! Complétez votre fiche pour que l'administration PTK puisse vous connaître et vous contacter.";
+    }
+
+    loadingState.hidden = true;
+    profileWrapper.hidden = false;
+
+    /* ---- Enregistrement ---- */
+    const form = document.getElementById("profile-form");
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showStatus("", ""); // vide
+        profileStatus.className = "form-status";
+
+        let fonction = fonctionSelect.value;
+        if (fonction === "Autre") {
+            const custom = fonctionAutreInput.value.trim();
+            if (!custom) {
+                showStatus("Veuillez préciser votre fonction dans le champ « Autre ».", "error");
+                fonctionAutreInput.focus();
+                return;
+            }
+            fonction = custom;
+        }
+
+        const payload = {
+            prenom: document.getElementById("prenom").value.trim(),
+            nom: document.getElementById("nom").value.trim(),
+            date_naissance: document.getElementById("date-naissance").value || null,
+            telephone: document.getElementById("telephone").value.trim() || null,
+            fonction: fonction || null,
+            role_association: document.getElementById("role-association").value.trim() || null,
+            domaine_competence: document.getElementById("domaine-competence").value.trim() || null,
+            bio: document.getElementById("bio").value.trim() || null
+        };
+
+        if (payload.prenom.length < 2 || payload.nom.length < 2) {
+            showStatus("Le prénom et le nom doivent contenir au moins 2 caractères.", "error");
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Enregistrement…";
+        showStatus("Enregistrement en cours…", "loading");
+
+        try {
+            if (membre && membre.id) {
+                const { error } = await sb.from("membres").update(payload).eq("id", membre.id);
+                if (error) throw error;
+                showStatus("Votre fiche membre a bien été mise à jour.", "success");
+                showSuccessFlash("Fiche mise à jour !", "Vos informations sont à jour.");
+            } else {
+                const insertPayload = {
+                    ...payload,
+                    email: (user.email || "").toLowerCase(),
+                    user_id: user.id,
+                    statut: "actif"
+                };
+                const { data: inserted, error } = await sb
+                    .from("membres")
+                    .insert([insertPayload])
+                    .select("id")
+                    .maybeSingle();
+
+                if (error) {
+                    if (error.code === "23505") {
+                        throw new Error("Une fiche membre existe déjà pour cette adresse e-mail. Contactez l'administration PTK pour l'associer à votre compte.");
+                    }
+                    throw error;
+                }
+                if (!inserted) throw new Error("La fiche n'a pas pu être créée.");
+                membre = { id: inserted.id, ...insertPayload };
+                document.getElementById("form-title").textContent = "Ma fiche membre";
+                document.getElementById("form-hint").textContent = "Mettez à jour vos informations. Elles sont visibles uniquement par vous et l'administration de PTK.";
+                showStatus("Votre fiche membre a été créée. L'administration PTK peut maintenant la consulter.", "success");
+                showSuccessFlash("Bienvenue dans l'équipe PTK ! 🎉", "Votre fiche membre a été créée et transmise à l'administration.");
+            }
+        } catch (err) {
+            console.error("Erreur enregistrement :", err);
+            showStatus(err.message || "Erreur lors de l'enregistrement. Veuillez réessayer.", "error");
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Enregistrer ma fiche";
+        }
+    });
+
+    /* ---- Déconnexion ---- */
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+        await sb.auth.signOut();
+        window.location.replace("Espace-membre.html");
+    });
+});
+</script>
+
+</body>
+</html>

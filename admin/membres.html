@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A1F44">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Membres de l'association | Administration PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-900:#08172E; --navy-800:#0A1F44; --navy-700:#003A79;
+            --blue-light:#0757A6; --gold:#FFB817; --bg:#F4F7FB; --white:#FFFFFF;
+            --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
+            --green:#15803D; --green-bg:#DCFCE7; --red:#B91C1C; --red-bg:#FEE2E2;
+            --orange:#B45309; --orange-bg:#FEF3C7; --blue-bg:#EFF6FF; --blue-txt:#1D4ED8;
+            --radius:16px; --shadow:0 4px 20px -2px rgba(15,23,42,.05);
+            --transition:all .25s cubic-bezier(.16,1,.3,1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+        body { font-family:"Plus Jakarta Sans",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; color: inherit; }
+
+        /* SIDEBAR */
+        .sidebar { width:260px; background:linear-gradient(180deg,var(--navy-800),var(--navy-900)); color:#CBD5E1; position:fixed; top:0; left:0; bottom:0; padding:22px 14px; display:flex; flex-direction:column; z-index:100; overflow-y:auto; }
+        .brand { display:flex; align-items:center; gap:12px; padding:0 10px 20px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:18px; }
+        .brand-badge { width:40px; height:40px; border-radius:10px; background:var(--gold); color:var(--navy-900); display:grid; place-items:center; font-weight:800; font-size:15px; }
+        .brand-text h1 { font-size:15px; color:#fff; font-weight:800; line-height:1.2; }
+        .brand-text span { font-size:10px; color:var(--gold); font-weight:700; letter-spacing:.6px; text-transform:uppercase; }
+        .menu-label { font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#64748B; font-weight:800; padding:14px 12px 6px; }
+        .nav-link { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:600; color:#CBD5E1; margin-bottom:3px; transition:var(--transition); }
+        .nav-link svg { width:18px; height:18px; flex-shrink:0; }
+        .nav-link:hover { background:rgba(255,255,255,.06); color:#fff; }
+        .nav-link.active { background:var(--gold); color:var(--navy-900); font-weight:800; box-shadow:0 8px 20px -6px rgba(255,184,23,.45); }
+        .nav-badge { margin-left:auto; font-size:11px; font-weight:800; background:rgba(255,255,255,.14); padding:2px 8px; border-radius:99px; }
+        .nav-link.active .nav-badge { background:rgba(8,23,46,.15); color:var(--navy-900); }
+        .sidebar-footer { margin-top:auto; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); }
+        .logout-button { width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); color:#fff; font-size:13px; font-weight:700; }
+        .logout-button:hover { background:rgba(255,255,255,.12); }
+
+        .main { margin-left:260px; flex:1; padding:24px 30px 48px; width:calc(100% - 260px); }
+        .page-header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+        .page-header h2 { font-size:22px; font-weight:800; color:var(--navy-800); }
+        .page-header p { font-size:13px; color:var(--muted); margin-top:3px; }
+
+        .btn-gold { display:inline-flex; align-items:center; gap:8px; background:var(--gold); color:var(--navy-900); border:none; padding:11px 18px; border-radius:11px; font-size:13.5px; font-weight:800; box-shadow:0 8px 18px -6px rgba(255,184,23,.5); }
+        .btn-gold:hover:not(:disabled) { filter:brightness(.96); transform:translateY(-1px); }
+        .btn-gold:disabled { opacity:.55; cursor:not-allowed; }
+        .btn-ghost { background:var(--white); border:1px solid var(--border); color:var(--text); padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; }
+        .btn-ghost:hover:not(:disabled) { background:#F8FAFC; }
+        .btn-ghost:disabled { opacity:.55; cursor:not-allowed; }
+        .btn-ghost svg { width:14px; height:14px; }
+
+        .kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+        .kpi-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow); }
+        .kpi-icon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex-shrink:0; }
+        .kpi-icon.blue { background:var(--blue-bg); color:var(--blue-txt); }
+        .kpi-icon.green { background:var(--green-bg); color:var(--green); }
+        .kpi-icon.gold { background:var(--orange-bg); color:var(--orange); }
+        .kpi-icon.red { background:var(--red-bg); color:var(--red); }
+        .kpi-value { font-size:23px; font-weight:800; color:var(--navy-800); line-height:1.1; }
+        .kpi-label { font-size:11.5px; color:var(--muted); font-weight:600; margin-top:3px; }
+
+        .toolbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--white); border:1px solid var(--border); padding:12px 16px; border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:16px; }
+        .search-input { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:10px; padding:9px 12px; flex:1; min-width:220px; }
+        .search-input input { border:none; outline:none; width:100%; font-size:13px; }
+        .filter-select { border:1px solid var(--border); border-radius:10px; padding:9px 12px; font-size:13px; font-weight:600; background:var(--white); color:var(--text); min-width:150px; }
+
+        .card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+        .table-wrap { overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; min-width:980px; font-size:13px; }
+        thead th { text-align:left; padding:12px 16px; font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; background:#F8FAFC; border-bottom:1px solid var(--border); }
+        tbody td { padding:13px 16px; border-bottom:1px solid #F1F5F9; vertical-align:middle; }
+        tbody tr:last-child td { border-bottom:none; }
+        tbody tr:hover { background:#F8FAFC; }
+
+        .cell-main { display:flex; align-items:center; gap:12px; }
+        .init-avatar { width:38px; height:38px; border-radius:11px; background:#E0E7FF; color:#3730A3; display:grid; place-items:center; font-weight:800; font-size:13px; flex-shrink:0; }
+        .cell-title { font-weight:700; color:var(--navy-800); }
+        .cell-sub { font-size:11.5px; color:var(--muted); margin-top:2px; overflow-wrap:anywhere; }
+
+        .badge { display:inline-block; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:800; white-space:nowrap; }
+        .badge.actif { background:var(--green-bg); color:var(--green); }
+        .badge.inactif { background:#E2E8F0; color:#475569; }
+        .badge.suspendu { background:var(--red-bg); color:var(--red); }
+        .badge.honoraire { background:var(--orange-bg); color:var(--orange); }
+        .badge.fonction { background:var(--blue-bg); color:var(--blue-txt); }
+
+        .actions { display:flex; gap:6px; }
+        .icon-btn { width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:var(--white); display:grid; place-items:center; color:var(--muted); }
+        .icon-btn:hover { background:#F1F5F9; color:var(--navy-800); }
+        .icon-btn.danger:hover { background:var(--red-bg); color:var(--red); border-color:#FECACA; }
+        .icon-btn svg { width:15px; height:15px; }
+
+        .table-footer { display:flex; justify-content:space-between; align-items:center; padding:13px 16px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); background:#F8FAFC; }
+        .vide { text-align:center; padding:30px !important; color:var(--muted); }
+
+        /* DRAWER */
+        .drawer-backdrop { position:fixed; inset:0; background:rgba(8,23,46,.45); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:150; }
+        .drawer-backdrop.open { opacity:1; pointer-events:auto; }
+        .drawer { position:fixed; top:0; right:-500px; width:470px; max-width:94vw; height:100vh; background:var(--white); box-shadow:-12px 0 40px rgba(8,23,46,.18); z-index:200; display:flex; flex-direction:column; transition:right .28s cubic-bezier(.16,1,.3,1); }
+        .drawer.open { right:0; }
+        .drawer-header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; background:var(--navy-800); color:#fff; }
+        .drawer-header h3 { font-size:16px; font-weight:800; }
+        .drawer-close { width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.14); border:none; color:#fff; font-size:15px; }
+        .drawer-body { padding:20px 22px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; }
+        .drawer-footer { padding:15px 22px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:10px; background:#F8FAFC; }
+
+        .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+        .field { display:flex; flex-direction:column; gap:6px; }
+        .field.full { grid-column:1/-1; }
+        .field label { font-size:12px; font-weight:800; color:var(--navy-800); }
+        .field input, .field select, .field textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:13px; outline:none; background:#fff; color:var(--text); }
+        .field textarea { min-height:80px; resize:vertical; line-height:1.55; }
+        .field select:focus, .field input:focus, .field textarea:focus { border-color:var(--blue-light); box-shadow:0 0 0 3px rgba(7,87,166,.1); }
+        .help-text { font-size:11px; color:var(--muted); line-height:1.45; }
+
+        .custom-field { margin-top:8px; }
+        .custom-field[hidden] { display:none; }
+
+        /* MODALE */
+        .modal-backdrop { position:fixed; inset:0; background:rgba(8,23,46,.5); display:grid; place-items:center; z-index:250; padding:20px; }
+        .modal { width:min(430px,100%); background:#fff; border-radius:16px; padding:24px; box-shadow:0 20px 50px rgba(8,23,46,.25); }
+        .modal h3 { font-size:17px; font-weight:800; color:var(--navy-800); margin-bottom:8px; }
+        .modal p { font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:18px; }
+        .modal-actions { display:flex; justify-content:flex-end; gap:10px; }
+        .btn-danger { background:var(--red); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:13px; }
+
+        .toast { position:fixed; bottom:24px; right:24px; z-index:300; background:var(--navy-800); color:#fff; padding:13px 18px; border-radius:12px; font-size:13.5px; font-weight:600; box-shadow:0 12px 30px rgba(8,23,46,.28); max-width:380px; }
+        .toast.success { background:var(--green); }
+        .toast.error { background:var(--red); }
+
+        @media (max-width:1100px) { .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (max-width:860px) {
+            body { flex-direction:column; }
+            .sidebar { position:static; width:100%; height:auto; }
+            .main { margin-left:0; width:100%; padding:18px; }
+            .form-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <a href="../index.html" class="brand">
+        <div class="brand-badge">PT</div>
+        <div class="brand-text">
+            <h1>Passerelle Tech</h1>
+            <span>Kédougou · Admin</span>
+        </div>
+    </a>
+
+    <div class="menu-label">Menu principal</div>
+    <a href="dashboard.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+    </a>
+    <a href="formations.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Formations & sessions
+    </a>
+    <a href="inscriptions.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Inscriptions
+    </a>
+    <a href="candidatures-camp.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+        Camp technologique
+    </a>
+    <a href="personnes-formees.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        Personnes formées
+    </a>
+
+    <div class="menu-label">Contenus & suivi</div>
+    <a href="contenus.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Contenus des pages
+    </a>
+    <a href="programmes.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Programmes
+    </a>
+    <a href="messages.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages reçus
+    </a>
+    <a href="demandes.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Demandes de participation
+    </a>
+
+    <div class="menu-label">Association</div>
+    <a href="membres.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Membres de l'association
+        <span class="nav-badge" id="badge-membres">0</span>
+    </a>
+
+    <div class="sidebar-footer">
+        <button class="logout-button" id="logout-button" type="button">Déconnexion</button>
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="page-header">
+        <div>
+            <h2>Membres de l'association</h2>
+            <p>Fiches des membres de Passerelle Tech Kédougou — création, édition, export pour Excel.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-ghost" id="btn-export" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exporter CSV (Excel)
+            </button>
+            <button class="btn-gold" id="btn-add" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Nouveau membre
+            </button>
+        </div>
+    </div>
+
+    <section class="kpi-grid">
+        <article class="kpi-card">
+            <div class="kpi-icon blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-total">0</div>
+                <div class="kpi-label">Total des membres</div>
+            </div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-icon green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-actifs">0</div>
+                <div class="kpi-label">Membres actifs</div>
+            </div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-icon gold">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-comptes">0</div>
+                <div class="kpi-label">Comptes en ligne</div>
+            </div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-icon red">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-attente">0</div>
+                <div class="kpi-label">En attente / inactifs</div>
+            </div>
+        </article>
+    </section>
+
+    <div class="toolbar">
+        <div class="search-input">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-input" placeholder="Rechercher nom, email, fonction, compétence…">
+        </div>
+        <select id="filter-statut" class="filter-select" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option>
+            <option value="actif">Actifs</option>
+            <option value="inactif">Inactifs</option>
+            <option value="suspendu">Suspendus</option>
+            <option value="honoraire">Honoraires</option>
+        </select>
+        <select id="filter-fonction" class="filter-select" aria-label="Filtrer par fonction">
+            <option value="">Toutes les fonctions</option>
+            <option value="Président">Président</option>
+            <option value="Vice-président">Vice-président</option>
+            <option value="Secrétaire Générale">Secrétaire Générale</option>
+            <option value="Adjointe Secrétaire">Adjointe Secrétaire</option>
+            <option value="Trésorier Général">Trésorier Général</option>
+            <option value="Adjoint Trésorier">Adjoint Trésorier</option>
+            <option value="Responsable Technique">Responsable Technique</option>
+            <option value="Coordinatrice Formation">Coordinatrice Formation</option>
+            <option value="Assistante Formation">Assistante Formation</option>
+            <option value="Community Manager">Community Manager</option>
+            <option value="Responsable Logistique">Responsable Logistique</option>
+            <option value="Créateur de Contenu">Créateur de Contenu</option>
+            <option value="Responsable Communication">Responsable Communication</option>
+            <option value="Contrôleur Financier">Contrôleur Financier</option>
+            <option value="Membre actif">Membre actif</option>
+            <option value="Bénévole">Bénévole</option>
+        </select>
+        <button class="btn-ghost" id="btn-refresh" type="button">Actualiser</button>
+    </div>
+
+    <section class="card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Membre</th>
+                        <th>Fonction</th>
+                        <th>Date de naissance</th>
+                        <th>Contact</th>
+                        <th>Adhésion</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr><td colspan="7" class="vide">Chargement des membres...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer">
+            <span id="compteur-liste">0 membre</span>
+            <span>Données synchronisées avec Supabase</span>
+        </div>
+    </section>
+
+</main>
+
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-header">
+        <h3 id="drawer-title">Nouveau membre</h3>
+        <button class="drawer-close" id="drawer-close" type="button">✕</button>
+    </div>
+
+    <form id="membre-form" class="drawer-body">
+        <input type="hidden" id="membre-id">
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="prenom">Prénom *</label>
+                <input id="prenom" name="prenom" type="text" required maxlength="80" placeholder="Ex. : Adama">
+            </div>
+            <div class="field">
+                <label for="nom">Nom *</label>
+                <input id="nom" name="nom" type="text" required maxlength="80" placeholder="Ex. : Ndiaye">
+            </div>
+
+            <div class="field">
+                <label for="date-naissance">Date de naissance</label>
+                <input id="date-naissance" name="date_naissance" type="date">
+            </div>
+            <div class="field">
+                <label for="date-adhesion">Date d'adhésion</label>
+                <input id="date-adhesion" name="date_adhesion" type="date">
+            </div>
+
+            <div class="field">
+                <label for="email">Adresse e-mail *</label>
+                <input id="email" name="email" type="email" required maxlength="180" placeholder="exemple@email.com">
+            </div>
+            <div class="field">
+                <label for="telephone">Téléphone</label>
+                <input id="telephone" name="telephone" type="tel" maxlength="30" placeholder="+221 77 000 00 00">
+            </div>
+
+            <div class="field full">
+                <label for="fonction">Fonction dans l'association</label>
+                <select id="fonction" name="fonction">
+                    <option value="">Non précisée</option>
+                    <option value="Président">Président</option>
+                    <option value="Vice-président">Vice-président</option>
+                    <option value="Secrétaire Générale">Secrétaire Générale</option>
+                    <option value="Adjointe Secrétaire">Adjointe Secrétaire</option>
+                    <option value="Trésorier Général">Trésorier Général</option>
+                    <option value="Adjoint Trésorier">Adjoint Trésorier</option>
+                    <option value="Responsable Technique">Responsable Technique</option>
+                    <option value="Coordinatrice Formation">Coordinatrice Formation</option>
+                    <option value="Assistante Formation">Assistante Formation</option>
+                    <option value="Community Manager">Community Manager</option>
+                    <option value="Responsable Logistique">Responsable Logistique</option>
+                    <option value="Créateur de Contenu">Créateur de Contenu</option>
+                    <option value="Responsable Communication">Responsable Communication</option>
+                    <option value="Contrôleur Financier">Contrôleur Financier</option>
+                    <option value="Membre actif">Membre actif</option>
+                    <option value="Bénévole">Bénévole</option>
+                    <option value="Autre">Autre (préciser)</option>
+                </select>
+                <div class="custom-field" id="fonction-autre-group" hidden>
+                    <input id="fonction-autre" type="text" maxlength="100" placeholder="Précisez la fonction (ex. : Chef de projet)">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="statut">Statut</label>
+                <select id="statut" name="statut" required>
+                    <option value="actif">Actif</option>
+                    <option value="inactif">Inactif</option>
+                    <option value="suspendu">Suspendu</option>
+                    <option value="honoraire">Honoraire</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label for="role-association">Rôle / pôle dans l'association</label>
+                <input id="role-association" name="role_association" type="text" maxlength="150" placeholder="Ex. : Pôle formation, Communication, Logistique…">
+            </div>
+
+            <div class="field full">
+                <label for="domaine-competence">Domaine(s) de compétence</label>
+                <input id="domaine-competence" name="domaine_competence" type="text" maxlength="200" placeholder="Ex. : Développement web, Bureautique, Robotique…">
+            </div>
+
+            <div class="field full">
+                <label for="bio">Bio / présentation courte</label>
+                <textarea id="bio" name="bio" maxlength="2000" placeholder="Quelques lignes de présentation du membre…"></textarea>
+            </div>
+        </div>
+    </form>
+
+    <div class="drawer-footer">
+        <button class="btn-ghost" id="cancel-button" type="button">Annuler</button>
+        <button class="btn-gold" id="save-button" type="submit" form="membre-form">Enregistrer</button>
+    </div>
+</aside>
+
+<!-- MODALE CONFIRMATION -->
+<div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal">
+        <h3 id="confirm-title">Confirmation</h3>
+        <p id="confirm-message"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn-ghost" id="confirm-cancel">Annuler</button>
+            <button type="button" class="btn-danger" id="confirm-ok">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+(() => {
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        const sb = window.ptkSupabase;
+
+        const tableBody = document.getElementById("table-body");
+        const compteurListe = document.getElementById("compteur-liste");
+        const badgeMembres = document.getElementById("badge-membres");
+        const searchInput = document.getElementById("search-input");
+        const filterStatut = document.getElementById("filter-statut");
+        const filterFonction = document.getElementById("filter-fonction");
+
+        const drawer = document.getElementById("drawer");
+        const drawerBackdrop = document.getElementById("drawer-backdrop");
+        const drawerTitle = document.getElementById("drawer-title");
+        const form = document.getElementById("membre-form");
+        const membreIdInput = document.getElementById("membre-id");
+
+        const fonctionSelect = document.getElementById("fonction");
+        const fonctionAutreGroup = document.getElementById("fonction-autre-group");
+        const fonctionAutreInput = document.getElementById("fonction-autre");
+
+        const confirmModal = document.getElementById("confirm-modal");
+        const confirmTitle = document.getElementById("confirm-title");
+        const confirmMessage = document.getElementById("confirm-message");
+        const confirmOk = document.getElementById("confirm-ok");
+        const confirmCancel = document.getElementById("confirm-cancel");
+
+        const btnAdd = document.getElementById("btn-add");
+        const btnRefresh = document.getElementById("btn-refresh");
+        const btnExport = document.getElementById("btn-export");
+        const logoutBtn = document.getElementById("logout-button");
+
+        let membres = [];
+        let pendingConfirmAction = null;
+
+        const statutLabels = {
+            actif: "Actif",
+            inactif: "Inactif",
+            suspendu: "Suspendu",
+            honoraire: "Honoraire"
+        };
+
+        /* Liste officielle des postes (pour reconnaître les fonctions personnalisées) */
+        const POSTES_CONNUS = [
+            "Président", "Vice-président", "Secrétaire Générale", "Adjointe Secrétaire",
+            "Trésorier Général", "Adjoint Trésorier", "Responsable Technique",
+            "Coordinatrice Formation", "Assistante Formation", "Community Manager",
+            "Responsable Logistique", "Créateur de Contenu", "Responsable Communication",
+            "Contrôleur Financier", "Membre actif", "Bénévole"
+        ];
+
+        function toast(message, type = "success") {
+            const el = document.createElement("div");
+            el.className = "toast " + type;
+            el.textContent = message;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3600);
+        }
+
+        function echapper(v) {
+            return String(v ?? "").replace(/[&<>"']/g, c => ({
+                "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+            })[c]);
+        }
+
+        function formatDate(d) {
+            if (!d) return "—";
+            const dt = new Date(d);
+            if (Number.isNaN(dt.getTime())) return "—";
+            return dt.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
+        }
+
+        function initiales(prenom, nom) {
+            const p = (prenom || "?").trim().charAt(0).toUpperCase();
+            const n = (nom || "").trim().charAt(0).toUpperCase();
+            return (p + n) || "?";
+        }
+
+        function ouvrirConfirm(titre, message, action) {
+            confirmTitle.textContent = titre;
+            confirmMessage.textContent = message;
+            pendingConfirmAction = action;
+            confirmModal.hidden = false;
+        }
+
+        function fermerConfirm() {
+            confirmModal.hidden = true;
+            pendingConfirmAction = null;
+        }
+
+        confirmCancel.addEventListener("click", fermerConfirm);
+        confirmOk.addEventListener("click", async () => {
+            const action = pendingConfirmAction;
+            fermerConfirm();
+            if (action) await action();
+        });
+
+        function ouvrirDrawer() {
+            drawer.classList.add("open");
+            drawerBackdrop.classList.add("open");
+            drawer.setAttribute("aria-hidden", "false");
+        }
+
+        function fermerDrawer() {
+            drawer.classList.remove("open");
+            drawerBackdrop.classList.remove("open");
+            drawer.setAttribute("aria-hidden", "true");
+        }
+
+        /* ====== GESTION DU CHAMP « AUTRE » ====== */
+        function masquerFonctionAutre() {
+            fonctionAutreGroup.hidden = true;
+            fonctionAutreInput.value = "";
+            fonctionAutreInput.required = false;
+        }
+
+        function afficherFonctionAutre(valeurInitiale = "") {
+            fonctionAutreGroup.hidden = false;
+            fonctionAutreInput.value = valeurInitiale;
+            fonctionAutreInput.required = true;
+        }
+
+        fonctionSelect.addEventListener("change", () => {
+            if (fonctionSelect.value === "Autre") {
+                afficherFonctionAutre("");
+                fonctionAutreInput.focus();
+            } else {
+                masquerFonctionAutre();
+            }
+        });
+
+        /* ====== ACCÈS ====== */
+        async function verifierAcces() {
+            if (!sb) throw new Error("Supabase indisponible.");
+
+            const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+            if (sessionError) throw sessionError;
+
+            const user = sessionData.session?.user;
+            if (!user) { window.location.replace("login.html"); return false; }
+
+            const { data: admin, error: adminError } = await sb
+                .from("admin_users")
+                .select("role")
+                .eq("user_id", user.id)
+                .eq("role", "president")
+                .maybeSingle();
+
+            if (adminError) throw adminError;
+
+            if (!admin) {
+                await sb.auth.signOut();
+                window.location.replace("login.html");
+                return false;
+            }
+            return true;
+        }
+
+        /* ====== CHARGEMENT ====== */
+        async function chargerMembres() {
+            tableBody.innerHTML = `<tr><td colspan="7" class="vide">Chargement…</td></tr>`;
+
+            const { data, error } = await sb
+                .from("membres")
+                .select("*")
+                .order("nom", { ascending: true })
+                .order("prenom", { ascending: true });
+
+            if (error) {
+                console.error("Erreur chargement membres :", error);
+                tableBody.innerHTML = `<tr><td colspan="7" class="vide">Erreur de chargement.</td></tr>`;
+                return;
+            }
+
+            membres = data || [];
+            majStatistiques();
+            appliquerFiltres();
+        }
+
+        function majStatistiques() {
+            document.getElementById("kpi-total").textContent = membres.length;
+            document.getElementById("kpi-actifs").textContent = membres.filter(m => m.statut === "actif").length;
+            document.getElementById("kpi-comptes").textContent = membres.filter(m => m.user_id).length;
+            document.getElementById("kpi-attente").textContent =
+                membres.filter(m => m.statut === "inactif" || m.statut === "suspendu").length;
+
+            if (badgeMembres) badgeMembres.textContent = membres.length;
+        }
+
+        function appliquerFiltres() {
+            const q = (searchInput.value || "").toLowerCase().trim();
+            const statut = filterStatut.value;
+            const fonction = filterFonction.value;
+
+            const resultats = membres.filter(m => {
+                const matchQ = !q || [
+                    m.prenom, m.nom, m.email, m.fonction,
+                    m.role_association, m.domaine_competence
+                ].some(v => String(v || "").toLowerCase().includes(q));
+
+                const matchStatut = !statut || m.statut === statut;
+                const matchFonction = !fonction || (m.fonction || "") === fonction;
+                return matchQ && matchStatut && matchFonction;
+            });
+
+            compteurListe.textContent = `${resultats.length} membre${resultats.length > 1 ? "s" : ""}`;
+
+            if (!resultats.length) {
+                tableBody.innerHTML = `<tr><td colspan="7" class="vide">Aucun membre trouvé.</td></tr>`;
+                return;
+            }
+
+            tableBody.innerHTML = resultats.map(m => `
+                <tr>
+                    <td>
+                        <div class="cell-main">
+                            <div class="init-avatar">${echapper(initiales(m.prenom, m.nom))}</div>
+                            <div>
+                                <div class="cell-title">${echapper(m.prenom)} ${echapper(m.nom)}</div>
+                                <div class="cell-sub">${echapper(m.email)}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${m.fonction ? `<span class="badge fonction">${echapper(m.fonction)}</span>` : "—"}</td>
+                    <td style="font-size:12px;color:var(--muted);">${echapper(formatDate(m.date_naissance))}</td>
+                    <td style="font-size:12px;color:var(--muted);">${echapper(m.telephone || "—")}</td>
+                    <td style="font-size:12px;color:var(--muted);">${echapper(formatDate(m.date_adhesion))}</td>
+                    <td><span class="badge ${echapper(m.statut)}">${echapper(statutLabels[m.statut] || m.statut)}</span></td>
+                    <td>
+                        <div class="actions">
+                            <button type="button" class="icon-btn" title="Modifier" data-action="edit" data-id="${echapper(m.id)}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </button>
+                            <button type="button" class="icon-btn danger" title="Supprimer" data-action="delete" data-id="${echapper(m.id)}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        /* ====== DRAWER : ajout / édition ====== */
+        function reinitialiserForm() {
+            form.reset();
+            membreIdInput.value = "";
+            drawerTitle.textContent = "Nouveau membre";
+            document.getElementById("statut").value = "actif";
+            masquerFonctionAutre();
+        }
+
+        function remplirForm(m) {
+            membreIdInput.value = m.id;
+            drawerTitle.textContent = "Modifier le membre";
+
+            document.getElementById("prenom").value = m.prenom || "";
+            document.getElementById("nom").value = m.nom || "";
+            document.getElementById("date-naissance").value = m.date_naissance || "";
+            document.getElementById("date-adhesion").value = m.date_adhesion || "";
+            document.getElementById("email").value = m.email || "";
+            document.getElementById("telephone").value = m.telephone || "";
+            document.getElementById("statut").value = m.statut || "actif";
+            document.getElementById("role-association").value = m.role_association || "";
+            document.getElementById("domaine-competence").value = m.domaine_competence || "";
+            document.getElementById("bio").value = m.bio || "";
+
+            /* Restaure la fonction : standard, personnalisée, ou vide */
+            if (!m.fonction) {
+                fonctionSelect.value = "";
+                masquerFonctionAutre();
+            } else if (POSTES_CONNUS.includes(m.fonction)) {
+                fonctionSelect.value = m.fonction;
+                masquerFonctionAutre();
+            } else {
+                fonctionSelect.value = "Autre";
+                afficherFonctionAutre(m.fonction);
+            }
+        }
+
+        btnAdd.addEventListener("click", () => {
+            reinitialiserForm();
+            ouvrirDrawer();
+        });
+
+        document.getElementById("drawer-close").addEventListener("click", fermerDrawer);
+        drawerBackdrop.addEventListener("click", fermerDrawer);
+        document.getElementById("cancel-button").addEventListener("click", fermerDrawer);
+
+        tableBody.addEventListener("click", event => {
+            const btn = event.target.closest("button[data-action]");
+            if (!btn) return;
+            const action = btn.dataset.action;
+            const id = btn.dataset.id;
+            const membre = membres.find(m => String(m.id) === String(id));
+            if (!membre) return;
+
+            if (action === "edit") {
+                remplirForm(membre);
+                ouvrirDrawer();
+            } else if (action === "delete") {
+                ouvrirConfirm(
+                    "Supprimer le membre",
+                    `Supprimer définitivement la fiche de ${membre.prenom} ${membre.nom} ? Cette action est irréversible.`,
+                    async () => {
+                        const { error } = await sb.from("membres").delete().eq("id", membre.id);
+                        if (error) {
+                            toast("Erreur suppression : " + error.message, "error");
+                        } else {
+                            toast("Membre supprimé.", "success");
+                            await chargerMembres();
+                        }
+                    }
+                );
+            }
+        });
+
+        /* ====== ENREGISTREMENT ====== */
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const id = membreIdInput.value;
+
+            /* Résolution de la fonction finale */
+            let fonction = fonctionSelect.value || null;
+            if (fonction === "Autre") {
+                const custom = fonctionAutreInput.value.trim();
+                if (!custom) {
+                    toast("Merci de préciser la fonction dans le champ « Autre ».", "error");
+                    fonctionAutreInput.focus();
+                    return;
+                }
+                fonction = custom;
+            }
+
+            const payload = {
+                prenom: document.getElementById("prenom").value.trim(),
+                nom: document.getElementById("nom").value.trim(),
+                date_naissance: document.getElementById("date-naissance").value || null,
+                date_adhesion: document.getElementById("date-adhesion").value || null,
+                email: document.getElementById("email").value.trim().toLowerCase(),
+                telephone: document.getElementById("telephone").value.trim() || null,
+                fonction: fonction,
+                statut: document.getElementById("statut").value,
+                role_association: document.getElementById("role-association").value.trim() || null,
+                domaine_competence: document.getElementById("domaine-competence").value.trim() || null,
+                bio: document.getElementById("bio").value.trim() || null
+            };
+
+            if (payload.prenom.length < 2 || payload.nom.length < 2) {
+                toast("Prénom et nom doivent contenir au moins 2 caractères.", "error");
+                return;
+            }
+
+            const saveBtn = document.getElementById("save-button");
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Enregistrement…";
+
+            try {
+                let resultat;
+                if (id) {
+                    resultat = await sb.from("membres").update(payload).eq("id", id).select("id").maybeSingle();
+                } else {
+                    resultat = await sb.from("membres").insert([payload]).select("id").maybeSingle();
+                }
+
+                if (resultat.error) {
+                    if (resultat.error.code === "23505") {
+                        throw new Error("Un membre existe déjà avec cette adresse e-mail.");
+                    }
+                    throw resultat.error;
+                }
+                if (!resultat.data) throw new Error("Aucune confirmation de la base de données.");
+
+                toast(id ? "Membre mis à jour." : "Membre ajouté.", "success");
+                fermerDrawer();
+                await chargerMembres();
+            } catch (err) {
+                console.error(err);
+                toast(err.message || "Erreur d'enregistrement.", "error");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "Enregistrer";
+            }
+        });
+
+        /* ====== EXPORT CSV (Excel-friendly) ====== */
+        btnExport.addEventListener("click", () => {
+            if (!membres.length) {
+                toast("Aucun membre à exporter.", "error");
+                return;
+            }
+
+            const entetes = [
+                "Prénom", "Nom", "Date de naissance", "Email", "Téléphone",
+                "Fonction", "Statut", "Rôle / pôle", "Domaine de compétence",
+                "Date d'adhésion", "Bio", "Compte en ligne"
+            ];
+
+            const lignes = membres.map(m => [
+                m.prenom || "",
+                m.nom || "",
+                m.date_naissance || "",
+                m.email || "",
+                m.telephone || "",
+                m.fonction || "",
+                m.statut || "",
+                m.role_association || "",
+                m.domaine_competence || "",
+                m.date_adhesion || "",
+                (m.bio || "").replace(/\r?\n/g, " "),
+                m.user_id ? "Oui" : "Non"
+            ]);
+
+            const csvContent = [entetes, ...lignes]
+                .map(row => row.map(v => {
+                    const s = String(v ?? "");
+                    return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+                }).join(";"))
+                .join("\r\n");
+
+            const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `membres-PTK-${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            toast("Export CSV prêt (ouvre-le dans Excel).", "success");
+        });
+
+        /* ====== ÉVÉNEMENTS ====== */
+        searchInput.addEventListener("input", appliquerFiltres);
+        filterStatut.addEventListener("change", appliquerFiltres);
+        filterFonction.addEventListener("change", appliquerFiltres);
+        btnRefresh.addEventListener("click", chargerMembres);
+
+        logoutBtn.addEventListener("click", () => {
+            ouvrirConfirm(
+                "Déconnexion",
+                "Veux-tu vraiment te déconnecter de l'administration ?",
+                async () => {
+                    await sb.auth.signOut();
+                    window.location.replace("login.html");
+                }
+            );
+        });
+
+        /* ====== DÉMARRAGE ====== */
+        try {
+            const ok = await verifierAcces();
+            if (!ok) return;
+            await chargerMembres();
+        } catch (err) {
+            console.error(err);
+            toast("Erreur d'initialisation.", "error");
+        }
+    });
+})();
+</script>
+
+</body>
+</html>

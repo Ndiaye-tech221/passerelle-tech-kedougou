@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administration des formations et activités de Passerelle Tech Kédougou.">
+    <meta name="theme-color" content="#0A1F44">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gestion des formations | PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-900: #08172E;
+            --navy-800: #0A1F44;
+            --navy-700: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --green: #15803D;
+            --green-bg: #DCFCE7;
+            --red: #B91C1C;
+            --red-bg: #FEE2E2;
+            --orange: #B45309;
+            --orange-bg: #FEF3C7;
+            --blue-bg: #EFF6FF;
+            --blue-txt: #1D4ED8;
+            --radius: 16px;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            color: #CBD5E1;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            padding: 22px 14px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0 10px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 18px;
+        }
+        .brand-badge {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--gold); color: var(--navy-900);
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 15px;
+        }
+        .brand-text h1 { font-size: 15px; color: #fff; font-weight: 800; line-height: 1.2; }
+        .brand-text span { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+
+        .menu-label {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+            color: #64748B; font-weight: 800;
+            padding: 14px 12px 6px;
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 11px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13.5px; font-weight: 600;
+            color: #CBD5E1;
+            margin-bottom: 3px;
+            transition: var(--transition);
+        }
+        .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-link.active {
+            background: var(--gold); color: var(--navy-900); font-weight: 800;
+            box-shadow: 0 8px 20px -6px rgba(255, 184, 23, 0.45);
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .logout-button {
+            width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 13px; font-weight: 700;
+        }
+        .logout-button:hover { background: rgba(255,255,255,0.12); }
+
+        /* ================= MAIN ================= */
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 24px 30px 48px;
+            width: calc(100% - 260px);
+        }
+
+        .page-header {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+        }
+        .page-header h2 { font-size: 22px; font-weight: 800; color: var(--navy-800); }
+        .page-header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+        .btn-gold {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--gold); color: var(--navy-900);
+            padding: 11px 18px; border-radius: 11px;
+            font-size: 13.5px; font-weight: 800; border: none;
+            box-shadow: 0 8px 18px -6px rgba(255, 184, 23, 0.5);
+            transition: var(--transition);
+        }
+        .btn-gold:hover { filter: brightness(0.96); transform: translateY(-1px); }
+
+        .btn-ghost {
+            background: var(--white); border: 1px solid var(--border);
+            color: var(--text); padding: 9px 14px; border-radius: 10px;
+            font-size: 13px; font-weight: 700;
+        }
+        .btn-ghost:hover { background: #F8FAFC; }
+
+        .btn-primary {
+            background: var(--navy-800); color: #fff; border: none;
+            padding: 11px 18px; border-radius: 11px;
+            font-size: 13.5px; font-weight: 700;
+        }
+        .btn-primary:hover { background: var(--navy-700); }
+
+        /* NOTES */
+        .info-notes {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+            margin-bottom: 18px;
+        }
+        .info-note {
+            padding: 13px 16px; border-radius: 12px;
+            font-size: 12.5px; line-height: 1.55;
+            border: 1px solid #F5DEA1; background: #FFF8E6; color: #795A0B;
+        }
+        .info-note.blue {
+            border-color: #C9DDF5; background: #EAF3FF; color: #174A7E;
+        }
+        .info-note strong { font-weight: 800; }
+
+        /* KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px; margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 18px 20px;
+            display: flex; align-items: center; gap: 14px;
+            box-shadow: var(--shadow);
+        }
+        .kpi-icon {
+            width: 46px; height: 46px; border-radius: 13px;
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .kpi-icon.blue { background: var(--blue-bg); color: var(--blue-txt); }
+        .kpi-icon.green { background: var(--green-bg); color: var(--green); }
+        .kpi-icon.gold { background: var(--orange-bg); color: var(--orange); }
+        .kpi-icon.purple { background: #F3E8FF; color: #6D28D9; }
+        .kpi-value { font-size: 25px; font-weight: 800; color: var(--navy-800); line-height: 1.1; }
+        .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            background: var(--white); border: 1px solid var(--border);
+            padding: 12px 16px; border-radius: var(--radius);
+            box-shadow: var(--shadow); margin-bottom: 16px;
+        }
+        .search-input {
+            display: flex; align-items: center; gap: 8px;
+            border: 1px solid var(--border); border-radius: 10px;
+            padding: 9px 12px; flex: 1; min-width: 220px;
+        }
+        .search-input input { border: none; outline: none; width: 100%; font-size: 13px; }
+        .filter-select {
+            border: 1px solid var(--border); border-radius: 10px;
+            padding: 9px 12px; font-size: 13px; font-weight: 600;
+            background: var(--white); color: var(--text);
+        }
+
+        /* TABLE */
+        .card {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--radius); box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 13px; }
+        thead th {
+            text-align: left; padding: 12px 16px;
+            font-size: 11px; font-weight: 800; color: var(--muted);
+            text-transform: uppercase; letter-spacing: .5px;
+            background: #F8FAFC; border-bottom: 1px solid var(--border);
+        }
+        tbody td {
+            padding: 13px 16px; border-bottom: 1px solid #F1F5F9;
+            vertical-align: middle;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: #F8FAFC; }
+
+        .cell-main { display: flex; align-items: center; gap: 12px; }
+        .init-avatar {
+            width: 38px; height: 38px; border-radius: 11px;
+            background: #E0E7FF; color: #3730A3;
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 13px; flex-shrink: 0;
+        }
+        .cell-title { font-weight: 700; color: var(--navy-800); }
+        .cell-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+        .badge {
+            display: inline-block; padding: 4px 10px; border-radius: 99px;
+            font-size: 11px; font-weight: 800; white-space: nowrap;
+            background: #E2E8F0; color: #334155;
+        }
+        .badge.green { background: var(--green-bg); color: var(--green); }
+        .badge.orange { background: var(--orange-bg); color: var(--orange); }
+        .badge.red { background: var(--red-bg); color: var(--red); }
+        .badge.blue { background: var(--blue-bg); color: var(--blue-txt); }
+
+        .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .icon-btn {
+            width: 32px; height: 32px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--white);
+            display: grid; place-items: center; color: var(--muted);
+            transition: var(--transition);
+        }
+        .icon-btn:hover { background: #F1F5F9; color: var(--navy-800); }
+        .icon-btn.danger:hover { background: var(--red-bg); color: var(--red); border-color: #FECACA; }
+        .icon-btn.gold:hover { background: var(--orange-bg); color: var(--orange); border-color: #FDE68A; }
+        .icon-btn svg { width: 15px; height: 15px; }
+
+        .table-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 13px 16px; font-size: 12px; color: var(--muted);
+            border-top: 1px solid var(--border); background: #F8FAFC;
+        }
+
+        .vide {
+            text-align: center; padding: 28px !important; color: var(--muted);
+        }
+
+        /* DRAWER */
+        .drawer-backdrop {
+            position: fixed; inset: 0; background: rgba(8,23,46,0.45);
+            opacity: 0; pointer-events: none; transition: opacity .25s ease;
+            z-index: 150;
+        }
+        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+        .drawer {
+            position: fixed; top: 0; right: -480px; width: 450px; max-width: 94vw;
+            height: 100vh; background: var(--white);
+            box-shadow: -12px 0 40px rgba(8,23,46,0.18);
+            z-index: 200; display: flex; flex-direction: column;
+            transition: right 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .drawer.open { right: 0; }
+        .drawer-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px 22px; background: var(--navy-800); color: #fff;
+        }
+        .drawer-header h3 { font-size: 16px; font-weight: 800; }
+        .drawer-close {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: rgba(255,255,255,0.14); border: none; color: #fff;
+            font-size: 15px;
+        }
+        .drawer-body {
+            padding: 20px 22px; overflow-y: auto; flex: 1;
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .drawer-footer {
+            padding: 15px 22px; border-top: 1px solid var(--border);
+            display: flex; justify-content: flex-end; gap: 10px;
+            background: #F8FAFC;
+        }
+
+        .grille-formulaire {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 13px;
+        }
+        .champ { display: flex; flex-direction: column; gap: 6px; }
+        .champ.large { grid-column: 1 / -1; }
+        .champ label { font-size: 12px; font-weight: 800; color: var(--navy-800); }
+        .champ input, .champ select, .champ textarea {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid var(--border); border-radius: 10px;
+            font-size: 13px; outline: none; background: #fff;
+        }
+        .champ textarea { min-height: 80px; resize: vertical; }
+        .champ input:focus, .champ select:focus, .champ textarea:focus {
+            border-color: var(--blue-light);
+            box-shadow: 0 0 0 3px rgba(7,87,166,.1);
+        }
+        .champ input:disabled { background: #EDF1F6; color: #68758A; cursor: not-allowed; }
+        .aide { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+        .cases {
+            display: flex; align-items: center; gap: 9px;
+            padding: 10px 12px; border: 1px solid var(--border);
+            border-radius: 10px; background: #F8FAFC;
+        }
+        .cases input { width: 16px; height: 16px; accent-color: var(--navy-800); }
+        .cases label { font-size: 12.5px; font-weight: 600; margin: 0; }
+
+        .option-accueil {
+            background: #F0F6FF; border: 1px solid #C9DDF5;
+            border-radius: 10px; padding: 12px;
+        }
+        .option-accueil .aide { margin-top: 6px; display: block; }
+
+        /* MODALE CONFIRMATION */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(8,23,46,0.5);
+            display: grid; place-items: center; z-index: 250;
+        }
+        .modal {
+            width: min(430px, 92vw); background: #fff;
+            border-radius: 16px; padding: 24px;
+            box-shadow: 0 20px 50px rgba(8,23,46,0.25);
+        }
+        .modal h3 { font-size: 17px; font-weight: 800; color: var(--navy-800); margin-bottom: 8px; }
+        .modal p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-danger {
+            background: var(--red); color: #fff; border: none;
+            padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; z-index: 300;
+            background: var(--navy-800); color: #fff;
+            padding: 13px 18px; border-radius: 12px;
+            font-size: 13.5px; font-weight: 600;
+            box-shadow: 0 12px 30px rgba(8,23,46,0.28);
+            max-width: 380px;
+        }
+        .toast.erreur { background: var(--red); }
+        .toast.succes { background: var(--green); }
+
+        #chargement {
+            padding: 60px 20px; text-align: center; color: var(--muted);
+            font-size: 14px; margin: auto;
+        }
+
+        @media (max-width: 1100px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .info-notes { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            body { flex-direction: column; }
+            .sidebar { position: static; width: 100%; height: auto; }
+            .main { margin-left: 0; width: 100%; padding: 18px; }
+            .grille-formulaire { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chargement">Vérification de votre accès à l'administration...</div>
+
+<div id="admin-app" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="brand-badge">PT</div>
+            <div class="brand-text">
+                <h1>Passerelle Tech</h1>
+                <span>Kédougou · Admin</span>
+            </div>
+        </a>
+
+        <div class="menu-label">Menu principal</div>
+        <a href="dashboard.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+        </a>
+        <a href="formations.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Formations & sessions
+        </a>
+        <a href="inscriptions.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Inscriptions
+        </a>
+        <a href="candidatures-camp.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+            Camp technologique
+        </a>
+        <a href="personnes-formees.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Personnes formées
+        </a>
+
+        <div class="menu-label">Contenus & suivi</div>
+        <a href="contenus.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Contenus des pages
+        </a>
+        <a href="programmes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Programmes
+        </a>
+        <a href="messages.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Messages reçus
+        </a>
+        <a href="demandes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Demandes de participation
+        </a>
+
+<div class="menu-label">Association</div>
+<a href="membres.html" class="nav-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Membres de l'association
+</a>
+
+        <div class="sidebar-footer">
+            <button class="logout-button" id="bouton-deconnexion" type="button">
+                Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="page-header">
+            <div>
+                <h2>Gestion des formations</h2>
+                <p>Créer, modifier et gérer les activités de Passerelle Tech Kédougou.</p>
+            </div>
+            <button class="btn-gold" id="btn-open-drawer" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Nouvelle activité
+            </button>
+        </div>
+
+        <div class="info-notes">
+            <div class="info-note">
+                <strong>Attention :</strong> une activité publiée et ouverte aux inscriptions peut devenir accessible au public. Ne publie pas une session et n'ouvre pas les inscriptions tant que ses informations ne sont pas officiellement décidées.
+            </div>
+            <div class="info-note blue">
+                <strong>Mise en avant sur l'accueil :</strong> affiche un Camp technologique dans le grand bandeau de la page d'accueil. La publication et l'ouverture des candidatures restent deux décisions distinctes.
+            </div>
+        </div>
+
+        <!-- KPI -->
+        <section class="kpi-grid">
+            <article class="kpi-card">
+                <div class="kpi-icon blue">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="total">0</div>
+                    <div class="kpi-label">Total des activités</div>
+                </div>
+            </article>
+
+            <article class="kpi-card">
+                <div class="kpi-icon green">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="publiees">0</div>
+                    <div class="kpi-label">Activités publiées</div>
+                </div>
+            </article>
+
+            <article class="kpi-card">
+                <div class="kpi-icon gold">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="ouvertes">0</div>
+                    <div class="kpi-label">Inscriptions ouvertes</div>
+                </div>
+            </article>
+
+            <article class="kpi-card">
+                <div class="kpi-icon purple">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                </div>
+                <div>
+                    <div class="kpi-value" id="terminees">0</div>
+                    <div class="kpi-label">Activités terminées</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <div class="search-input">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="recherche" placeholder="Rechercher une activité...">
+            </div>
+
+            <select id="filtre" class="filter-select" aria-label="Filtrer les activités">
+                <option value="toutes">Toutes les activités</option>
+                <option value="publiees">Publiées</option>
+                <option value="non_publiees">Non publiées</option>
+                <option value="camp_technologique">Camp technologique</option>
+                <option value="formation_numerique">Formation numérique</option>
+            </select>
+
+            <button class="btn-ghost" id="btn-refresh" type="button">Actualiser</button>
+        </div>
+
+        <!-- TABLEAU -->
+        <section class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Activité</th>
+                            <th>Type</th>
+                            <th>Dates</th>
+                            <th>Inscriptions</th>
+                            <th>Publication</th>
+                            <th>Accueil</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste-formations">
+                        <tr><td colspan="7" class="vide">Chargement des activités...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <span id="compteur-liste">0 activité</span>
+                <span>Données synchronisées avec Supabase</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DRAWER AJOUT / MODIFICATION -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <h3 id="titre-formulaire">Ajouter une activité</h3>
+            <button class="drawer-close" id="drawer-close" type="button">✕</button>
+        </div>
+
+        <form id="formulaire" class="drawer-body">
+            <input type="hidden" id="formation-id">
+
+            <div class="grille-formulaire">
+
+                <div class="champ large">
+                    <label for="nom">Nom de l'activité *</label>
+                    <input type="text" id="nom" required maxlength="200" placeholder="Exemple : Camp technologique 2027">
+                </div>
+
+                <div class="champ large">
+                    <label for="description">Description</label>
+                    <textarea id="description" maxlength="5000" placeholder="Présentez cette activité..."></textarea>
+                </div>
+
+                <div class="champ">
+                    <label for="type">Type d'activité *</label>
+                    <select id="type" required>
+                        <option value="camp_technologique">Camp technologique</option>
+                        <option value="formation_numerique">Formation numérique</option>
+                    </select>
+                </div>
+
+                <div class="champ">
+                    <label for="prix">Prix (FCFA)</label>
+                    <input type="number" id="prix" min="0" step="1" value="0" required>
+                    <span class="aide" id="aide-prix">Le camp technologique doit avoir un prix de 0 FCFA.</span>
+                </div>
+
+                <div class="champ">
+                    <label for="date-debut">Date de début</label>
+                    <input type="date" id="date-debut">
+                </div>
+
+                <div class="champ">
+                    <label for="date-fin">Date de fin</label>
+                    <input type="date" id="date-fin">
+                </div>
+
+                <div class="champ">
+                    <label for="ouverture">Ouverture des inscriptions</label>
+                    <input type="date" id="ouverture">
+                </div>
+
+                <div class="champ">
+                    <label for="cloture">Clôture des inscriptions</label>
+                    <input type="date" id="cloture">
+                </div>
+
+                <div class="champ">
+                    <label for="places">Nombre de places</label>
+                    <input type="number" id="places" min="1" step="1" placeholder="Laisser vide si illimité">
+                </div>
+
+                <div class="champ">
+                    <label for="statut-activite">État de l'activité</label>
+                    <select id="statut-activite">
+                        <option value="planifiee">Planifiée</option>
+                        <option value="en_cours">En cours</option>
+                        <option value="terminee">Terminée</option>
+                        <option value="annulee">Annulée</option>
+                    </select>
+                </div>
+
+                <div class="champ large">
+                    <label for="statut-inscriptions">État des inscriptions</label>
+                    <select id="statut-inscriptions">
+                        <option value="non_ouvertes">Non ouvertes</option>
+                        <option value="ouvertes">Ouvertes</option>
+                        <option value="fermees">Fermées</option>
+                    </select>
+                </div>
+
+                <div class="champ large">
+                    <div class="cases">
+                        <input type="checkbox" id="publier">
+                        <label for="publier">Publier cette activité sur le site</label>
+                    </div>
+                </div>
+
+                <div class="champ large option-accueil" id="bloc-accueil">
+                    <div class="cases" style="border:none;background:transparent;padding:0;">
+                        <input type="checkbox" id="afficher-accueil">
+                        <label for="afficher-accueil">Mettre ce Camp en avant sur la page d'accueil</label>
+                    </div>
+                    <span class="aide">
+                        Le Camp sera présenté dans le bandeau principal du site.
+                        Il doit être publié pour pouvoir être mis en avant.
+                        Un seul Camp peut occuper cet emplacement à la fois.
+                    </span>
+                </div>
+
+            </div>
+        </form>
+
+        <div class="drawer-footer">
+            <button type="button" class="btn-ghost" id="bouton-annuler">Annuler</button>
+            <button type="submit" class="btn-gold" id="bouton-enregistrer" form="formulaire">Enregistrer l'activité</button>
+        </div>
+    </aside>
+
+    <!-- MODALE CONFIRMATION -->
+    <div class="modal-backdrop" id="confirm-modal" hidden>
+        <div class="modal">
+            <h3 id="confirm-title">Confirmation</h3>
+            <p id="confirm-message"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" id="confirm-cancel">Annuler</button>
+                <button type="button" class="btn-danger" id="confirm-ok">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    const clientPTK = window.ptkSupabase;
+
+    const formulaire = document.getElementById("formulaire");
+    const liste = document.getElementById("liste-formations");
+    const boutonEnregistrer = document.getElementById("bouton-enregistrer");
+    const boutonAnnuler = document.getElementById("bouton-annuler");
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+    const confirmModal = document.getElementById("confirm-modal");
+    const confirmTitle = document.getElementById("confirm-title");
+    const confirmMessage = document.getElementById("confirm-message");
+    const confirmOk = document.getElementById("confirm-ok");
+    const confirmCancel = document.getElementById("confirm-cancel");
+
+    let formations = [];
+    let operationEnCours = false;
+    let pendingConfirmAction = null;
+
+    function toast(texte, type = "succes") {
+        const el = document.createElement("div");
+        el.className = "toast " + type;
+        el.textContent = texte;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3800);
+    }
+
+    function ouvrirConfirm(titre, message, action) {
+        confirmTitle.textContent = titre;
+        confirmMessage.textContent = message;
+        pendingConfirmAction = action;
+        confirmModal.hidden = false;
+    }
+
+    function fermerConfirm() {
+        confirmModal.hidden = true;
+        pendingConfirmAction = null;
+    }
+
+    confirmCancel.addEventListener("click", fermerConfirm);
+    confirmOk.addEventListener("click", async () => {
+        const action = pendingConfirmAction;
+        fermerConfirm();
+        if (action) await action();
+    });
+
+    function echapper(texte) {
+        return String(texte ?? "").replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[caractere]);
+    }
+
+    function dateLisible(date) {
+        if (!date) return "Non définie";
+        const morceaux = String(date).split("-");
+        if (morceaux.length !== 3) return "Non définie";
+        return `${morceaux[2]}/${morceaux[1]}/${morceaux[0]}`;
+    }
+
+    function nomType(type) {
+        const types = {
+            camp_technologique: "Camp technologique",
+            formation_numerique: "Formation numérique"
+        };
+        return types[type] || "Type inconnu";
+    }
+
+    function nomStatut(statut) {
+        const statuts = {
+            planifiee: "Planifiée",
+            en_cours: "En cours",
+            terminee: "Terminée",
+            annulee: "Annulée"
+        };
+        return statuts[statut] || statut || "Non défini";
+    }
+
+    function nomInscriptions(statut) {
+        const statuts = {
+            non_ouvertes: "Non ouvertes",
+            ouvertes: "Ouvertes",
+            fermees: "Fermées"
+        };
+        return statuts[statut] || statut || "Non défini";
+    }
+
+    async function verifierAcces() {
+        if (!clientPTK) throw new Error("La configuration Supabase est introuvable.");
+
+        const { data: sessionData, error: sessionError } = await clientPTK.auth.getSession();
+        if (sessionError) throw sessionError;
+
+        const session = sessionData?.session;
+        if (!session) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: admin, error } = await clientPTK
+            .from("admin_users")
+            .select("role")
+            .eq("user_id", session.user.id)
+            .eq("role", "president")
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!admin) {
+            await clientPTK.auth.signOut();
+            window.location.replace("login.html");
+            return false;
+        }
+
+        return true;
+    }
+
+    async function chargerFormations() {
+        liste.innerHTML = `<tr><td colspan="7" class="vide">Chargement...</td></tr>`;
+
+        const { data, error } = await clientPTK
+            .from("formations")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        formations = data || [];
+        afficherStatistiques();
+        afficherListe();
+    }
+
+    function afficherStatistiques() {
+        document.getElementById("total").textContent = formations.length;
+        document.getElementById("publiees").textContent = formations.filter(f => f.est_publiee === true).length;
+        document.getElementById("ouvertes").textContent = formations.filter(f => f.statut_inscriptions === "ouvertes").length;
+        document.getElementById("terminees").textContent = formations.filter(f => f.statut_activite === "terminee").length;
+    }
+
+    function afficherListe() {
+        const filtre = document.getElementById("filtre").value;
+        const q = (document.getElementById("recherche").value || "").toLowerCase().trim();
+
+        let resultats = [...formations];
+
+        if (filtre === "publiees") resultats = resultats.filter(f => f.est_publiee === true);
+        else if (filtre === "non_publiees") resultats = resultats.filter(f => f.est_publiee !== true);
+        else if (filtre === "camp_technologique" || filtre === "formation_numerique") {
+            resultats = resultats.filter(f => f.type === filtre);
+        }
+
+        if (q) {
+            resultats = resultats.filter(f =>
+                (f.nom || "").toLowerCase().includes(q) ||
+                (f.description || "").toLowerCase().includes(q) ||
+                (f.type || "").toLowerCase().includes(q)
+            );
+        }
+
+        document.getElementById("compteur-liste").textContent =
+            `${resultats.length} activité${resultats.length > 1 ? "s" : ""}`;
+
+        if (resultats.length === 0) {
+            liste.innerHTML = `<tr><td colspan="7" class="vide">Aucune activité trouvée.</td></tr>`;
+            return;
+        }
+
+        liste.innerHTML = resultats.map(f => {
+            const initiales = (f.nom || "A").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+            return `
+            <tr>
+                <td>
+                    <div class="cell-main">
+                        <div class="init-avatar">${echapper(initiales)}</div>
+                        <div>
+                            <div class="cell-title">${echapper(f.nom)}</div>
+                            <div class="cell-sub">${echapper(nomStatut(f.statut_activite))} · ${f.prix_cfa != null ? Number(f.prix_cfa).toLocaleString("fr-FR") + " FCFA" : "—"}</div>
+                        </div>
+                    </div>
+                </td>
+
+                <td>${echapper(nomType(f.type))}</td>
+
+                <td style="font-size:12px;color:var(--muted);">
+                    ${echapper(dateLisible(f.date_debut))}<br>
+                    au ${echapper(dateLisible(f.date_fin))}
+                </td>
+
+                <td>
+                    <span class="badge ${f.statut_inscriptions === "ouvertes" ? "green" : (f.statut_inscriptions === "fermees" ? "red" : "orange")}">
+                        ${echapper(nomInscriptions(f.statut_inscriptions))}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="badge ${f.est_publiee ? "green" : "red"}">
+                        ${f.est_publiee ? "Publiée" : "Non publiée"}
+                    </span>
+                </td>
+
+                <td>
+                    ${f.afficher_accueil
+                        ? '<span class="badge blue">En avant</span>'
+                        : '<span class="badge">Non</span>'}
+                </td>
+
+                <td>
+                    <div class="actions">
+                        <button type="button" class="icon-btn" title="Modifier"
+                            data-action="modifier" data-id="${echapper(f.id)}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </button>
+
+                        ${f.afficher_accueil
+                            ? `<button type="button" class="icon-btn gold" title="Retirer de l'accueil"
+                                data-action="retirer-accueil" data-id="${echapper(f.id)}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                               </button>`
+                            : ""}
+
+                        <button type="button" class="icon-btn danger" title="Supprimer"
+                            data-action="supprimer" data-id="${echapper(f.id)}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>`;
+        }).join("");
+    }
+
+    function actualiserPrix() {
+        const type = document.getElementById("type").value;
+        const prix = document.getElementById("prix");
+        const aide = document.getElementById("aide-prix");
+
+        if (type === "camp_technologique") {
+            prix.value = 0;
+            prix.disabled = true;
+            aide.textContent = "Le camp technologique doit avoir un prix de 0 FCFA.";
+        } else {
+            prix.disabled = false;
+            aide.textContent = "Indique le prix en FCFA. Mets 0 si la formation est gratuite.";
+        }
+
+        actualiserOptionAccueil();
+    }
+
+    function actualiserOptionAccueil() {
+        const type = document.getElementById("type").value;
+        const bloc = document.getElementById("bloc-accueil");
+        const checkbox = document.getElementById("afficher-accueil");
+
+        const estCamp = type === "camp_technologique";
+        bloc.hidden = !estCamp;
+        if (!estCamp) checkbox.checked = false;
+    }
+
+    function reinitialiserFormulaire() {
+        formulaire.reset();
+        document.getElementById("formation-id").value = "";
+        document.getElementById("prix").value = 0;
+        document.getElementById("statut-inscriptions").value = "non_ouvertes";
+        document.getElementById("statut-activite").value = "planifiee";
+        document.getElementById("publier").checked = false;
+        document.getElementById("afficher-accueil").checked = false;
+
+        document.getElementById("titre-formulaire").textContent = "Ajouter une activité";
+        boutonEnregistrer.textContent = "Enregistrer l'activité";
+
+        actualiserPrix();
+    }
+
+    function ouvrirDrawer() {
+        drawer.classList.add("open");
+        drawerBackdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function fermerDrawer() {
+        drawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+    }
+
+    function modifierFormation(id) {
+        const f = formations.find(element => String(element.id) === String(id));
+        if (!f) {
+            toast("Cette activité est introuvable.", "erreur");
+            return;
+        }
+
+        document.getElementById("formation-id").value = f.id;
+        document.getElementById("nom").value = f.nom || "";
+        document.getElementById("description").value = f.description || "";
+        document.getElementById("type").value = f.type;
+        document.getElementById("prix").value = f.prix_cfa ?? 0;
+        document.getElementById("date-debut").value = f.date_debut || "";
+        document.getElementById("date-fin").value = f.date_fin || "";
+        document.getElementById("ouverture").value = f.date_ouverture_inscriptions || "";
+        document.getElementById("cloture").value = f.date_cloture_inscriptions || "";
+        document.getElementById("places").value = f.nombre_places ?? "";
+        document.getElementById("statut-activite").value = f.statut_activite || "planifiee";
+        document.getElementById("statut-inscriptions").value = f.statut_inscriptions || "non_ouvertes";
+        document.getElementById("publier").checked = f.est_publiee === true;
+        document.getElementById("afficher-accueil").checked = f.afficher_accueil === true;
+
+        document.getElementById("titre-formulaire").textContent = "Modifier une activité";
+        boutonEnregistrer.textContent = "Enregistrer les modifications";
+
+        actualiserPrix();
+        document.getElementById("afficher-accueil").checked = f.afficher_accueil === true;
+
+        ouvrirDrawer();
+    }
+
+    function validerActivite(activite, prixSaisi, placesValeur) {
+        if (!activite.nom || activite.nom.length < 2) {
+            throw new Error("Le nom de l'activité doit contenir au moins 2 caractères.");
+        }
+
+        if (!["camp_technologique", "formation_numerique"].includes(activite.type)) {
+            throw new Error("Le type d'activité sélectionné est invalide.");
+        }
+
+        if (
+            activite.type !== "camp_technologique" &&
+            (prixSaisi === "" || !Number.isInteger(activite.prix_cfa) || activite.prix_cfa < 0)
+        ) {
+            throw new Error("Le prix doit être un nombre entier positif ou nul.");
+        }
+
+        if (
+            placesValeur !== "" &&
+            (!Number.isInteger(activite.nombre_places) || activite.nombre_places <= 0)
+        ) {
+            throw new Error("Le nombre de places doit être un entier supérieur à zéro.");
+        }
+
+        if (activite.date_debut && activite.date_fin && activite.date_fin < activite.date_debut) {
+            throw new Error("La date de fin ne peut pas précéder la date de début.");
+        }
+
+        if (
+            activite.date_ouverture_inscriptions &&
+            activite.date_cloture_inscriptions &&
+            activite.date_cloture_inscriptions < activite.date_ouverture_inscriptions
+        ) {
+            throw new Error("La clôture ne peut pas précéder l'ouverture des inscriptions.");
+        }
+
+        if (
+            activite.date_debut &&
+            activite.date_ouverture_inscriptions &&
+            activite.date_ouverture_inscriptions > activite.date_debut
+        ) {
+            throw new Error("L'ouverture des inscriptions ne peut pas être après le début de l'activité.");
+        }
+
+        if (
+            activite.date_fin &&
+            activite.date_cloture_inscriptions &&
+            activite.date_cloture_inscriptions > activite.date_fin
+        ) {
+            throw new Error("La clôture des inscriptions ne peut pas être après la fin de l'activité.");
+        }
+
+        if (activite.afficher_accueil) {
+            if (activite.type !== "camp_technologique") {
+                throw new Error("Seul un Camp technologique peut être mis en avant sur l'accueil.");
+            }
+            if (!activite.est_publiee) {
+                throw new Error("Publie d'abord le Camp avant de le mettre en avant sur l'accueil.");
+            }
+        }
+
+        if (activite.statut_inscriptions === "ouvertes") {
+            if (!activite.est_publiee) {
+                throw new Error("Pour ouvrir les inscriptions, l'activité doit être publiée.");
+            }
+            if (!activite.date_ouverture_inscriptions || !activite.date_cloture_inscriptions) {
+                throw new Error("Renseigne les dates d'ouverture et de clôture avant d'ouvrir les inscriptions.");
+            }
+        }
+
+        if (!["non_ouvertes", "ouvertes", "fermees"].includes(activite.statut_inscriptions)) {
+            throw new Error("L'état des inscriptions sélectionné est invalide.");
+        }
+
+        if (!["planifiee", "en_cours", "terminee", "annulee"].includes(activite.statut_activite)) {
+            throw new Error("L'état de l'activité sélectionné est invalide.");
+        }
+    }
+
+    async function retirerAccueil(id) {
+        if (operationEnCours) return;
+
+        const f = formations.find(element => String(element.id) === String(id));
+        if (!f || !f.afficher_accueil) return;
+
+        ouvrirConfirm(
+            "Retirer de l'accueil",
+            `Retirer « ${f.nom} » de la mise en avant sur la page d'accueil ?`,
+            async () => {
+                operationEnCours = true;
+                try {
+                    const { data, error } = await clientPTK
+                        .from("formations")
+                        .update({ afficher_accueil: false })
+                        .eq("id", id)
+                        .select("id")
+                        .maybeSingle();
+
+                    if (error) throw error;
+                    if (!data) throw new Error("Le retrait de la mise en avant n'a pas été confirmé.");
+
+                    toast("Le Camp a été retiré de la mise en avant de l'accueil.", "succes");
+                    await chargerFormations();
+                } catch (error) {
+                    console.error("Erreur de retrait :", error);
+                    toast(error.message || "Impossible de retirer ce Camp de l'accueil.", "erreur");
+                } finally {
+                    operationEnCours = false;
+                }
+            }
+        );
+    }
+
+    async function supprimerFormation(id) {
+        if (operationEnCours) return;
+
+        const f = formations.find(element => String(element.id) === String(id));
+        if (!f) return;
+
+        ouvrirConfirm(
+            "Supprimer l'activité",
+            `Veux-tu vraiment supprimer « ${f.nom} » ? Attention : si des inscriptions sont liées à cette activité, la base de données peut refuser sa suppression.`,
+            async () => {
+                operationEnCours = true;
+                try {
+                    const { data, error } = await clientPTK
+                        .from("formations")
+                        .delete()
+                        .eq("id", id)
+                        .select("id")
+                        .maybeSingle();
+
+                    if (error) throw error;
+                    if (!data) throw new Error("La suppression n'a pas été confirmée. Vérifie les droits d'accès.");
+
+                    toast("Activité supprimée avec succès.", "succes");
+                    await chargerFormations();
+                } catch (error) {
+                    console.error("Erreur de suppression :", error);
+                    toast(error.message || "Impossible de supprimer cette activité.", "erreur");
+                } finally {
+                    operationEnCours = false;
+                }
+            }
+        );
+    }
+
+    formulaire.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (operationEnCours) return;
+
+        operationEnCours = true;
+        boutonEnregistrer.disabled = true;
+        boutonAnnuler.disabled = true;
+
+        try {
+            const id = document.getElementById("formation-id").value;
+            const type = document.getElementById("type").value;
+            const nom = document.getElementById("nom").value.trim();
+
+            const prixSaisi = document.getElementById("prix").value;
+            const prix = type === "camp_technologique" ? 0 : Number(prixSaisi);
+
+            const placesValeur = document.getElementById("places").value;
+            const nombrePlaces = placesValeur === "" ? null : Number(placesValeur);
+
+            const estPubliee = document.getElementById("publier").checked;
+            const afficherAccueil =
+                type === "camp_technologique" &&
+                document.getElementById("afficher-accueil").checked &&
+                estPubliee;
+
+            const activite = {
+                nom,
+                description: document.getElementById("description").value.trim() || null,
+                type,
+                prix_cfa: prix,
+                date_debut: document.getElementById("date-debut").value || null,
+                date_fin: document.getElementById("date-fin").value || null,
+                date_ouverture_inscriptions: document.getElementById("ouverture").value || null,
+                date_cloture_inscriptions: document.getElementById("cloture").value || null,
+                nombre_places: nombrePlaces,
+                statut_activite: document.getElementById("statut-activite").value,
+                statut_inscriptions: document.getElementById("statut-inscriptions").value,
+                est_publiee: estPubliee,
+                afficher_accueil: afficherAccueil
+            };
+
+            if (
+                type === "camp_technologique" &&
+                document.getElementById("afficher-accueil").checked &&
+                !estPubliee
+            ) {
+                throw new Error("Coche d'abord « Publier cette activité sur le site » pour la mettre en avant.");
+            }
+
+            validerActivite(activite, prixSaisi, placesValeur);
+
+            if (afficherAccueil) {
+                const autreCampEnAvant = formations.find(f =>
+                    f.afficher_accueil === true && String(f.id) !== String(id || "")
+                );
+                if (autreCampEnAvant) {
+                    throw new Error(
+                        `Le Camp « ${autreCampEnAvant.nom} » est déjà mis en avant. ` +
+                        "Retire d'abord sa mise en avant dans la liste des activités."
+                    );
+                }
+            }
+
+            let resultat;
+            if (id) {
+                resultat = await clientPTK
+                    .from("formations")
+                    .update(activite)
+                    .eq("id", id)
+                    .select("id")
+                    .maybeSingle();
+            } else {
+                resultat = await clientPTK
+                    .from("formations")
+                    .insert([activite])
+                    .select("id")
+                    .single();
+            }
+
+            if (resultat.error) {
+                if (resultat.error.code === "23505") {
+                    throw new Error(
+                        "Un autre Camp est déjà mis en avant sur l'accueil. " +
+                        "Retire d'abord sa mise en avant avant de continuer."
+                    );
+                }
+                throw resultat.error;
+            }
+
+            if (!resultat.data) {
+                throw new Error("Aucune modification confirmée par la base de données.");
+            }
+
+            toast(id ? "Activité modifiée avec succès." : "Nouvelle activité enregistrée avec succès.", "succes");
+            reinitialiserFormulaire();
+            fermerDrawer();
+            await chargerFormations();
+
+        } catch (error) {
+            console.error("Erreur d'enregistrement :", error);
+            toast(error.message || "Une erreur est survenue pendant l'enregistrement.", "erreur");
+        } finally {
+            operationEnCours = false;
+            boutonEnregistrer.disabled = false;
+            boutonAnnuler.disabled = false;
+        }
+    });
+
+    document.getElementById("type").addEventListener("change", actualiserPrix);
+    document.getElementById("filtre").addEventListener("change", afficherListe);
+    document.getElementById("recherche").addEventListener("input", afficherListe);
+    document.getElementById("btn-refresh").addEventListener("click", chargerFormations);
+
+    document.getElementById("btn-open-drawer").addEventListener("click", () => {
+        reinitialiserFormulaire();
+        ouvrirDrawer();
+    });
+
+    document.getElementById("drawer-close").addEventListener("click", fermerDrawer);
+    drawerBackdrop.addEventListener("click", fermerDrawer);
+
+    boutonAnnuler.addEventListener("click", () => {
+        if (!operationEnCours) {
+            reinitialiserFormulaire();
+            fermerDrawer();
+        }
+    });
+
+    liste.addEventListener("click", event => {
+        const bouton = event.target.closest("button[data-action]");
+        if (!bouton || operationEnCours) return;
+
+        const id = bouton.dataset.id;
+        if (bouton.dataset.action === "modifier") modifierFormation(id);
+        else if (bouton.dataset.action === "supprimer") supprimerFormation(id);
+        else if (bouton.dataset.action === "retirer-accueil") retirerAccueil(id);
+    });
+
+    document.getElementById("bouton-deconnexion").addEventListener("click", async event => {
+        event.preventDefault();
+        ouvrirConfirm(
+            "Déconnexion",
+            "Veux-tu vraiment te déconnecter de l'administration ?",
+            async () => {
+                try {
+                    const { error } = await clientPTK.auth.signOut();
+                    if (error) throw error;
+                    window.location.replace("login.html");
+                } catch (error) {
+                    console.error("Erreur de déconnexion :", error);
+                    toast("La déconnexion a échoué. Réessaie.", "erreur");
+                }
+            }
+        );
+    });
+
+    async function demarrer() {
+        const chargement = document.getElementById("chargement");
+        try {
+            const autorise = await verifierAcces();
+            if (!autorise) return;
+
+            await chargerFormations();
+            chargement.hidden = true;
+            document.getElementById("admin-app").hidden = false;
+        } catch (error) {
+            console.error("Erreur d'initialisation :", error);
+            chargement.textContent =
+                "Impossible de vérifier votre accès ou de charger les activités. " +
+                (error.message || "Vérifie la connexion et la configuration Supabase.");
+        }
+    }
+
+    actualiserPrix();
+    demarrer();
+
+})();
+</script>
+
+</body>
+</html>

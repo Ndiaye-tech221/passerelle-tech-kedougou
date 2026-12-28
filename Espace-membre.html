@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon espace membre | Passerelle Tech Kédougou</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0A1F44">
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/v63.css">
+
+    <style>
+        .auth-page { padding: 60px 0 90px; background:
+            radial-gradient(circle at 15% 10%, rgba(7,87,166,.08), transparent 42%),
+            radial-gradient(circle at 85% 90%, rgba(255,184,23,.10), transparent 40%),
+            var(--bg); min-height: 70vh; }
+        .auth-card { max-width: 470px; margin: 0 auto; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-md); }
+        .auth-card-head { text-align: center; margin-bottom: 22px; }
+        .auth-card-head img { width: 64px; height: 64px; object-fit: contain; border-radius: 14px; margin: 0 auto 10px; border: 1px solid var(--border); padding: 6px; background: white; }
+        .auth-card-head h1 { font-size: 24px; font-weight: 800; color: var(--navy-800); margin: 0 0 6px; }
+        .auth-card-head p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+        .auth-tabs { display: flex; gap: 4px; margin-bottom: 22px; background: var(--bg); padding: 5px; border-radius: 12px; }
+        .auth-tab { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--muted); transition: all 0.2s; }
+        .auth-tab.active { background: white; color: var(--navy-800); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+
+        .auth-panel { display: none; }
+        .auth-panel.active { display: block; }
+
+        .form-group + .form-group { margin-top: 16px; }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 46px !important; }
+        .toggle-password { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: none; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+        .toggle-password:hover { background: #EAF0F7; color: var(--navy-800); }
+        .toggle-password svg { width: 18px; height: 18px; }
+
+        .btn-full { width: 100%; margin-top: 20px; }
+        .btn-full:disabled { opacity: .6; cursor: wait; }
+
+        .form-status { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.5; display: none; }
+        .form-status.success { display: block; background: var(--green-bg); color: var(--green); border: 1px solid #BBF7D0; }
+        .form-status.error { display: block; background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
+        .form-status.loading { display: block; background: var(--blue-bg); color: var(--blue-txt); border: 1px solid #BFDBFE; }
+
+        .auth-footer { margin-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.9; }
+        .auth-footer a { color: var(--blue-light); font-weight: 700; text-decoration: none; }
+        .auth-footer a:hover { text-decoration: underline; }
+
+        /* ================= SUCCESS PAGE ================= */
+        .success-page { max-width: 620px; margin: 0 auto; text-align: center; animation: pop 0.5s cubic-bezier(.16,1,.3,1); }
+        @keyframes pop {
+            from { opacity: 0; transform: translateY(20px) scale(.96); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .success-page .check-circle {
+            width: 96px; height: 96px; margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #15803D, #10B981);
+            color: white; display: grid; place-items: center;
+            box-shadow: 0 20px 40px -12px rgba(21,128,61,.45);
+            animation: bounceIn 0.6s cubic-bezier(.34,1.56,.64,1);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .success-page .check-circle svg { width: 52px; height: 52px; }
+        .success-page .eyebrow { color: var(--blue-light); margin-bottom: 12px; }
+        .success-page .eyebrow::before { background: var(--blue-light); }
+        .success-page h1 {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 800;
+            color: var(--navy-800);
+            line-height: 1.2;
+            letter-spacing: -0.8px;
+            margin: 0 0 14px;
+        }
+        .success-page .lead {
+            font-size: 15px; color: var(--muted); line-height: 1.7;
+            max-width: 480px; margin: 0 auto 30px;
+        }
+        .success-page .lead strong { color: var(--navy-800); font-weight: 800; }
+
+        .success-steps {
+            display: grid; gap: 10px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .success-step { display: flex; align-items: center; gap: 14px; }
+        .success-step .dot {
+            width: 34px; height: 34px; border-radius: 50%;
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 13px;
+            flex-shrink: 0;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--muted);
+        }
+        .success-step.done .dot {
+            background: var(--green); color: #fff; border-color: var(--green);
+        }
+        .success-step.current .dot {
+            background: var(--gold); color: var(--navy-900); border-color: var(--gold);
+        }
+        .success-step .txt strong { display: block; font-size: 13.5px; color: var(--navy-800); font-weight: 800; }
+        .success-step .txt span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .success-step.done .txt strong { color: var(--green); }
+
+        .success-page .btn {
+            padding: 14px 26px; font-size: 14px;
+            margin: 0 auto;
+        }
+        .success-page .reassure {
+            margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card { padding: 28px 22px; }
+            .auth-card-head h1 { font-size: 21px; }
+            .success-page .check-circle { width: 80px; height: 80px; }
+            .success-page .check-circle svg { width: 42px; height: 42px; }
+        }
+    </style>
+</head>
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Accueil Passerelle Tech Kédougou">
+            <span class="brand-logo">
+                <img src="Logo PTK.jpeg" alt="Logo officiel de Passerelle Tech Kédougou">
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰<span class="sr-only">Menu</span></button>
+            <ul id="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="A propos.html">À propos</a></li>
+                <li><a href="Formations.html">Formations</a></li>
+                <li><a href="Blog.html">Actualités</a></li>
+                <li><a href="Espace-membre.html" aria-current="page">Mon espace</a></li>
+                <li><a class="nav-cta" href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="contenu" class="auth-page">
+    <div class="container">
+
+        <!-- ============ AUTH CARD ============ -->
+        <div class="auth-card" id="auth-card">
+            <div class="auth-card-head">
+                <img src="Logo PTK.jpeg" alt="Logo PTK">
+                <h1>Espace membre</h1>
+                <p>Connectez-vous ou créez votre compte pour accéder à votre fiche membre PTK.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-tab="login" role="tab">Se connecter</button>
+                <button type="button" class="auth-tab" data-tab="signup" role="tab">Créer un compte</button>
+            </div>
+
+            <!-- CONNEXION -->
+            <form class="auth-panel active" id="login-panel" data-panel="login" novalidate>
+                <div class="form-group">
+                    <label for="login-email">Adresse e-mail</label>
+                    <input type="email" id="login-email" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <div class="password-wrap">
+                        <input type="password" id="login-password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-target="login-password" aria-label="Afficher le mot de passe">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-full" id="login-btn">Se connecter</button>
+                <div class="form-status" id="login-status" role="status" aria-live="polite"></div>
+            </form>
+
+            <!-- INSCRIPTION -->
+            <form class="auth-panel" id="signup-panel" data-panel="signup" novalidate>
+                <div class="form-group">
+                    <label for="signup-email">Adresse e-mail</label>
+                    <input type="email" id="signup-email" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Mot de passe *</label>
+                    <div class="password-wrap">
+                        <input type="password" id="signup-password" minlength="8" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="signup-password" aria-label="Afficher le mot de passe">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <small style="color:var(--muted); font-size:11px; margin-top:6px; display:block;">Minimum 8 caractères.</small>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password-confirm">Confirmer le mot de passe *</label>
+                    <div class="password-wrap">
+                        <input type="password" id="signup-password-confirm" minlength="8" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="signup-password-confirm" aria-label="Afficher le mot de passe">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-full" id="signup-btn">Créer mon compte</button>
+                <div class="form-status" id="signup-status" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="auth-footer">
+                <a href="index.html">← Retour à l'accueil</a>
+                &nbsp;·&nbsp;
+                <a href="Contact.html">Une question ? Contacter PTK</a>
+            </div>
+        </div>
+
+        <!-- ============ SUCCESS PAGE ============ -->
+        <div class="success-page" id="success-page" hidden>
+            <div class="check-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+
+            <span class="eyebrow">Bienvenue chez Passerelle Tech Kédougou</span>
+
+            <h1>Félicitations,<br>vous êtes désormais membre de PTK 🎉</h1>
+
+            <p class="lead">
+                Votre compte a bien été créé avec l'adresse
+                <strong id="success-email">—</strong>.
+                Vous pouvez dès à présent compléter votre fiche membre.
+            </p>
+
+            <div class="success-steps">
+                <div class="success-step done">
+                    <div class="dot">✓</div>
+                    <div class="txt">
+                        <strong>Compte créé</strong>
+                        <span>Votre compte membre est actif</span>
+                    </div>
+                </div>
+                <div class="success-step current">
+                    <div class="dot">2</div>
+                    <div class="txt">
+                        <strong>Compléter votre fiche</strong>
+                        <span>Prénom, nom, fonction, compétences…</span>
+                    </div>
+                </div>
+                <div class="success-step">
+                    <div class="dot">3</div>
+                    <div class="txt">
+                        <strong>Bienvenue dans l'équipe</strong>
+                        <span>Votre fiche est transmise à l'administration</span>
+                    </div>
+                </div>
+            </div>
+
+            <a class="btn" href="Mon-profil.html">
+                Compléter ma fiche membre
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+
+            <p class="reassure">
+                Vos informations restent privées et ne sont visibles que par l'administration de PTK.
+            </p>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h2>PTK</h2>
+                <p>Passerelle Tech Kédougou<br>Former, inspirer et accompagner les jeunes pour construire les leaders de demain.</p>
+            </div>
+            <div>
+                <h3>Explorer</h3>
+                <p>
+                    <a href="index.html">Accueil</a><br>
+                    <a href="A propos.html">À propos</a><br>
+                    <a href="Formations.html">Formations</a><br>
+                    <a href="Blog.html">Actualités</a>
+                </p>
+            </div>
+            <div>
+                <h3>Participer</h3>
+                <p>
+                    <a href="Inscription.html">Manifester son intérêt</a><br>
+                    <a href="Contact.html">Nous contacter</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Passerelle Tech Kédougou. Tous droits réservés.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const sb = window.ptkSupabase;
+    if (!sb) return;
+
+    /* Si déjà connecté → profil */
+    const { data: sessionData } = await sb.auth.getSession();
+    if (sessionData.session) {
+        window.location.replace("Mon-profil.html");
+        return;
+    }
+
+    const authCard = document.getElementById("auth-card");
+    const successPage = document.getElementById("success-page");
+    const successEmail = document.getElementById("success-email");
+
+    function showSuccess(email) {
+        authCard.hidden = true;
+        successEmail.textContent = email;
+        successPage.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* Tabs */
+    const tabs = document.querySelectorAll(".auth-tab");
+    const panels = document.querySelectorAll(".auth-panel");
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            tabs.forEach(t => t.classList.toggle("active", t === tab));
+            panels.forEach(p => p.classList.toggle("active", p.dataset.panel === tab.dataset.tab));
+        });
+    });
+
+    /* Toggle mot de passe */
+    document.querySelectorAll(".toggle-password").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.target);
+            const visible = target.type === "text";
+            target.type = visible ? "password" : "text";
+            btn.innerHTML = visible
+                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+                : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+        });
+    });
+
+    function showStatus(el, message, type) {
+        el.textContent = message;
+        el.className = "form-status " + type;
+    }
+
+    /* ============ INSCRIPTION ============ */
+    const signupForm = document.getElementById("signup-panel");
+    const signupBtn = document.getElementById("signup-btn");
+    const signupStatus = document.getElementById("signup-status");
+
+    signupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("signup-email").value.trim();
+        const pwd = document.getElementById("signup-password").value;
+        const pwdConfirm = document.getElementById("signup-password-confirm").value;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showStatus(signupStatus, "Veuillez saisir une adresse e-mail valide.", "error");
+            return;
+        }
+        if (pwd.length < 8) {
+            showStatus(signupStatus, "Le mot de passe doit contenir au moins 8 caractères.", "error");
+            return;
+        }
+        if (pwd !== pwdConfirm) {
+            showStatus(signupStatus, "Les deux mots de passe ne correspondent pas.", "error");
+            return;
+        }
+
+        signupBtn.disabled = true;
+        signupBtn.textContent = "Création en cours…";
+        showStatus(signupStatus, "Création de votre compte…", "loading");
+
+        try {
+            const { data, error } = await sb.auth.signUp({ email, password: pwd });
+            if (error) throw error;
+
+            if (data.session) {
+                // Confirm email désactivé → session immédiate → grande page de succès
+                showSuccess(email);
+            } else {
+                // Confirm email activé → message classique
+                showStatus(signupStatus, "Compte créé ! Vérifiez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.", "success");
+                signupBtn.disabled = false;
+                signupBtn.textContent = "Créer mon compte";
+            }
+        } catch (err) {
+            console.error("Erreur inscription :", err);
+            const msg = (err.message || "").toLowerCase();
+            let message = "Impossible de créer le compte. Veuillez réessayer.";
+            if (msg.includes("already") || msg.includes("exists")) {
+                message = "Cette adresse e-mail est déjà utilisée. Essayez de vous connecter.";
+            } else if (msg.includes("password")) {
+                message = "Le mot de passe ne respecte pas les critères de sécurité.";
+            }
+            showStatus(signupStatus, message, "error");
+            signupBtn.disabled = false;
+            signupBtn.textContent = "Créer mon compte";
+        }
+    });
+
+    /* ============ CONNEXION ============ */
+    const loginForm = document.getElementById("login-panel");
+    const loginBtn = document.getElementById("login-btn");
+    const loginStatus = document.getElementById("login-status");
+
+    loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const pwd = document.getElementById("login-password").value;
+
+        if (!email || !pwd) {
+            showStatus(loginStatus, "Veuillez renseigner votre e-mail et votre mot de passe.", "error");
+            return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Connexion en cours…";
+        showStatus(loginStatus, "Connexion en cours…", "loading");
+
+        try {
+            const { error } = await sb.auth.signInWithPassword({ email, password: pwd });
+            if (error) throw error;
+            window.location.replace("Mon-profil.html");
+        } catch (err) {
+            console.error("Erreur connexion :", err);
+            showStatus(loginStatus, "Identifiants incorrects ou connexion impossible.", "error");
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Se connecter";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

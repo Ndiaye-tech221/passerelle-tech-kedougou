@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A1F44">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gestion des contenus | Administration PTK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-900: #08172E;
+            --navy-800: #0A1F44;
+            --navy-700: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --green: #15803D;
+            --green-bg: #DCFCE7;
+            --red: #B91C1C;
+            --red-bg: #FEE2E2;
+            --orange: #B45309;
+            --orange-bg: #FEF3C7;
+            --blue-bg: #EFF6FF;
+            --blue-txt: #1D4ED8;
+            --radius: 16px;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            color: #CBD5E1;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            padding: 22px 14px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0 10px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 18px;
+        }
+        .brand-badge {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--gold); color: var(--navy-900);
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 15px;
+        }
+        .brand-text h1 { font-size: 15px; color: #fff; font-weight: 800; line-height: 1.2; }
+        .brand-text span { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+
+        .menu-label {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+            color: #64748B; font-weight: 800;
+            padding: 14px 12px 6px;
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 11px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13.5px; font-weight: 600;
+            color: #CBD5E1;
+            margin-bottom: 3px;
+            transition: var(--transition);
+        }
+        .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-link.active {
+            background: var(--gold); color: var(--navy-900); font-weight: 800;
+            box-shadow: 0 8px 20px -6px rgba(255, 184, 23, 0.45);
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .logout-button {
+            width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 13px; font-weight: 700;
+        }
+        .logout-button:hover { background: rgba(255,255,255,0.12); }
+        .logout-button:disabled { opacity: .6; cursor: wait; }
+
+        /* ================= MAIN ================= */
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 24px 30px 48px;
+            width: calc(100% - 260px);
+        }
+
+        .page-header {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; flex-wrap: wrap; margin-bottom: 22px;
+        }
+        .page-header h2 { font-size: 22px; font-weight: 800; color: var(--navy-800); }
+        .page-header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+        .eyebrow {
+            display: inline-block; margin-bottom: 6px;
+            color: var(--blue-light); font-size: 11px; font-weight: 800;
+            letter-spacing: .8px; text-transform: uppercase;
+        }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--navy-800); color: #fff; border: none;
+            padding: 11px 18px; border-radius: 11px;
+            font-size: 13.5px; font-weight: 700;
+            transition: var(--transition);
+        }
+        .btn-primary:hover:not(:disabled) { background: var(--navy-700); }
+        .btn-gold {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--gold); color: var(--navy-900); border: none;
+            padding: 11px 18px; border-radius: 11px;
+            font-size: 13.5px; font-weight: 800;
+            box-shadow: 0 8px 18px -6px rgba(255, 184, 23, 0.5);
+            transition: var(--transition);
+        }
+        .btn-gold:hover:not(:disabled) { filter: brightness(0.96); transform: translateY(-1px); }
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            color: var(--text); padding: 10px 15px; border-radius: 10px;
+            font-size: 13px; font-weight: 700;
+        }
+        .btn-ghost:hover:not(:disabled) { background: #F8FAFC; }
+        .btn-primary:disabled, .btn-gold:disabled, .btn-ghost:disabled {
+            opacity: .55; cursor: not-allowed;
+        }
+
+        /* ================= LAYOUT CMS ================= */
+        .cms-grid {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px;
+        }
+        .card-title {
+            font-size: 15px; font-weight: 800; color: var(--navy-800);
+            margin-bottom: 4px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .card-sub {
+            font-size: 12.5px; color: var(--muted); line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        /* Colonne gauche */
+        .selector-card .field { margin-bottom: 18px; }
+        .field label {
+            display: block; margin-bottom: 7px;
+            font-size: 12px; font-weight: 800; color: var(--navy-800);
+        }
+        .field select, .field input, .field textarea {
+            width: 100%; padding: 11px 13px;
+            border: 1px solid var(--border); border-radius: 10px;
+            background: #fff; color: var(--text); font-size: 13.5px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .field select:focus, .field input:focus, .field textarea:focus {
+            border-color: var(--blue-light);
+            box-shadow: 0 0 0 3px rgba(7, 87, 166, 0.12);
+        }
+        .field select:disabled, .field input:disabled, .field textarea:disabled {
+            background: #F1F5F9; color: var(--muted); cursor: not-allowed;
+        }
+        .help-text {
+            margin-top: 7px; font-size: 11.5px; color: var(--muted); line-height: 1.5;
+        }
+
+        .info-box {
+            padding: 12px 14px; border-radius: 11px;
+            background: #F0F6FF; border: 1px solid #C9DDF5;
+            color: #174A7E; font-size: 12px; line-height: 1.55;
+            margin-top: 12px;
+        }
+
+        /* Colonne droite : Éditeur */
+        .editor-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+            padding-bottom: 16px; margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .editor-head h3 { font-size: 16px; font-weight: 800; color: var(--navy-800); }
+        .editor-head p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px; border-radius: 99px;
+            font-size: 11.5px; font-weight: 800;
+            background: #E2E8F0; color: #334155;
+        }
+        .status-pill.published { background: var(--green-bg); color: var(--green); }
+        .status-pill.draft { background: var(--orange-bg); color: var(--orange); }
+        .status-pill .dot {
+            width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+        }
+
+        .editor-field { margin-bottom: 18px; }
+        .editor-field textarea {
+            min-height: 240px; resize: vertical; line-height: 1.7;
+        }
+
+        /* Toggle publication */
+        .publish-box {
+            display: flex; align-items: flex-start; gap: 14px;
+            padding: 15px 16px; margin: 18px 0;
+            border: 1px solid var(--border); border-radius: 12px;
+            background: #F8FAFC;
+        }
+        .publish-box strong {
+            display: block; color: var(--navy-800); font-size: 13px;
+        }
+        .publish-box small {
+            display: block; margin-top: 3px; color: var(--muted);
+            font-size: 12px; line-height: 1.5;
+        }
+
+        /* Switch */
+        .switch {
+            position: relative; display: inline-block;
+            width: 44px; height: 24px; flex-shrink: 0; margin-top: 2px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; inset: 0; cursor: pointer;
+            background: #CBD5E1; transition: .25s; border-radius: 99px;
+        }
+        .slider:before {
+            content: ""; position: absolute;
+            height: 18px; width: 18px; left: 3px; bottom: 3px;
+            background: white; transition: .25s; border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .switch input:checked + .slider { background: var(--green); }
+        .switch input:checked + .slider:before { transform: translateX(20px); }
+        .switch input:disabled + .slider { opacity: .5; cursor: not-allowed; }
+
+        .editor-actions {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            margin-top: 20px; padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Bandeau statut */
+        .editor-status {
+            display: none;
+            margin-top: 16px;
+            padding: 13px 15px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+        .editor-status.success { display: block; background: var(--green-bg); color: var(--green); border: 1px solid #BBF7D0; }
+        .editor-status.error { display: block; background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
+        .editor-status.info { display: block; background: var(--blue-bg); color: var(--blue-txt); border: 1px solid #BFDBFE; }
+        .editor-status.warning { display: block; background: var(--orange-bg); color: var(--orange); border: 1px solid #FDE68A; }
+
+        /* MODALE CONFIRMATION */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(8,23,46,0.5);
+            display: grid; place-items: center; z-index: 250;
+        }
+        .modal {
+            width: min(430px, 92vw); background: #fff;
+            border-radius: 16px; padding: 24px;
+            box-shadow: 0 20px 50px rgba(8,23,46,0.25);
+        }
+        .modal h3 { font-size: 17px; font-weight: 800; color: var(--navy-800); margin-bottom: 8px; }
+        .modal p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-danger {
+            background: var(--red); color: #fff; border: none;
+            padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; z-index: 300;
+            background: var(--navy-800); color: #fff;
+            padding: 13px 18px; border-radius: 12px;
+            font-size: 13.5px; font-weight: 600;
+            box-shadow: 0 12px 30px rgba(8,23,46,0.28);
+            max-width: 380px;
+        }
+        .toast.success { background: var(--green); }
+        .toast.error { background: var(--red); }
+
+        /* ACCÈS REFUSÉ */
+        .access-error {
+            width: min(560px, 92%); margin: 80px auto; padding: 32px;
+            background: white; border: 1px solid var(--border);
+            border-radius: var(--radius); text-align: center;
+            color: var(--muted); line-height: 1.7; box-shadow: var(--shadow);
+        }
+        .access-error h2 { color: var(--navy-800); margin-bottom: 10px; }
+        .access-error a {
+            display: inline-block; margin-top: 12px;
+            color: var(--blue-light); font-weight: 800;
+        }
+
+        @media (max-width: 1024px) {
+            .cms-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            body { flex-direction: column; }
+            .sidebar { position: static; width: 100%; height: auto; }
+            .main { margin-left: 0; width: 100%; padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="admin-app" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">
+            <div class="brand-badge">PT</div>
+            <div class="brand-text">
+                <h1>Passerelle Tech</h1>
+                <span>Kédougou · Admin</span>
+            </div>
+        </a>
+
+        <div class="menu-label">Menu principal</div>
+        <a href="dashboard.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+        </a>
+        <a href="formations.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Formations & sessions
+        </a>
+        <a href="inscriptions.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Inscriptions
+        </a>
+        <a href="candidatures-camp.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+            Camp technologique
+        </a>
+        <a href="personnes-formees.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Personnes formées
+        </a>
+
+        <div class="menu-label">Contenus & suivi</div>
+        <a href="contenus.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Contenus des pages
+        </a>
+        <a href="programmes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Programmes
+        </a>
+        <a href="messages.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Messages reçus
+        </a>
+        <a href="demandes.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Demandes de participation
+        </a>
+
+<div class="menu-label">Association</div>
+<a href="membres.html" class="nav-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Membres de l'association
+</a>
+
+        <div class="sidebar-footer">
+            <button class="logout-button" id="logout-button" type="button">
+                Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="page-header">
+            <div>
+                <span class="eyebrow">Gestion du site</span>
+                <h2>Modifier les contenus</h2>
+                <p>Modifiez les textes de présentation des pages du site et contrôlez leur publication.</p>
+            </div>
+        </div>
+
+        <div class="cms-grid">
+
+            <!-- Colonne gauche : sélection -->
+            <section class="card selector-card">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Sélection du contenu
+                </h3>
+                <p class="card-sub">
+                    Choisissez la page publique et le bloc de texte à mettre à jour.
+                </p>
+
+                <div class="field">
+                    <label for="page-select">Page à gérer</label>
+                    <select id="page-select" required>
+                        <option value="camp_technologique">Camp technologique</option>
+                        <option value="formations_numeriques">Formations numériques</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="content-select">Contenu à modifier</label>
+                    <select id="content-select" required disabled>
+                        <option value="">Chargement des contenus...</option>
+                    </select>
+                </div>
+
+                <div class="info-box">
+                    <strong>Astuce :</strong> si vous modifiez un texte puis changez de page ou de bloc sans enregistrer, une confirmation vous sera demandée pour éviter toute perte.
+                </div>
+            </section>
+
+            <!-- Colonne droite : éditeur -->
+            <section class="card">
+                <div class="editor-head">
+                    <div>
+                        <h3>Éditeur de contenu</h3>
+                        <p id="editor-subtitle">Sélectionnez un bloc dans la colonne de gauche.</p>
+                    </div>
+                    <span class="status-pill" id="current-status-pill">
+                        <span class="dot"></span> En attente
+                    </span>
+                </div>
+
+                <form id="content-form">
+                    <div class="field editor-field">
+                        <label for="title-input">Titre</label>
+                        <input
+                            type="text"
+                            id="title-input"
+                            maxlength="200"
+                            placeholder="Titre du contenu"
+                            required
+                            disabled
+                        >
+                    </div>
+
+                    <div class="field editor-field">
+                        <label for="content-input">Texte de présentation</label>
+                        <textarea
+                            id="content-input"
+                            placeholder="Écrivez le contenu ici..."
+                            required
+                            disabled
+                        ></textarea>
+                        <p class="help-text">
+                            Ce texte sera affiché sur la page publique correspondante.
+                        </p>
+                    </div>
+
+                    <div class="publish-box">
+                        <label class="switch">
+                            <input type="checkbox" id="published-input" disabled>
+                            <span class="slider"></span>
+                        </label>
+                        <label for="published-input" style="cursor:pointer;">
+                            <strong>Publier ce contenu</strong>
+                            <small>
+                                Si cette option est désactivée, le contenu ne sera plus récupéré par le site public.
+                            </small>
+                        </label>
+                    </div>
+
+                    <div class="editor-actions">
+                        <button class="btn-gold" type="submit" id="save-button" disabled>
+                            Enregistrer les modifications
+                        </button>
+
+                        <button class="btn-ghost" type="button" id="reload-button" disabled>
+                            Actualiser
+                        </button>
+                    </div>
+
+                    <div id="editor-status" class="editor-status" role="status" aria-live="polite"></div>
+                </form>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- MODALE CONFIRMATION -->
+    <div class="modal-backdrop" id="confirm-modal" hidden>
+        <div class="modal">
+            <h3 id="confirm-title">Confirmation</h3>
+            <p id="confirm-message"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" id="confirm-cancel">Annuler</button>
+                <button type="button" class="btn-danger" id="confirm-ok">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="access-error" id="access-error" hidden>
+    <h2>Accès non autorisé</h2>
+    <p id="access-error-message">
+        Votre session n'est pas valide ou vous ne disposez pas des droits nécessaires.
+    </p>
+    <a href="login.html">Retour à la connexion</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const supabase = window.ptkSupabase;
+
+    const adminApp = document.getElementById("admin-app");
+    const accessError = document.getElementById("access-error");
+    const accessErrorMessage = document.getElementById("access-error-message");
+
+    const pageSelect = document.getElementById("page-select");
+    const contentSelect = document.getElementById("content-select");
+    const titleInput = document.getElementById("title-input");
+    const contentInput = document.getElementById("content-input");
+    const publishedInput = document.getElementById("published-input");
+
+    const form = document.getElementById("content-form");
+    const saveButton = document.getElementById("save-button");
+    const reloadButton = document.getElementById("reload-button");
+    const logoutButton = document.getElementById("logout-button");
+    const statusBox = document.getElementById("editor-status");
+    const statusPill = document.getElementById("current-status-pill");
+    const editorSubtitle = document.getElementById("editor-subtitle");
+
+    const confirmModal = document.getElementById("confirm-modal");
+    const confirmTitle = document.getElementById("confirm-title");
+    const confirmMessage = document.getElementById("confirm-message");
+    const confirmOk = document.getElementById("confirm-ok");
+    const confirmCancel = document.getElementById("confirm-cancel");
+
+    let contenus = [];
+    let contenuActuel = null;
+    let chargementEnCours = false;
+    let sauvegardeEnCours = false;
+    let deconnexionEnCours = false;
+    let pendingConfirmResolve = null;
+
+    /* ================= MODALE CONFIRMATION (Promise) ================= */
+    function ouvrirConfirm(titre, message) {
+        confirmTitle.textContent = titre;
+        confirmMessage.textContent = message;
+        confirmModal.hidden = false;
+
+        return new Promise(resolve => {
+            pendingConfirmResolve = resolve;
+        });
+    }
+
+    function fermerConfirm(resultat) {
+        confirmModal.hidden = true;
+        if (pendingConfirmResolve) {
+            const resolve = pendingConfirmResolve;
+            pendingConfirmResolve = null;
+            resolve(resultat);
+        }
+    }
+
+    confirmCancel.addEventListener("click", () => fermerConfirm(false));
+    confirmOk.addEventListener("click", () => fermerConfirm(true));
+
+    /* ================= UTILS ================= */
+    function toast(texte, type = "success") {
+        const el = document.createElement("div");
+        el.className = "toast " + type;
+        el.textContent = texte;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3600);
+    }
+
+    function afficherStatut(message, type = "info") {
+        statusBox.textContent = message;
+        statusBox.className = "editor-status " + type;
+    }
+
+    function masquerStatut() {
+        statusBox.textContent = "";
+        statusBox.className = "editor-status";
+    }
+
+    function afficherErreurAcces(message) {
+        adminApp.hidden = true;
+        accessErrorMessage.textContent = message;
+        accessError.hidden = false;
+    }
+
+    function majPastilleStatut() {
+        if (!contenuActuel) {
+            statusPill.className = "status-pill";
+            statusPill.innerHTML = `<span class="dot"></span> Aucun bloc`;
+            editorSubtitle.textContent = "Sélectionnez un bloc dans la colonne de gauche.";
+            return;
+        }
+
+        const estPublie = publishedInput.checked;
+        statusPill.className = "status-pill " + (estPublie ? "published" : "draft");
+        statusPill.innerHTML = `<span class="dot"></span> ${estPublie ? "Publié" : "Brouillon"}`;
+        editorSubtitle.textContent = `Bloc « ${contenuActuel.cle} » · Page : ${contenuActuel.page}`;
+    }
+
+    function changementsNonEnregistres() {
+        if (!contenuActuel) return false;
+
+        return (
+            titleInput.value !== (contenuActuel.titre || "") ||
+            contentInput.value !== (contenuActuel.contenu || "") ||
+            publishedInput.checked !== (contenuActuel.est_publie === true)
+        );
+    }
+
+    async function confirmerAbandon() {
+        if (!changementsNonEnregistres()) return true;
+
+        return await ouvrirConfirm(
+            "Modifications non enregistrées",
+            "Vous avez des modifications non enregistrées. Voulez-vous vraiment les abandonner ?"
+        );
+    }
+
+    function actualiserEtatBoutons() {
+        const occupation = chargementEnCours || sauvegardeEnCours || deconnexionEnCours;
+
+        pageSelect.disabled = occupation;
+        contentSelect.disabled = occupation || contenus.length === 0;
+        titleInput.disabled = occupation || !contenuActuel;
+        contentInput.disabled = occupation || !contenuActuel;
+        publishedInput.disabled = occupation || !contenuActuel;
+
+        saveButton.disabled =
+            occupation ||
+            !contenuActuel ||
+            !changementsNonEnregistres();
+
+        reloadButton.disabled = occupation;
+        logoutButton.disabled = occupation;
+    }
+
+    function viderEditeur() {
+        titleInput.value = "";
+        contentInput.value = "";
+        publishedInput.checked = false;
+        contenuActuel = null;
+        majPastilleStatut();
+        actualiserEtatBoutons();
+    }
+
+    function afficherContenuSelectionne() {
+        const cle = contentSelect.value;
+        contenuActuel = contenus.find(item => item.cle === cle) || null;
+
+        if (!contenuActuel) {
+            viderEditeur();
+            return;
+        }
+
+        titleInput.value = contenuActuel.titre || "";
+        contentInput.value = contenuActuel.contenu || "";
+        publishedInput.checked = contenuActuel.est_publie === true;
+
+        majPastilleStatut();
+        actualiserEtatBoutons();
+
+        afficherStatut(
+            contenuActuel.est_publie
+                ? "Ce contenu est actuellement publié."
+                : "Ce contenu n'est actuellement pas publié.",
+            "info"
+        );
+    }
+
+    function verifierModifications() {
+        actualiserEtatBoutons();
+        majPastilleStatut();
+
+        if (changementsNonEnregistres()) {
+            afficherStatut("Vous avez des modifications non enregistrées.", "warning");
+        } else if (contenuActuel) {
+            afficherStatut(
+                contenuActuel.est_publie
+                    ? "Ce contenu est actuellement publié."
+                    : "Ce contenu n'est actuellement pas publié.",
+                "info"
+            );
+        } else {
+            masquerStatut();
+        }
+    }
+
+    /* ================= ACCÈS ================= */
+    async function verifierAcces() {
+        if (!supabase) {
+            afficherErreurAcces("La connexion à Supabase est indisponible. Vérifiez la configuration.");
+            return false;
+        }
+
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+
+        const utilisateur = sessionData.session?.user;
+        if (!utilisateur) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: admin, error: adminError } = await supabase
+            .from("admin_users")
+            .select("role")
+            .eq("user_id", utilisateur.id)
+            .eq("role", "president")
+            .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin) {
+            await supabase.auth.signOut();
+            afficherErreurAcces("Votre compte ne possède pas le rôle président autorisé à accéder à cette administration.");
+            return false;
+        }
+
+        adminApp.hidden = false;
+        return true;
+    }
+
+    /* ================= CHARGEMENT ================= */
+    async function chargerContenus() {
+        if (chargementEnCours || sauvegardeEnCours || deconnexionEnCours) return;
+
+        const abandonOk = await confirmerAbandon();
+        if (!abandonOk) return;
+
+        chargementEnCours = true;
+        actualiserEtatBoutons();
+        masquerStatut();
+
+        contenus = [];
+        viderEditeur();
+
+        contentSelect.innerHTML = "";
+
+        const optionChargement = document.createElement("option");
+        optionChargement.value = "";
+        optionChargement.textContent = "Chargement...";
+        contentSelect.appendChild(optionChargement);
+
+        try {
+            const { data, error } = await supabase
+                .from("contenus_pages")
+                .select("page,cle,titre,contenu,ordre,est_publie")
+                .eq("page", pageSelect.value)
+                .order("ordre", { ascending: true });
+
+            if (error) throw error;
+
+            contenus = data || [];
+            contentSelect.innerHTML = "";
+
+            if (contenus.length === 0) {
+                const optionVide = document.createElement("option");
+                optionVide.value = "";
+                optionVide.textContent = "Aucun contenu trouvé";
+                contentSelect.appendChild(optionVide);
+
+                afficherStatut("Aucun contenu n'est enregistré pour cette page.", "info");
+                majPastilleStatut();
+                return;
+            }
+
+            contenus.forEach(contenu => {
+                const option = document.createElement("option");
+                option.value = contenu.cle;
+                option.textContent = contenu.titre || contenu.cle;
+                contentSelect.appendChild(option);
+            });
+
+            afficherContenuSelectionne();
+
+        } catch (error) {
+            console.error("Erreur de chargement des contenus :", error);
+
+            contenus = [];
+            viderEditeur();
+            contentSelect.innerHTML = "";
+
+            const optionErreur = document.createElement("option");
+            optionErreur.value = "";
+            optionErreur.textContent = "Chargement impossible";
+            contentSelect.appendChild(optionErreur);
+
+            afficherStatut(
+                "Impossible de charger les contenus. Vérifiez votre connexion et les autorisations Supabase.",
+                "error"
+            );
+        } finally {
+            chargementEnCours = false;
+            actualiserEtatBoutons();
+        }
+    }
+
+    /* ================= ENREGISTREMENT ================= */
+    async function enregistrerContenu(event) {
+        event.preventDefault();
+
+        if (sauvegardeEnCours || chargementEnCours || deconnexionEnCours) return;
+
+        if (!contenuActuel) {
+            afficherStatut("Sélectionnez d'abord un contenu.", "error");
+            return;
+        }
+
+        const pageEnCours = contenuActuel.page;
+        const cleEnCours = contenuActuel.cle;
+
+        const nouveauTitre = titleInput.value.trim();
+        const nouveauContenu = contentInput.value.trim();
+        const nouvellePublication = publishedInput.checked;
+
+        if (!nouveauTitre || !nouveauContenu) {
+            afficherStatut("Le titre et le texte de présentation sont obligatoires.", "error");
+            return;
+        }
+
+        sauvegardeEnCours = true;
+        actualiserEtatBoutons();
+        saveButton.textContent = "Enregistrement...";
+
+        try {
+            const { data, error } = await supabase
+                .from("contenus_pages")
+                .update({
+                    titre: nouveauTitre,
+                    contenu: nouveauContenu,
+                    est_publie: nouvellePublication
+                })
+                .eq("page", pageEnCours)
+                .eq("cle", cleEnCours)
+                .select("page,cle,titre,contenu,ordre,est_publie")
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                throw new Error("Aucune ligne n'a été modifiée. Vérifiez les autorisations de votre compte.");
+            }
+
+            const index = contenus.findIndex(
+                item => item.page === data.page && item.cle === data.cle
+            );
+
+            if (index !== -1) contenus[index] = data;
+            contenuActuel = data;
+
+            const optionActuelle = Array.from(contentSelect.options).find(
+                option => option.value === data.cle
+            );
+            if (optionActuelle) {
+                optionActuelle.textContent = data.titre || data.cle;
+            }
+
+            titleInput.value = data.titre || "";
+            contentInput.value = data.contenu || "";
+            publishedInput.checked = data.est_publie === true;
+
+            majPastilleStatut();
+            afficherStatut("Contenu enregistré avec succès.", "success");
+            toast("Contenu enregistré avec succès.", "success");
+
+        } catch (error) {
+            console.error("Erreur d'enregistrement :", error);
+
+            afficherStatut(
+                "L'enregistrement a échoué. Vérifiez votre connexion et réessayez. Vos modifications sont conservées dans l'éditeur.",
+                "error"
+            );
+            toast("Échec de l'enregistrement.", "error");
+
+        } finally {
+            sauvegardeEnCours = false;
+            saveButton.textContent = "Enregistrer les modifications";
+            actualiserEtatBoutons();
+        }
+    }
+
+    /* ================= ÉVÉNEMENTS ================= */
+    pageSelect.addEventListener("change", async () => {
+        const ok = await confirmerAbandon();
+        if (!ok) {
+            pageSelect.value = contenuActuel?.page || "camp_technologique";
+            return;
+        }
+        await chargerContenus();
+    });
+
+    contentSelect.addEventListener("change", async () => {
+        const ok = await confirmerAbandon();
+        if (!ok) {
+            contentSelect.value = contenuActuel?.cle || "";
+            return;
+        }
+        afficherContenuSelectionne();
+    });
+
+    titleInput.addEventListener("input", verifierModifications);
+    contentInput.addEventListener("input", verifierModifications);
+    publishedInput.addEventListener("change", verifierModifications);
+
+    form.addEventListener("submit", enregistrerContenu);
+    reloadButton.addEventListener("click", chargerContenus);
+
+    logoutButton.addEventListener("click", async () => {
+        if (!supabase || sauvegardeEnCours || chargementEnCours) return;
+
+        const ok = await confirmerAbandon();
+        if (!ok) return;
+
+        const confirmLogout = await ouvrirConfirm(
+            "Déconnexion",
+            "Veux-tu vraiment te déconnecter de l'administration ?"
+        );
+        if (!confirmLogout) return;
+
+        deconnexionEnCours = true;
+        actualiserEtatBoutons();
+        logoutButton.textContent = "Déconnexion...";
+
+        try {
+            const { error } = await supabase.auth.signOut();
+            if (error) throw error;
+            window.location.replace("login.html");
+        } catch (error) {
+            console.error("Erreur de déconnexion :", error);
+            afficherStatut("La déconnexion a échoué. Réessayez.", "error");
+            deconnexionEnCours = false;
+            logoutButton.textContent = "Déconnexion";
+            actualiserEtatBoutons();
+        }
+    });
+
+    window.addEventListener("beforeunload", event => {
+        if (changementsNonEnregistres()) {
+            event.preventDefault();
+            event.returnValue = "";
+        }
+    });
+
+    /* ================= DÉMARRAGE ================= */
+    try {
+        const accesAutorise = await verifierAcces();
+        if (accesAutorise) {
+            await chargerContenus();
+        }
+    } catch (error) {
+        console.error("Erreur d'initialisation :", error);
+        afficherErreurAcces("Impossible de vérifier vos autorisations. Réessayez ultérieurement.");
+    }
+
+});
+</script>
+
+</body>
+</html>

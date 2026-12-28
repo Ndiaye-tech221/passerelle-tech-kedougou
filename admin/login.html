@@ -1,0 +1,794 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A1F44">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Connexion sécurisée à l'administration de Passerelle Tech Kédougou.">
+    <title>Administration PTK | Connexion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-900: #08172E;
+            --navy-800: #0A1F44;
+            --navy-700: #003A79;
+            --blue-light: #0757A6;
+            --gold: #FFB817;
+            --bg: #F4F7FB;
+            --white: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --green: #15803D;
+            --green-bg: #DCFCE7;
+            --red: #B91C1C;
+            --red-bg: #FEE2E2;
+            --blue-bg: #EFF6FF;
+            --blue-txt: #1D4ED8;
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        [hidden] { display: none !important; }
+
+        body {
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* ================= PANNEAU GAUCHE (MARQUE) ================= */
+        .brand-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 55px 8%;
+            color: #fff;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(255, 184, 23, 0.25), transparent 40%),
+                radial-gradient(circle at 10% 90%, rgba(7, 87, 166, 0.35), transparent 45%),
+                linear-gradient(145deg, var(--navy-900), var(--navy-800) 55%, var(--navy-700));
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .brand-panel::before {
+            width: 440px; height: 440px;
+            right: -190px; top: 12%;
+        }
+        .brand-panel::after {
+            width: 620px; height: 620px;
+            right: -280px; top: 2%;
+        }
+
+        .brand-top,
+        .brand-content,
+        .brand-bottom {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            width: 78px; height: 78px;
+            padding: 8px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px -10px rgba(0,0,0,0.35);
+        }
+
+        .brand-content {
+            max-width: 560px;
+            margin: 55px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 24px;
+            color: var(--gold);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 26px; height: 2px;
+            background: var(--gold);
+        }
+
+        .brand-content h1 {
+            max-width: 520px;
+            margin-bottom: 22px;
+            color: #fff;
+            font-size: clamp(32px, 4vw, 52px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            font-weight: 800;
+        }
+        .brand-content h1 span { color: var(--gold); }
+
+        .brand-description {
+            max-width: 470px;
+            color: rgba(255,255,255,0.78);
+            font-size: 14.5px;
+            line-height: 1.85;
+        }
+
+        .brand-features {
+            display: grid;
+            gap: 16px;
+            margin-top: 38px;
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: rgba(255,255,255,0.92);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            color: var(--gold);
+            background: rgba(255,255,255,0.10);
+            flex-shrink: 0;
+        }
+        .feature-icon svg { width: 18px; height: 18px; }
+
+        .brand-bottom {
+            color: rgba(255,255,255,0.55);
+            font-size: 11px;
+            letter-spacing: .3px;
+        }
+
+        /* ================= PANNEAU DROIT (FORMULAIRE) ================= */
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 9%;
+            background: #F8FAFD;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px -12px rgba(8, 23, 46, 0.14);
+        }
+
+        .mobile-logo {
+            display: none;
+            width: 68px; height: 68px;
+            object-fit: contain;
+            margin: 0 auto 22px;
+        }
+
+        .form-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 99px;
+            color: var(--blue-txt);
+            background: var(--blue-bg);
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .login-card h2 {
+            margin-top: 18px;
+            margin-bottom: 10px;
+            color: var(--navy-800);
+            font-size: 28px;
+            line-height: 1.25;
+            letter-spacing: -.8px;
+            font-weight: 800;
+        }
+
+        .login-description {
+            margin-bottom: 30px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .field { margin-bottom: 20px; }
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--navy-800);
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .input-wrap { position: relative; }
+
+        .input-icon {
+            position: absolute;
+            left: 14px; top: 50%;
+            transform: translateY(-50%);
+            width: 18px; height: 18px;
+            color: var(--muted);
+            pointer-events: none;
+            display: grid; place-items: center;
+        }
+        .input-icon svg { width: 18px; height: 18px; }
+
+        .input-wrap input {
+            width: 100%;
+            height: 52px;
+            padding: 0 46px 0 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            color: var(--text);
+            background: #F8FAFC;
+            font-family: inherit;
+            font-size: 13.5px;
+            transition: var(--transition);
+        }
+        .input-wrap input::placeholder { color: #94A3B8; }
+        .input-wrap input:focus {
+            border-color: var(--blue-light);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(7, 87, 166, 0.10);
+        }
+        .input-wrap input:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        .show-password {
+            position: absolute;
+            top: 50%; right: 10px;
+            transform: translateY(-50%);
+            width: 34px; height: 34px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            display: grid; place-items: center;
+            transition: var(--transition);
+        }
+        .show-password:hover {
+            background: #EAF0F7;
+            color: var(--navy-800);
+        }
+        .show-password svg { width: 18px; height: 18px; }
+
+        .forgot-password {
+            display: block;
+            width: fit-content;
+            margin: -4px 0 24px auto;
+            color: var(--blue-light);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+        .forgot-password:hover { text-decoration: underline; }
+
+        .login-button {
+            width: 100%;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            border-radius: 12px;
+            color: var(--navy-900);
+            background: var(--gold);
+            box-shadow: 0 10px 22px -8px rgba(255, 184, 23, 0.6);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+        .login-button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(0.97);
+        }
+        .login-button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .login-button svg { width: 16px; height: 16px; }
+
+        .login-button .spinner {
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            border: 2px solid rgba(8, 23, 46, 0.25);
+            border-top-color: var(--navy-900);
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .login-message {
+            display: none;
+            margin-top: 18px;
+            padding: 13px 15px;
+            border-radius: 11px;
+            overflow-wrap: anywhere;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .login-message.error {
+            display: block;
+            color: var(--red);
+            background: var(--red-bg);
+            border: 1px solid #FECACA;
+        }
+        .login-message.success {
+            display: block;
+            color: var(--green);
+            background: var(--green-bg);
+            border: 1px solid #BBF7D0;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .security-note svg {
+            width: 14px; height: 14px;
+            flex-shrink: 0;
+            color: var(--green);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            margin-top: 20px;
+            color: var(--muted);
+            text-align: center;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .back-link:hover { color: var(--blue-light); }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 850px) {
+            .page { grid-template-columns: 1fr; }
+            .brand-panel { display: none; }
+            .form-panel {
+                min-height: 100vh;
+                padding: 32px 18px;
+            }
+            .login-card {
+                max-width: 450px;
+                padding: 34px 26px;
+            }
+            .mobile-logo { display: block; }
+        }
+        @media (max-width: 420px) {
+            .login-card { padding: 28px 20px; }
+            .login-card h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- ================= PANNEAU MARQUE (gauche) ================= -->
+    <section class="brand-panel">
+
+        <div class="brand-top">
+            <img
+                src="../Logo PTK.jpeg"
+                alt="Logo Passerelle Tech Kédougou"
+                class="brand-logo"
+            >
+        </div>
+
+        <div class="brand-content">
+
+            <div class="eyebrow">Espace de gestion sécurisé</div>
+
+            <h1>
+                Construire aujourd'hui
+                <span>les leaders de demain.</span>
+            </h1>
+
+            <p class="brand-description">
+                Bienvenue dans l'espace d'administration de Passerelle
+                Tech Kédougou. Gérez les activités, les formations et
+                les contenus de votre plateforme depuis un seul endroit.
+            </p>
+
+            <div class="brand-features">
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </span>
+                    Gestion des formations et programmes
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </span>
+                    Administration des contenus du site
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    </span>
+                    Accès réservé aux personnes autorisées
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-bottom">
+            © 2026 Passerelle Tech Kédougou · Tous droits réservés.
+        </div>
+
+    </section>
+
+    <!-- ================= FORMULAIRE (droite) ================= -->
+    <section class="form-panel">
+
+        <div class="login-card">
+
+            <img
+                src="../Logo PTK.jpeg"
+                alt="Logo PTK"
+                class="mobile-logo"
+            >
+
+            <span class="form-tag">Administration PTK</span>
+
+            <h2>Content de vous revoir.</h2>
+
+            <p class="login-description">
+                Connectez-vous avec vos identifiants pour accéder
+                à votre espace président.
+            </p>
+
+            <form id="login-form">
+
+                <div class="field">
+                    <label for="email">Adresse e-mail</label>
+
+                    <div class="input-wrap">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </span>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@adresse.com"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+
+                    <div class="input-wrap">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="toggle-password"
+                            aria-label="Afficher le mot de passe"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <a
+                    href="#"
+                    class="forgot-password"
+                    id="forgot-password"
+                >
+                    Mot de passe oublié ?
+                </a>
+
+                <button
+                    class="login-button"
+                    type="submit"
+                    id="login-button"
+                >
+                    Se connecter
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+
+                <div
+                    id="login-message"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+            <div class="security-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                Connexion sécurisée · Accès autorisé uniquement
+            </div>
+
+            <a href="../index.html" class="back-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Retour au site PTK
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+    const formulaire = document.getElementById("login-form");
+    const bouton = document.getElementById("login-button");
+    const message = document.getElementById("login-message");
+    const lienOublie = document.getElementById("forgot-password");
+    const champEmail = document.getElementById("email");
+    const champMotDePasse = document.getElementById("password");
+    const boutonAfficher = document.getElementById("toggle-password");
+
+    let operationEnCours = false;
+
+    const adresseReinitialisation = new URL(
+        "reset-password.html",
+        window.location.href
+    ).href;
+
+    function afficherMessage(texte, type) {
+        message.textContent = texte;
+        message.className = "login-message " + type;
+    }
+
+    function masquerMessage() {
+        message.textContent = "";
+        message.className = "login-message";
+    }
+
+    function actualiserEtat(occupe) {
+        operationEnCours = occupe;
+
+        bouton.disabled = occupe;
+        lienOublie.style.pointerEvents = occupe ? "none" : "auto";
+        lienOublie.style.opacity = occupe ? "0.6" : "1";
+
+        if (occupe) {
+            bouton.innerHTML = `<span class="spinner"></span> Veuillez patienter...`;
+        } else {
+            bouton.innerHTML = `Se connecter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+        }
+    }
+
+    function clientDisponible() {
+        return Boolean(window.ptkSupabase && window.ptkSupabase.auth);
+    }
+
+    /* ========== AFFICHER / MASQUER LE MOT DE PASSE ========== */
+    boutonAfficher.addEventListener("click", function () {
+        const visible = champMotDePasse.type === "text";
+
+        champMotDePasse.type = visible ? "password" : "text";
+        boutonAfficher.setAttribute(
+            "aria-label",
+            visible ? "Afficher le mot de passe" : "Masquer le mot de passe"
+        );
+
+        boutonAfficher.innerHTML = visible
+            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    });
+
+    /* ========== CONNEXION DU PRÉSIDENT ========== */
+    formulaire.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (operationEnCours) return;
+        masquerMessage();
+
+        const email = champEmail.value.trim();
+        const password = champMotDePasse.value;
+
+        if (!clientDisponible()) {
+            afficherMessage("Le service de connexion est momentanément indisponible.", "error");
+            return;
+        }
+
+        if (!email || !password) {
+            afficherMessage("Veuillez renseigner votre adresse e-mail et votre mot de passe.", "error");
+            return;
+        }
+
+        actualiserEtat(true);
+
+        let sessionADeconnecter = false;
+
+        try {
+            const { data: connexion, error: erreurConnexion } =
+                await window.ptkSupabase.auth.signInWithPassword({ email, password });
+
+            if (erreurConnexion) {
+                throw new Error("Identifiants incorrects ou connexion impossible.");
+            }
+
+            if (!connexion.user) {
+                throw new Error("La connexion n'a pas pu être établie.");
+            }
+
+            sessionADeconnecter = true;
+
+            /* Vérification obligatoire du rôle président */
+            const { data: admin, error: erreurAdmin } =
+                await window.ptkSupabase
+                    .from("admin_users")
+                    .select("role")
+                    .eq("user_id", connexion.user.id)
+                    .eq("role", "president")
+                    .maybeSingle();
+
+            if (erreurAdmin) {
+                throw new Error("Impossible de vérifier les autorisations de ce compte. Réessayez.");
+            }
+
+            if (!admin) {
+                throw new Error("Ce compte n'est pas autorisé à accéder à l'administration.");
+            }
+
+            afficherMessage("Connexion réussie. Redirection...", "success");
+            window.location.replace("dashboard.html");
+            return;
+
+        } catch (erreur) {
+            console.error("Erreur de connexion :", erreur);
+
+            /* Toute session créée pendant cette tentative doit être fermée */
+            if (sessionADeconnecter) {
+                const { error: erreurDeconnexion } = await window.ptkSupabase.auth.signOut();
+
+                if (erreurDeconnexion) {
+                    console.error(
+                        "Échec de la déconnexion après refus d'accès :",
+                        erreurDeconnexion
+                    );
+                    afficherMessage(
+                        "La vérification des autorisations a échoué. La déconnexion automatique n'a pas pu être confirmée. Fermez votre session et réessayez.",
+                        "error"
+                    );
+                    actualiserEtat(false);
+                    return;
+                }
+            }
+
+            afficherMessage(
+                erreur.message || "Une erreur est survenue. Veuillez réessayer.",
+                "error"
+            );
+            actualiserEtat(false);
+        }
+    });
+
+    /* ========== RÉINITIALISATION DU MOT DE PASSE ========== */
+    lienOublie.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        if (operationEnCours) return;
+        masquerMessage();
+
+        const email = champEmail.value.trim();
+
+        if (!email) {
+            afficherMessage("Saisissez d'abord votre adresse e-mail.", "error");
+            champEmail.focus();
+            return;
+        }
+
+        if (!clientDisponible()) {
+            afficherMessage("Le service de réinitialisation est momentanément indisponible.", "error");
+            return;
+        }
+
+        if (!champEmail.checkValidity()) {
+            afficherMessage("Veuillez saisir une adresse e-mail valide.", "error");
+            champEmail.focus();
+            return;
+        }
+
+        actualiserEtat(true);
+
+        try {
+            const { error } = await window.ptkSupabase.auth.resetPasswordForEmail(
+                email,
+                { redirectTo: adresseReinitialisation }
+            );
+
+            if (error) throw error;
+
+            /* Message neutre : ne révèle pas si l'adresse possède un compte */
+            afficherMessage(
+                "Si cette adresse correspond à un compte enregistré, un e-mail de réinitialisation sera envoyé. Vérifiez également vos courriers indésirables.",
+                "success"
+            );
+        } catch (erreur) {
+            console.error("Erreur de réinitialisation du mot de passe :", erreur);
+            afficherMessage(
+                "Impossible de traiter la demande pour le moment. Veuillez réessayer plus tard.",
+                "error"
+            );
+        } finally {
+            actualiserEtat(false);
+        }
+    });
+</script>
+
+</body>
+</html>
